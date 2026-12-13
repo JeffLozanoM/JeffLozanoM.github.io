@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California trip: verb tenses</title>
+<meta name="claude:search" content="An interactive English grammar game set on a road trip through California. The learner practises simple present, simple past, present continuous, present perfect, will and going to through six levels: tense clues, a diary story, fixing wrong facts, building questions, responding to situations and timed speaking missions. Teal and sage poster style with a coastal highway illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pet:#0F4C5C;--teal:#1B6B7A;--sage:#8BC4B9;--mist:#F2F7F6;--slate:#2F3E46;
+--bg:light-dark(#F2F7F6,#2F3E46);--ink:light-dark(#2F3E46,#F2F7F6);--line:light-dark(#8BC4B9,#1B6B7A);--card:light-dark(#F2F7F6,#2F3E46);--accent:light-dark(#0F4C5C,#8BC4B9);--btn:light-dark(#1B6B7A,#8BC4B9);--btnInk:light-dark(#F2F7F6,#2F3E46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+input,textarea{font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0F4C5C;color:#F2F7F6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.back{color:#8BC4B9;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:10px;min-height:44px;line-height:44px}
+.hero p{max-width:34em;margin:12px 0 0;color:#8BC4B9}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.score{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.pill{background:#1B6B7A;border-radius:999px;padding:8px 16px;font-weight:700}
+.bar{flex:1 1 160px;height:12px;background:#1B6B7A;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#8BC4B9;transition:width .4s}
+@media(max-width:760px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero svg{max-height:60vh}
+@media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:14px}.hero h1{font-size:32px}.hero svg{max-height:62vh}.levels{position:static}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <a href="../../index.html#rutas" class="back" id="back">← My learning path</a>
+   <h1 id="h1">California trip</h1>
+   <p>This week you are traveling with Mrs. Lane. Use the right verb tense in every stop of the trip: clues, a diary, phone calls, questions, real situations and speaking missions.</p>
+   <div class="score"><span class="pill" id="pts">0 points</span><div class="bar"><i id="barFill"></i></div><span id="pct">0%</span></div>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="Car driving on a coastal highway in California at sunset">
+   <rect width="520" height="300" fill="#1B6B7A"/>
+   <circle cx="400" cy="120" r="54" fill="#F2F7F6"/>
+   <rect y="150" width="520" height="150" fill="#0F4C5C"/>
+   <path d="M0 165 Q130 150 260 168 T520 160" stroke="#8BC4B9" stroke-width="3" fill="none"/>
+   <path d="M0 190 Q140 178 280 192 T520 186" stroke="#8BC4B9" stroke-width="2" fill="none" opacity=".6"/>
+   <path d="M0 300 L0 210 Q120 150 230 170 Q330 190 520 120 L520 300Z" fill="#2F3E46"/>
+   <path d="M0 300 C120 250 300 240 520 200 L520 222 C320 262 150 270 40 300Z" fill="#8BC4B9"/>
+   <path d="M40 294 C160 262 330 250 520 212" stroke="#F2F7F6" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+   <g transform="translate(250 222) rotate(-9)">
+    <rect x="0" y="0" width="92" height="26" rx="8" fill="#F2F7F6"/>
+    <path d="M18 0 L30 -18 H66 L80 0Z" fill="#F2F7F6"/>
+    <path d="M30 -14 H47 V0 H24Z M51 -14 H64 L74 0 H51Z" fill="#1B6B7A"/>
+    <circle cx="22" cy="27" r="10" fill="#2F3E46"/><circle cx="72" cy="27" r="10" fill="#2F3E46"/>
+    <circle cx="22" cy="27" r="4" fill="#8BC4B9"/><circle cx="72" cy="27" r="4" fill="#8BC4B9"/>
+   </g>
+   <g fill="#2F3E46">
+    <rect x="96" y="120" width="7" height="80" rx="3"/>
+    <path d="M100 122 q-40 -6 -52 20 q30 -14 52 -16z M100 122 q40 -6 52 20 q-30 -14 -52 -16z M100 120 q-22 -30 -50 -26 q30 6 50 28z M100 120 q22 -30 50 -26 q-30 6 -50 28z"/>
+    <rect x="152" y="138" width="6" height="66" rx="3"/>
+    <path d="M155 140 q-30 -4 -40 16 q22 -10 40 -12z M155 140 q30 -4 40 16 q-22 -10 -40 -12z M155 138 q-16 -24 -38 -20 q22 4 38 22z M155 138 q16 -24 38 -20 q-22 4 -38 22z"/>
+   </g>
+   <g font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#F2F7F6">
+    <rect x="22" y="24" width="150" height="30" rx="6" fill="#0F4C5C"/><text x="34" y="44">Highway 1 · Pacific</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.levels{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.levels .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+.levels button{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;text-align:left;line-height:1.2}
+.levels button b{display:block;font-size:13px;color:var(--accent)}
+.levels button[aria-current=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.levels button[aria-current=true] b{color:var(--btnInk)}
+</style>
+<nav class="levels" aria-label="Levels"><div class="wrap" id="nav"></div></nav>
+
+<style>
+.tmap{margin:20px auto 0}
+.tmap summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:44px;display:flex;align-items:center}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:8px}
+.tgrid div{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.tgrid h3{font-size:22px;color:var(--accent)}
+.tgrid p{margin:6px 0 0;font-size:15px}
+.tgrid small{display:block;margin-top:6px;font-size:14px;opacity:.85}
+</style>
+<details class="wrap tmap">
+ <summary>Tense map: open it if you need help</summary>
+ <div class="tgrid" id="tmap"></div>
+</details>
+
+<style>
+main{padding-block:22px 60px}
+.lhead h2{font-size:clamp(30px,4.5vw,44px)}
+.lhead p{margin:8px 0 18px;max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.card .ctx{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.card .q{font-size:18px;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;padding:8px 12px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:#8BC4B9;color:#2F3E46;border-color:#8BC4B9;font-weight:700}
+.opt.no{background:#2F3E46;color:#F2F7F6;border-color:#2F3E46;text-decoration:line-through}
+:root .opt.no{outline:2px solid var(--sage)}
+.fb{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.good{background:#8BC4B9;color:#2F3E46}
+.fb.bad{background:#0F4C5C;color:#F2F7F6}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{background:var(--btn);color:var(--btnInk);border:0;padding:8px 18px;font-weight:700}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:6px 14px}
+.story{border:2px solid var(--line);border-radius:16px;padding:20px;font-size:18px;line-height:2.3;max-width:900px}
+.story input{width:11em;padding:4px 8px;margin:0 2px}
+.story input.ok{border-color:#8BC4B9;background:#8BC4B9;color:#2F3E46}
+.story input.no{border-color:#0F4C5C;border-style:dashed}
+.story em{font-size:14px;opacity:.8}
+.row input{width:100%;margin-top:6px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:52px}
+.tile{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 12px;border-radius:10px}
+.ans{border:2px dashed var(--line);border-radius:12px;padding:6px;margin-bottom:10px}
+.ans .tile{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.timer{font-family:"DM Serif Display",serif;font-size:40px;color:var(--accent);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border-radius:99px;padding:4px 12px;font-size:14px;border:2px solid var(--line)}
+.chip.on{background:#8BC4B9;color:#2F3E46;border-color:#8BC4B9;font-weight:700}
+.card textarea{width:100%;min-height:110px;margin-top:8px}
+.model{margin-top:10px;font-size:15px;border-left:4px solid var(--sage);padding-left:12px;display:none}
+.model.show{display:block}
+.note{font-size:14px;opacity:.8;margin-top:6px}
+.done{margin-top:30px;border-radius:16px;background:#1B6B7A;color:#F2F7F6;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.done button{background:#F2F7F6;color:#0F4C5C;border:0;padding:8px 18px;font-weight:700}
+</style>
+<main class="wrap" id="stage"></main>
+
+<script>
+{
+const T=[
+ ["Simple present","Routines and facts.","I help her every morning. She doesn't drink coffee. Does she sleep well?","always, usually, every day, on Mondays"],
+ ["Simple past","Finished actions at a specific time.","We arrived on Sunday. I didn't bring my charger. Did you swim?","yesterday, last night, ago, in 2023, on Monday"],
+ ["Present continuous","Happening now or this week.","She is sleeping now. We are traveling this week. Are you driving?","now, right now, look!, this week, at the moment"],
+ ["Present perfect","Experience or result now, no specific time.","I have never been here. She has already eaten. Have you ever seen…?","ever, never, already, yet, just, since, for"],
+ ["Will","Quick decisions, offers, promises, predictions.","Don't worry, I'll carry it. I won't forget. Will you need a jacket?","I think…, maybe, probably, OK, I'll…"],
+ ["Going to","Plans you already decided.","We are going to visit the zoo tomorrow. I'm not going to cook tonight.","tomorrow, next week, tonight (plans)"]
+];
+document.getElementById('tmap').innerHTML=T.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p><small><b>Examples:</b> ${t[2]}</small><small><b>Signal words:</b> ${t[3]}</small></div>`).join('');
+
+let L=[
+{id:"clues",n:"Level 1",name:"Clue hunt",type:"mc",intro:"Every sentence has a clue: a time word or a situation. Find the clue and choose the correct verb.",items:[
+ ["At the Golden Gate Bridge","Look outside! We ___ the Golden Gate Bridge right now.",["will cross","are crossing","have crossed","were crossing"],1,"“Look outside!” and “right now” mean the action is happening at this moment: present continuous."],
+ ["Daily routine","Every morning at 8, I ___ Mrs. Lane's medicine schedule.",["checks","checked","checking","check"],3,"“Every morning” is a routine: simple present. With I, there is no -s."],
+ ["At the hotel","I ___ my phone charger last night, so I bought a new one today.",["didn't bring","haven't brought","don't bring","won't bring"],0,"“Last night” is a finished time: simple past negative = didn't + base verb."],
+ ["Mrs. Lane's experience","Mrs. Lane ___ California three times, and this trip is her favorite.",["visited","is visiting","has visited","will visit"],2,"Life experience with a number of times and no specific date: present perfect."],
+ ["Tomorrow's plan","We bought the tickets online. Tomorrow we ___ to visit the San Diego Zoo.",["were going","are going","have gone","will going"],1,"The tickets are bought, so it's a plan: be + going to + verb."],
+ ["Mrs. Lane's suitcase","Mrs. Lane: “This suitcase is so heavy!” Claudia: “Don't worry. I ___ you.”",["am helping","was helping","have helped","will help"],3,"A quick offer, decided in the moment: will + verb."],
+ ["Whale watching tour","We ___ any whales yet, but the tour isn't over.",["haven't seen","didn't see","aren't seeing","won't see"],0,"“Yet” goes with present perfect: haven't + past participle (seen)."],
+ ["Yesterday","Yesterday Mrs. Lane ___ tired, so we stayed at the hotel.",["feels","has felt","felt","is feeling"],2,"“Yesterday” = simple past. Feel → felt (irregular)."],
+ ["In the lobby","Right now Mrs. Lane ___ a nap, so I am reading in the lobby.",["takes","is taking","has taken","took"],1,"“Right now” = present continuous: is + taking."],
+ ["Since Saturday","I ___ in California since Saturday, and I love the weather.",["am","was","will be","have been"],3,"“Since + a starting point” = present perfect: I have been here since Saturday."]
+]},
+{id:"diary",n:"Level 2",name:"Trip diary",type:"gap",intro:"Claudia is writing her travel diary. Complete it with the correct form of each verb. Contractions (I'm, haven't) are OK.",parts:[
+ "Dear diary, this week I ",["travel",["am traveling","'m traveling","am travelling","'m travelling"]]," in California with Mrs. Lane. We ",["arrive",["arrived"]]," in Los Angeles last Sunday. On Monday we ",["visit",["visited"]]," Santa Monica Pier, and Mrs. Lane ",["buy",["bought"]]," a big straw hat. Every morning I ",["help",["help"]]," her with breakfast and I ",["check",["check"]]," her medicine. She ",["not / like",["doesn't like","does not like"]]," hot food, so I order for her. Right now she ",["sleep",["is sleeping","'s sleeping"]]," and I ",["write",["am writing","'m writing"]]," this diary. We ",["not / see",["haven't seen","have not seen"]]," the Golden Gate Bridge yet, but tomorrow we ",["drive · going to",["are going to drive","'re going to drive"]]," to San Francisco. I think I ",["take · will",["will take","'ll take"]]," a lot of photos! I ",["never / be",["have never been","'ve never been"]]," to San Francisco before."
+]},
+{id:"facts",n:"Level 3",name:"Fix the facts",type:"neg",intro:"Mrs. Lane's daughter sent a message to her brother, but some facts are wrong. Write each sentence in the negative. Keep the same tense!",items:[
+ ["Mom eats dinner at 9 p.m.","She eats at 6.","Mom doesn't eat dinner at 9 p.m.",["mom doesn't eat dinner at 9 pm","mom does not eat dinner at 9 pm"]],
+ ["Claudia drove to San Diego yesterday.","They took the train.","Claudia didn't drive to San Diego yesterday.",["claudia didn't drive to san diego yesterday","claudia did not drive to san diego yesterday"]],
+ ["They are staying at a hotel in Malibu.","They are in Santa Barbara.","They aren't staying at a hotel in Malibu.",["they aren't staying at a hotel in malibu","they are not staying at a hotel in malibu","they're not staying at a hotel in malibu"]],
+ ["Mom has visited Hawaii.","She has only visited California and Texas.","Mom hasn't visited Hawaii.",["mom hasn't visited hawaii","mom has not visited hawaii","mom has never visited hawaii"]],
+ ["They will come home on Friday.","They come home on Sunday.","They won't come home on Friday.",["they won't come home on friday","they will not come home on friday"]],
+ ["Claudia is going to cook tonight.","They have a reservation at a restaurant.","Claudia isn't going to cook tonight.",["claudia isn't going to cook tonight","claudia is not going to cook tonight","claudia's not going to cook tonight"]]
+]},
+{id:"ask",n:"Level 4",name:"Question builder",type:"order",intro:"Claudia needs to ask questions during the trip. Tap the words in the correct order. Careful: every question has one extra word you don't need!",items:[
+ ["Good morning at the hotel. Ask Mrs. Lane about last night.","Did you sleep well last night?","do"],
+ ["In the car. Ask Mrs. Lane how she feels at this moment.","Are you feeling tired right now?","do"],
+ ["Planning the weekend. Ask about her life experience.","Have you ever been to Napa Valley?","did"],
+ ["At the museum door. Ask about the regular schedule.","What time does the museum open?","is"],
+ ["Planning dinner. Ask about the plan for tonight.","Are we going to eat at the hotel tonight?","will"],
+ ["Before you go out. Ask about a future need.","Will you need your jacket today?","are"]
+]},
+{id:"talk",n:"Level 5",name:"What do you say?",type:"mc",intro:"Real situations on the trip. Choose the best answer: correct grammar AND the right meaning.",items:[
+ ["Mrs. Lane asks","“Have you packed my medicine, Claudia?”",["Yes, I'm going to pack it later.","Yes, I have already packed it.","Yes, I was packing it right now.","Yes, I pack it already this time."],1,"She asks about a result now. “Yes, I have already packed it” uses present perfect + already."],
+ ["Mrs. Lane asks","“What are you doing, Claudia?”",["I do the laundry on Mondays.","I did the laundry this morning.","I have done the laundry twice.","I'm doing the laundry right now."],3,"“What are you doing?” is present continuous, so the answer is present continuous too."],
+ ["The hotel receptionist asks","“When did you arrive?”",["We arrived on Sunday afternoon.","We have arrived on Sunday night.","We are arriving Sunday morning.","We will arrive on Sunday again."],0,"A question with “When did…?” needs simple past. Present perfect never goes with a specific day."],
+ ["Mrs. Lane's daughter calls","“What are your plans for tomorrow?”",["We visited the pier yesterday.","We have visited the pier twice.","We're going to visit the pier.","We visit the pier every year."],2,"“Plans” = going to."],
+ ["Mrs. Lane says","“Oh no! I left my sunglasses in the car!”",["Don't worry, I'm getting them yesterday.","Don't worry, I'll get them for you now.","Don't worry, I have got them before now.","Don't worry, I got them for you tomorrow."],1,"A quick offer decided in the moment: I'll (will) + verb."],
+ ["A tourist at the beach asks","“Have you ever seen the Pacific Ocean?”",["Yes, I see it every single day.","No, I didn't ever see it before.","Yes, I am seeing it last year.","No, I've never seen it before."],3,"“Have you ever…?” asks about experience: answer with present perfect (I've never seen)."],
+ ["The nurse calls and asks","“How does Mrs. Lane usually sleep?”",["She usually sleeps very well.","She is usually sleeping well.","She has usually slept so well.","She will usually sleep so well."],0,"“Usually” = routine = simple present: she sleeps (with -s)."],
+ ["A friend texts you","“How's California? What did you do yesterday?”",["We go to a museum on Fridays.","We have gone to a museum now.","We went to a museum downtown.","We are going to a museum soon."],2,"“What did you do yesterday?” needs simple past: go → went."]
+]},
+{id:"speak",n:"Level 6",name:"Speaking missions",type:"speak",intro:"Now speak! Read the mission, press Start and talk until the timer ends. Then type what you said (or the main sentences) and press “Check my tenses”.",items:[
+ ["Call your teacher","Tell your English teacher about your week in California.",90,["pcont","past","pperf","going"],"This week I'm traveling in California with Mrs. Lane. We arrived in Los Angeles on Sunday and yesterday we visited Santa Monica. I have already seen the Pacific Ocean, but I haven't seen the Golden Gate Bridge yet. Tomorrow we're going to drive to San Francisco."],
+ ["Mrs. Lane's routine","Describe a normal day with Mrs. Lane at home, and how this week is different.",90,["pres","pcont"],"At home, I usually make her breakfast at 8 and I always check her medicine. She doesn't like hot food. She takes a walk every afternoon. But this week we are staying in a hotel, and we are eating in restaurants."],
+ ["At the front desk","The receptionist asks about your plans. Explain them and offer to do something.",60,["going","will"],"Tomorrow we're going to visit the zoo and on Friday we're going to drive to Santa Barbara. Oh, Mrs. Lane needs extra towels? Don't worry, I'll take them to the room."],
+ ["Life in the USA","Talk about your experiences in the United States: places, food, people.",90,["pperf","past"],"I have lived in the USA for some years. I have visited Texas and Florida, but I have never been to New York. I went to Miami in 2023 and I ate amazing Cuban food."],
+ ["Something went wrong","Tell a small problem from the trip (something you forgot, lost or missed) and what you will do now.",90,["past","pperf","will"],"Yesterday I forgot Mrs. Lane's pills in the car. I didn't notice until dinner. Now I have put them in her bag, and I will check the bag every morning."],
+ ["Interview Mrs. Lane","Ask Mrs. Lane five questions, one in each tense. Then imagine her answers.",120,["q"],"Do you like the ocean? Did you sleep well? Are you feeling OK right now? Have you ever been to Napa Valley? Are we going to eat at the hotel tonight? Will you need your jacket?"]
+]}
+];
+
+const P=new URLSearchParams(location.search);
+const NAME=(P.get('alumno')||'').replace(/[^\p{L} -]/gu,'').trim().slice(0,30);
+if(NAME){document.getElementById('back').href='../../index.html?alumno='+encodeURIComponent(NAME)+'#rutas';document.getElementById('h1').textContent=NAME+"'s California trip";document.title=NAME+"'s California trip"}
+L=JSON.parse(JSON.stringify(L).split('Claudia').join(NAME||'Sofia'));
+const NM={pres:"Simple present",past:"Simple past",pcont:"Present continuous",pperf:"Present perfect",will:"Will",going:"Going to",q:"Questions (?)"};
+const IRR="went|saw|bought|took|ate|had|was|were|did|made|got|came|drove|flew|slept|felt|met|left|spent|gave|told|said|found|wore|swam|forgot|lost|wrote|ran|sat|paid|brought|thought|knew|began|put|chose|woke|fell|sent|heard|kept|became";
+const PP="been|gone|seen|done|eaten|taken|made|had|bought|visited|lived|met|tried|written|forgotten|lost|put|told|found|given|known|flown|driven|slept|worked|traveled|travelled|packed|finished|called|checked|already|never|ever|just";
+const DET={
+ pperf:new RegExp(`\\b(have|has|haven't|hasn't|i've|we've|you've|they've|she's|he's)\\s+(not\\s+)?(\\w+\\s+)?(${PP}|\\w+ed)\\b`,'i'),
+ going:/\b(am|is|are|i'm|we're|you're|they're|she's|he's|isn't|aren't)\s+(not\s+)?going to\s+\w+/i,
+ will:/\b(will|won't|\w+'ll)\s+(not\s+)?\w+/i,
+ pcont:/\b(am|is|are|i'm|we're|you're|they're|she's|he's|isn't|aren't)\s+(not\s+)?(?!going to)\w+ing\b/i,
+ past:new RegExp(`(^|[^\\w'])(?<!have |has |i've |we've )(${IRR}|didn't|\\w+ed)\\b`,'i'),
+ pres:/\b(usually|always|often|sometimes|every (day|morning|night|week|afternoon)|don't|doesn't|on (mondays|weekends))\b|\b(she|he|it)\s+(\w+s)\b/i,
+ q:/\?/
+};
+
+let S={};try{S=JSON.parse(localStorage.getItem('vt-'+NAME)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('vt-'+NAME,JSON.stringify(S))}catch(e){}};
+const rec=(lv,i,v)=>{S[lv]=S[lv]||{};if(!(i in S[lv]))S[lv][i]=v;save();tally()};
+const count=l=>l.type=="gap"?l.parts.filter(p=>Array.isArray(p)).length:l.items.length;
+function tally(){let tot=0,ok=0;L.forEach(l=>{tot+=count(l);const s=S[l.id]||{};ok+=Object.values(s).filter(Boolean).length});
+ document.getElementById('pts').textContent=ok*10+" points";const p=Math.round(ok/tot*100);
+ document.getElementById('pct').textContent=p+"%";document.getElementById('barFill').style.width=p+"%"}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]/g,'').replace(/(\d)\s*p\s*m\b/g,'$1 pm').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const nav=document.getElementById('nav'),st=document.getElementById('stage');
+let cur=0;
+function drawNav(){nav.innerHTML=L.map((l,i)=>`<button data-i="${i}" aria-current="${i==cur}"><b>${l.n}</b>${l.name}</button>`).join('')}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+function go(i){cur=i;drawNav();render();location.hash=L[i].id;st.scrollIntoView({block:"start"})}
+
+function render(){const l=L[cur];let h=`<div class="lhead"><h2>${l.name}</h2><p>${l.intro}</p></div>`;
+ if(l.type=="mc")h+=`<div class="cards">${l.items.map((it,i)=>`<div class="card" data-i="${i}"><div class="ctx">${it[0]}</div><p class="q">${it[1].replace('___','<b>_____</b>')}</p><div class="opts">${it[2].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}</div>`;
+ if(l.type=="gap"){let k=0;h+=`<div class="story">${l.parts.map(p=>Array.isArray(p)?`<input data-k="${k++}" aria-label="${p[0]}" autocomplete="off" autocapitalize="off" spellcheck="false"> <em>(${p[0]})</em>`:p).join('')}<div class="act"><button class="btn" id="chk">Check my diary</button><button class="ghost" id="shw">Show answers</button></div><div class="fb" id="gfb"></div></div>`}
+ if(l.type=="neg")h+=`<div class="cards">${l.items.map((it,i)=>`<div class="card row" data-i="${i}"><div class="ctx">Wrong fact · real fact: ${it[1]}</div><p class="q">${it[0]}</p><input placeholder="Write the negative sentence" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="act"><button class="btn">Check</button></div><div class="fb"></div></div>`).join('')}</div>`;
+ if(l.type=="order")h+=`<div class="cards">${l.items.map((it,i)=>{const w=shuffle(it[1].replace('?','').split(' ').map((x,i)=>i?x:x.toLowerCase()).concat(it[2]));return `<div class="card" data-i="${i}"><div class="ctx">${it[0]}</div><div class="ans tiles" aria-label="Your question"></div><div class="tiles bank">${w.map(x=>`<button class="tile">${x=="i"?"I":x}</button>`).join('')}</div><div class="act"><button class="btn ck">Check</button><button class="ghost rs">Reset</button></div><div class="fb"></div></div>`}).join('')}</div>`;
+ if(l.type=="speak")h+=`<div class="cards">${l.items.map((it,i)=>`<div class="card" data-i="${i}" data-t="${it[2]}"><div class="ctx">Mission ${i+1} · ${it[0]}</div><p class="q">${it[1]}</p><div class="chips">${it[3].map(c=>`<span class="chip" data-c="${c}">${NM[c]}</span>`).join('')}</div><div class="act" style="align-items:center"><span class="timer">${fmt(it[2])}</span><button class="btn go">Start</button></div><textarea placeholder="Type what you said…"></textarea><div class="act"><button class="btn ck">Check my tenses</button><button class="ghost md">Show a model answer</button></div><div class="fb"></div><div class="model">${it[4]}</div></div>`).join('')}</div><p class="note">The tense checker looks for common patterns. It is a helper, not a teacher: your teacher will give you the real feedback.</p>`;
+ const nx=cur<L.length-1?`<button id="nx">Next: ${L[cur+1].name} →</button>`:`<button id="nx">Back to Level 1</button>`;
+ h+=`<div class="done"><span>When you finish, continue the trip.</span>${nx}</div>`;
+ st.innerHTML=h;bind(l)}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,'0')}
+
+let timers=[];
+function bind(l){timers.forEach(clearInterval);timers=[];
+ document.getElementById('nx').onclick=()=>go(cur<L.length-1?cur+1:0);
+ if(l.type=="mc")st.querySelectorAll('.card').forEach(c=>{const it=l.items[+c.dataset.i];c.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,ok=j==it[3];
+  b.classList.add(ok?'ok':'no');const f=c.querySelector('.fb');f.className='fb show '+(ok?'good':'bad');f.textContent=(ok?'✓ Correct! ':'✗ Not this one. Try again. ')+(ok?it[4]:'');
+  rec(l.id,c.dataset.i,ok);if(ok)c.querySelectorAll('.opt').forEach(x=>x.disabled=true);else b.disabled=true})});
+ if(l.type=="gap"){const gaps=l.parts.filter(p=>Array.isArray(p)),ins=[...st.querySelectorAll('.story input')];
+  document.getElementById('chk').onclick=()=>{let n=0;ins.forEach((x,k)=>{const ok=gaps[k][1].includes(norm(x.value));x.className=ok?'ok':'no';if(ok)n++;if(x.value.trim())rec(l.id,k,ok)});
+   const f=document.getElementById('gfb');f.className='fb show '+(n==ins.length?'good':'bad');f.textContent=n==ins.length?'✓ Perfect diary! All '+n+' verbs are correct.':`${n} of ${ins.length} correct. Look at the dashed boxes again: check the time words around them.`};
+  document.getElementById('shw').onclick=()=>ins.forEach((x,k)=>{if(x.className!='ok'){x.value=gaps[k][1][0];x.className='no'}})}
+ if(l.type=="neg")st.querySelectorAll('.card').forEach(c=>{const it=l.items[+c.dataset.i],inp=c.querySelector('input'),f=c.querySelector('.fb');
+  const chk=()=>{const ok=it[3].includes(norm(inp.value));f.className='fb show '+(ok?'good':'bad');f.textContent=ok?'✓ Correct! Now say the real fact out loud: '+it[1]:'✗ Not yet. Keep the same tense. One correct answer: '+it[2];rec(l.id,c.dataset.i,ok)};
+  c.querySelector('.btn').onclick=chk;inp.onkeydown=e=>{if(e.key=='Enter')chk()}});
+ if(l.type=="order")st.querySelectorAll('.card').forEach(c=>{const it=l.items[+c.dataset.i],ans=c.querySelector('.ans'),bank=c.querySelector('.bank'),f=c.querySelector('.fb');
+  bank.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)ans.appendChild(t)});
+  ans.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)bank.appendChild(t)});
+  c.querySelector('.rs').onclick=()=>[...ans.children].forEach(t=>bank.appendChild(t));
+  c.querySelector('.ck').onclick=()=>{const got=[...ans.children].map(t=>t.textContent).join(' ');const ok=norm(got)==norm(it[1]);
+   f.className='fb show '+(ok?'good':'bad');f.textContent=ok?'✓ Great question! Say it out loud: '+it[1]:'✗ Not yet. Think: what tense is it? Which helper word starts the question?';rec(l.id,c.dataset.i,ok)}});
+ if(l.type=="speak")st.querySelectorAll('.card').forEach(c=>{const it=l.items[+c.dataset.i],tm=c.querySelector('.timer'),gb=c.querySelector('.go'),f=c.querySelector('.fb');let left=it[2],iv=null;
+  gb.onclick=()=>{if(iv){clearInterval(iv);iv=null;gb.textContent='Start';return}if(left<=0)left=it[2];gb.textContent='Pause';iv=setInterval(()=>{left--;tm.textContent=fmt(left);if(left<=0){clearInterval(iv);iv=null;gb.textContent='Again';tm.textContent="Time!"}},1000);timers.push(iv)};
+  c.querySelector('.md').onclick=()=>c.querySelector('.model').classList.toggle('show');
+  c.querySelector('.ck').onclick=()=>{const txt=c.querySelector('textarea').value;if(!txt.trim()){f.className='fb show bad';f.textContent='Type what you said first.';return}
+   let found=0;c.querySelectorAll('.chip').forEach(ch=>{const k=ch.dataset.c;const on=k=='q'?(txt.match(/\?/g)||[]).length>=5:DET[k].test(txt);ch.classList.toggle('on',on);if(on)found++});
+   const all=found==it[3].length;f.className='fb show '+(all?'good':'bad');f.textContent=all?'✓ Mission complete! You used all the target structures.':'Almost! Try again and add the structures that are not highlighted.';rec(l.id,c.dataset.i,all)}});
+}
+const h=location.hash.slice(1),hi=L.findIndex(l=>l.id==h);cur=hi<0?0:hi;
+drawNav();render();tally();
+}
+</script>
+</body>
+</html>
