@@ -12,32 +12,32 @@
    COLOUR and TYPE: Jeeffry Montenegro brand only: petróleo, azul verdoso, salvia, niebla, pizarra (+ niebla-tinta). DM Serif Display titles, DM Sans text.
    LAYOUT: one 880px column; section rail above; stacks on a phone. */
 :root{color-scheme:light dark;
---bg:light-dark(#FFFFFF,#0F4C5C);--card:light-dark(#DCE8E6,#1B6B7A);--paper:light-dark(#FFFFFF,#0F4C5C);
---ink:light-dark(#2F3E46,#F2F7F6);--head:light-dark(#0F4C5C,#F2F7F6);--muted:light-dark(#1B6B7A,#CFE0DD);
---acc:light-dark(#0F4C5C,#E8B630);--accInk:light-dark(#F2F7F6,#0F4C5C);--line:light-dark(#E8B630,#E8B630);
---good:light-dark(#1B6B7A,#E8B630);--shadow:0 6px 16px rgba(15,76,92,.14)}
+--bg:light-dark(#FFFFFF,#003851);--card:light-dark(#E3E7EB,#00629B);--paper:light-dark(#FFFFFF,#003851);
+--ink:light-dark(#3A444D,#F3F5F7);--head:light-dark(#003851,#F3F5F7);--muted:light-dark(#00629B,#D5DBE0);
+--acc:light-dark(#003851,#00B2FF);--accInk:light-dark(#F3F5F7,#003851);--line:light-dark(#00B2FF,#00B2FF);
+--good:light-dark(#00629B,#00B2FF);--shadow:0 6px 16px rgba(0,56,81,.14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--head);margin:0;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:22px}
 p{margin:0}
-.top{background:#0F4C5C;color:#F2F7F6;padding:28px max(5vw,16px) 22px}
+.top{background:#003851;color:#F3F5F7;padding:28px max(5vw,16px) 22px}
 .top .in{max-width:880px;margin:0 auto;display:grid;gap:10px}
-.top h1{color:#F2F7F6}.top h1 i{color:#E8B630}
-.lbl{font-size:13px;font-weight:700;letter-spacing:2px;color:#E8B630}
-.rail{background:#1B6B7A;padding:10px max(5vw,16px)}
+.top h1{color:#F3F5F7}.top h1 i{color:#00B2FF}
+.lbl{font-size:13px;font-weight:700;letter-spacing:2px;color:#00B2FF}
+.rail{background:#00629B;padding:10px max(5vw,16px)}
 @media(min-width:900px){.rail{position:sticky;top:0;z-index:5}}
 .rail .in{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.pill{flex:none;font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:1px solid #E8B630;background:transparent;color:#F2F7F6;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
-.pill.on{background:#F2F7F6;color:#0F4C5C;border-color:#F2F7F6}.pill.dn{background:#E8B630;color:#0F4C5C;border-color:#E8B630}
+.pill{flex:none;font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:1px solid #00B2FF;background:transparent;color:#F3F5F7;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
+.pill.on{background:#F3F5F7;color:#003851;border-color:#F3F5F7}.pill.dn{background:#00B2FF;color:#003851;border-color:#00B2FF}
 .pill:disabled{opacity:.45;cursor:not-allowed}
-.bar{height:6px;background:#0F4C5C;border-radius:3px;max-width:880px;margin:8px auto 0;overflow:hidden}.bar i{display:block;height:100%;background:#E8B630;transition:width .4s}
+.bar{height:6px;background:#003851;border-radius:3px;max-width:880px;margin:8px auto 0;overflow:hidden}.bar i{display:block;height:100%;background:#00B2FF;transition:width .4s}
 main{max-width:880px;margin:0 auto;padding:28px max(4vw,16px) 64px;display:grid;gap:22px}
 .card{background:var(--card);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);display:grid;gap:12px}
-.dark{background:#0F4C5C;color:#F2F7F6;border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:10px}
-.dark h3,.dark h2{color:#F2F7F6}.dark i{color:#E8B630}
+.dark{background:#003851;color:#F3F5F7;border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:10px}
+.dark h3,.dark h2{color:#F3F5F7}.dark i{color:#00B2FF}
 .mhead{display:grid;gap:6px}.mhead .lbl{color:var(--muted)}
 .goal{display:flex;gap:10px;align-items:flex-start;font-size:16px}.goal svg{flex:none;margin-top:3px}
 .btn{font:700 16px 'DM Sans',sans-serif;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;min-height:46px;background:var(--acc);color:var(--accInk);justify-self:start;box-shadow:var(--shadow)}
@@ -52,17 +52,17 @@ main{max-width:880px;margin:0 auto;padding:28px max(4vw,16px) 64px;display:grid;
 .fb{border-radius:12px;padding:12px 16px;background:var(--paper);border-left:4px solid var(--acc);font-size:16px}
 .fb strong{color:var(--head)}
 .chip{font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:2px solid var(--line);background:transparent;color:var(--head);cursor:pointer;min-height:40px;text-align:left}
-.chip.right{background:#1B6B7A;color:#F2F7F6;border-color:#1B6B7A}.chip.wrong{border-style:dashed}.chip:disabled{cursor:default}
+.chip.right{background:#00629B;color:#F3F5F7;border-color:#00629B}.chip.wrong{border-style:dashed}.chip:disabled{cursor:default}
 .sortrow{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
 .sortrow .btns{display:flex;gap:8px;flex-wrap:wrap}
 textarea{width:100%;font:16px/1.5 'DM Sans',sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px;min-height:84px;resize:vertical}
-:focus-visible{outline:3px solid #E8B630;outline-offset:2px}
+:focus-visible{outline:3px solid #00B2FF;outline-offset:2px}
 label.q{font-weight:700;color:var(--head)}
 .hint{font-size:14px;color:var(--muted)}
 .warn{font-size:14px;font-weight:700;color:var(--head)}
 .clear{display:grid;gap:10px}
 .cstep{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;background:var(--paper);border-radius:12px;padding:14px 16px;align-items:start}
-.letter{width:54px;height:54px;border-radius:12px;background:#0F4C5C;color:#E8B630;font-family:'DM Serif Display',Georgia,serif;font-size:32px;display:grid;place-items:center}
+.letter{width:54px;height:54px;border-radius:12px;background:#003851;color:#00B2FF;font-family:'DM Serif Display',Georgia,serif;font-size:32px;display:grid;place-items:center}
 .cstep q{display:block;font-style:italic;color:var(--head);margin-top:6px}
 .ghost .letter{background:var(--card);color:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -70,10 +70,10 @@ label.q{font-weight:700;color:var(--head)}
 @media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .flip{background:var(--paper);border-radius:12px;padding:16px;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:8px;min-height:110px;align-content:start}
 .flip b{color:var(--head);font-size:18px}
-.flip.open{background:#1B6B7A;color:#F2F7F6;border-color:#1B6B7A}.flip.open b,.flip.open .hint{color:#F2F7F6}
+.flip.open{background:#00629B;color:#F3F5F7;border-color:#00629B}.flip.open b,.flip.open .hint{color:#F3F5F7}
 .flip q{font-style:italic}
-.qual{background:#0F4C5C;color:#F2F7F6;border-radius:12px;padding:16px;display:grid;gap:4px}
-.qual b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:22px;color:#E8B630}
+.qual{background:#003851;color:#F3F5F7;border-radius:12px;padding:16px;display:grid;gap:4px}
+.qual b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:22px;color:#00B2FF}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
 .ver{font:inherit;color:inherit;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;display:grid;gap:8px;align-content:start}
@@ -81,35 +81,35 @@ label.q{font-weight:700;color:var(--head)}
 .ver .vl{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--muted)}
 .built{min-height:64px;background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
 .built .piece{display:flex;gap:10px;align-items:flex-start}
-.built .piece span.n{flex:none;width:26px;height:26px;border-radius:999px;background:#1B6B7A;color:#F2F7F6;display:grid;place-items:center;font-size:13px;font-weight:700}
+.built .piece span.n{flex:none;width:26px;height:26px;border-radius:999px;background:#00629B;color:#F3F5F7;display:grid;place-items:center;font-size:13px;font-weight:700}
 .chunks{display:grid;gap:8px}
 table.data{border-collapse:collapse;width:100%;font-size:16px;background:var(--paper);border-radius:12px;overflow:hidden}
 table.data th,table.data td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--card)}
-table.data th{background:#0F4C5C;color:#F2F7F6}
+table.data th{background:#003851;color:#F3F5F7}
 table.data td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.model{background:#0F4C5C;color:#F2F7F6;border-radius:12px;padding:16px 18px;display:grid;gap:8px}
-.model q{font-family:'DM Serif Display',Georgia,serif;font-size:19px;line-height:1.4;color:#F2F7F6}
-.model .lbl{color:#E8B630}
+.model{background:#003851;color:#F3F5F7;border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.model q{font-family:'DM Serif Display',Georgia,serif;font-size:19px;line-height:1.4;color:#F3F5F7}
+.model .lbl{color:#00B2FF}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:16px;cursor:pointer}
-.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1B6B7A}
-.listen{font:600 13px 'DM Sans',sans-serif;border:1px solid #E8B630;background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px;justify-self:start}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#00629B}
+.listen{font:600 13px 'DM Sans',sans-serif;border:1px solid #00B2FF;background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px;justify-self:start}
 .msg{display:flex;gap:10px;align-items:flex-start}
-.av{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-weight:700;color:#F2F7F6;background:#2F3E46;flex:none}
+.av{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-weight:700;color:#F3F5F7;background:#3A444D;flex:none}
 .bub{background:var(--paper);border-radius:4px 14px 14px 14px;padding:10px 14px}
 .bub b{display:block;font-size:13px;color:var(--muted)}
-details.dark summary{cursor:pointer;font-weight:700;color:#E8B630;letter-spacing:2px;font-size:13px;min-height:32px}
+details.dark summary{cursor:pointer;font-weight:700;color:#00B2FF;letter-spacing:2px;font-size:13px;min-height:32px}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.fresh .anim{animation:in .3s ease-out both}@keyframes in{from{opacity:.3;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
-<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#E8B630;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+<div style="background:#003851;color:#F3F5F7;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#00B2FF;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F3F5F7;opacity:.9">Versión de muestra</span></div>
 
 <header class="top"><div class="in">
 <p class="lbl">INTERACTIVE LESSON · ABOUT 38 MINUTES · FOR YOU</p>
 <h1>Feedback that <i>helps</i></h1>
-<p style="color:#DCE8E6;max-width:64ch"><b>Objective:</b> deliver specific, constructive, evidence-based feedback that helps people understand performance gaps and identify improvement actions.</p>
+<p style="color:#E3E7EB;max-width:64ch"><b>Objective:</b> deliver specific, constructive, evidence-based feedback that helps people understand performance gaps and identify improvement actions.</p>
 </div></header>
 <nav class="rail" aria-label="Sections"><div class="in" id="rail"></div><div class="bar"><i id="bar"></i></div></nav>
 <main id="main"></main>
@@ -223,8 +223,8 @@ const unlocked=i=>i===0||M.slice(0,i).every((_,k)=>st.done[k]);
 
 /* ---------- PIECES ---------- */
 function formula(open){return`<details class="dark anim" ${open?"open":""}><summary>THE CLEAR FEEDBACK FRAMEWORK</summary><div style="display:grid;gap:10px;margin-top:12px">
- ${CLEAR.map(c=>`<div style="display:flex;gap:12px;align-items:flex-start"><span class="letter" style="width:38px;height:38px;font-size:22px;background:#1B6B7A;color:#F2F7F6;border-radius:10px;flex:none">${c[0]}</span><p><b>${c[1]}.</b> ${c[2]}</p></div>`).join("")}
- <p style="border-top:1px solid #1B6B7A;padding-top:10px"><b>Before you speak, check:</b> Is it specific? Is it based on evidence? Does it lead to an action?</p></div></details>`}
+ ${CLEAR.map(c=>`<div style="display:flex;gap:12px;align-items:flex-start"><span class="letter" style="width:38px;height:38px;font-size:22px;background:#00629B;color:#F3F5F7;border-radius:10px;flex:none">${c[0]}</span><p><b>${c[1]}.</b> ${c[2]}</p></div>`).join("")}
+ <p style="border-top:1px solid #00629B;padding-top:10px"><b>Before you speak, check:</b> Is it specific? Is it based on evidence? Does it lead to an action?</p></div></details>`}
 function head(i,goal){return`<section class="mhead anim"><p class="lbl">SECTION ${i+1} OF ${M.length} · ABOUT ${M[i].min} MIN</p><h2>${M[i].t}</h2><p class="goal">${target}<span><b>Your goal:</b> ${goal}</span></p></section>${i>0?formula(false):""}`}
 function nav(i){const d=isDone[i]();return`<div class="nav">${i>0?`<button class="btn soft sm" data-act="go" data-i="${i-1}" type="button">Back</button>`:"<span></span>"}
  ${i<M.length-1?`<div class="row"><span class="hint" id="navmsg">${d?"Section complete.":"Finish the activities above to continue."}</span><button class="btn" data-act="next" type="button" ${d?"":"disabled"}>Next section</button></div>`:""}</div>`}
@@ -289,7 +289,7 @@ ${field("t1.e","E · Explore the causes (a question)","What…?")}
 ${field("t1.a","A · Agree on an action (with an owner and a date)","Let’s… by…")}
 ${field("t1.r","R · Review the results","Let’s meet on…")}
 ${st.t1Rev?"":`<button class="btn" data-act="rev" data-v="t1Rev" data-req="t1.c,t1.l,t1.e,t1.a,t1.r" type="button" ${t1ok?"":"disabled"}>Compare with the model</button>`}
-${st.t1Rev?`<div class="model"><p class="lbl">ONE STRONG ANSWER</p>${T1MODEL.map(m=>`<p><b style="color:#E8B630">${m[0]}</b> ${m[1]}</p>`).join("")}${listen(T1MODEL.map(m=>m[1]).join(" "))}</div>
+${st.t1Rev?`<div class="model"><p class="lbl">ONE STRONG ANSWER</p>${T1MODEL.map(m=>`<p><b style="color:#00B2FF">${m[0]}</b> ${m[1]}</p>`).join("")}${listen(T1MODEL.map(m=>m[1]).join(" "))}</div>
 <div class="paper"><h3>Check your feedback</h3><p class="hint">Tick only what your feedback really did.</p>${["My facts used numbers, not opinions.","I explained the cost of the problem (rework).","My question asked about the situation, not about Carlos as a person.","My action has an owner and a date.","I recognized the progress without hiding the problem."].map((c,k)=>`<label class="check"><input type="checkbox" data-act="chk" data-key="t1Chk" data-i="${k}" ${st.t1Chk[k]?"checked":""}> ${c}</label>`).join("")}
 ${Object.values(st.t1Chk).filter(Boolean).length<3?`<p class="hint">Tick at least 3 to continue. If you can’t, improve your boxes using the model, then tick.</p>`:""}</div>`:""}</div>
 ${st.t1Rev&&Object.values(st.t1Chk).filter(Boolean).length>=3?`<div class="card anim"><p class="lbl" style="color:var(--muted)">TASK 2 OF 3 · PUSHBACK</p><h3>Carlos disagrees</h3>

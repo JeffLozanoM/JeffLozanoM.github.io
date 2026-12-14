@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--oro:#E8B630;--pet:#0F4C5C;--teal:#1B6B7A;--sal:#8BC4B9;--nie:#F2F7F6;--piz:#2F3E46;--tin:#DCE8E6}
+:root{--oro:#00B2FF;--pet:#003851;--teal:#00629B;--sal:#8FE3FF;--nie:#F3F5F7;--piz:#3A444D;--tin:#E3E7EB}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#FFFFFF;color:var(--piz);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--pet)}
 a{color:var(--pet)}
 .tag{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--teal);text-transform:uppercase}
 .btn{font:700 16px "DM Sans",sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;background:var(--pet);color:var(--nie)}
-.btn.s{background:var(--oro);color:#2F3E46}.btn.t{background:var(--teal);color:var(--nie)}.btn.o{background:transparent;color:var(--pet);border:2px solid var(--teal)}
+.btn.s{background:#8222A5;color:#fff}.btn.t{background:var(--teal);color:var(--nie)}.btn.o{background:transparent;color:var(--pet);border:2px solid var(--teal)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 .mono{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--oro);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:19px;color:var(--nie)}
 [hidden]{display:none!important}
@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="login" id="login">
  <div class="l">
   <a class="back" href="../index.html">← Volver al sitio</a>
-  <div style="display:flex;align-items:center;gap:12px"><span class="mono">JM</span><span class="tag" style="color:var(--sal)">Espacio de estudiantes</span></div>
+  <div style="display:flex;align-items:center;gap:12px"><img class="mono" src="../assets/img/jeeffry-avatar.jpg" alt="" style="object-fit:cover;padding:0"><span class="tag" style="color:var(--sal)">Espacio de estudiantes</span></div>
   <h1>Tu inglés, <em>paso a paso</em></h1>
   <p>Aquí encuentras tus tareas, tus clases y la práctica que preparé para ti. Tu espacio es privado: solo se abre con tu código.</p>
  </div>
@@ -92,7 +92,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <div class="app" id="app" hidden>
  <aside class="side">
-  <div class="who"><span class="mono">JM</span><span><b>Jeeffry Montenegro</b><small>ENGLISH COACH</small></span></div>
+  <div class="who"><img class="mono" src="../assets/img/jeeffry-avatar.jpg" alt="" style="object-fit:cover;padding:0"><span><b>Jeeffry Montenegro</b><small>ENGLISH COACH</small></span></div>
   <nav class="nav" id="nav" aria-label="Mi espacio"></nav>
   <button class="out" type="button" data-out>Salir</button>
  </aside>
@@ -133,7 +133,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .step{background:var(--tin);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center}
 .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:21px;background:var(--nie);color:var(--teal);border:2px solid var(--teal)}
 .dot.ok{background:var(--pet);color:var(--nie);border-color:var(--pet)}
-.dot.now{background:var(--oro);color:#2F3E46;border-color:var(--oro)}
+.dot.now{background:var(--oro);color:var(--pet);border-color:var(--oro)}
 .step h3{font-size:21px}.step small{font-size:13px;font-weight:700;color:var(--teal)}
 .meter{height:8px;border-radius:4px;background:var(--nie);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--oro)}
 @media(max-width:600px){.step{grid-template-columns:44px minmax(0,1fr)}.step .btn{grid-column:1/-1}}
@@ -231,7 +231,7 @@ function nextAct(){return myActs().find(a=>!actProg(a).done)}
 function home(){const dt=doneTasks(),t=D.tasks.find(x=>!dt.has(x.id)),na=nextAct(),acts=myActs(),k=acts.filter(a=>actProg(a).done).length;
  return `<div class="tag">Inicio</div><h1>Hello, <em style="color:var(--teal)">${esc(first())}</em></h1>
  <div style="display:grid;gap:16px">
- <div class="welcome"><span class="mono" style="background:var(--teal)">JM</span><div><p>${esc(D.welcome)}</p><small>Profe Jeeffry</small></div></div>
+ <div class="welcome"><img class="mono" src="../assets/img/jeeffry-avatar.jpg" alt="Profe Jeeffry" style="object-fit:cover;padding:0"><div><p>${esc(D.welcome)}</p><small>Profe Jeeffry</small></div></div>
  <div class="quote"><div class="tag">Frase del día</div><p>${esc(phrase())}</p></div>
  <div class="grid2">
   <div class="card"><div class="tag">Tu próxima tarea</div>${t?`<h3>${esc(t.t)}</h3><p>${esc(t.d)}</p><div class="due">${esc(dfmt(t.due))}</div><div class="act"><a class="btn t" href="#tareas">Ver tareas</a></div>`:`<h3>¡Todo al día!</h3><p>No tienes tareas pendientes. Buen trabajo.</p>`}</div>
