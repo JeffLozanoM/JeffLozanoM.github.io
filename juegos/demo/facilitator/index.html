@@ -12,33 +12,33 @@
    COLOUR and TYPE: Jeeffry Montenegro brand only: petróleo, azul verdoso, salvia, niebla, pizarra (+ niebla-tinta for cards). DM Serif Display titles, DM Sans text.
    LAYOUT: one 880px column; sticky rail above 900px; stacks on a phone. */
 :root{color-scheme:light dark;
---bg:light-dark(#FFFFFF,#0F4C5C);--card:light-dark(#DCE8E6,#1B6B7A);--paper:light-dark(#FFFFFF,#0F4C5C);
---ink:light-dark(#0F4C5C,#F2F7F6);--head:light-dark(#0F4C5C,#F2F7F6);--muted:light-dark(#1B6B7A,#CFE0DD);
---acc:light-dark(#0F4C5C,#E8B630);--accInk:light-dark(#F2F7F6,#0F4C5C);--line:light-dark(#E8B630,#E8B630);
---good:light-dark(#1B6B7A,#E8B630);--shadow:0 6px 16px rgba(15,76,92,.14)}
+--bg:light-dark(#FFFFFF,#003851);--card:light-dark(#E3E7EB,#003851);--paper:light-dark(#FFFFFF,#003851);
+--ink:light-dark(#003851,#F3F5F7);--head:light-dark(#003851,#F3F5F7);--muted:light-dark(#003851,#D5DBE0);
+--acc:light-dark(#003851,#8222A5);--accInk:light-dark(#F3F5F7,#003851);--line:light-dark(#D5DBE0,#6B7680);
+--good:light-dark(#003851,#8222A5);--shadow:0 6px 16px rgba(0,56,81,.14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--head);margin:0;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:22px}
 p{margin:0}
-.top{background:#0F4C5C;color:#F2F7F6;padding:28px max(5vw,16px) 22px}
+.top{background:#003851;color:#F3F5F7;padding:28px max(5vw,16px) 22px}
 .top .in{max-width:880px;margin:0 auto;display:grid;gap:10px}
-.top h1{color:#F2F7F6}.top h1 i{color:#E8B630}
-.lbl{font-size:13px;font-weight:700;letter-spacing:2px;color:#E8B630}
-.rail{position:relative;background:#1B6B7A;padding:10px max(5vw,16px)}
+.top h1{color:#F3F5F7}.top h1 i{color:#D5DBE0}
+.lbl{font-size:13px;font-weight:700;letter-spacing:2px;color:#8222A5}.top .lbl{color:#D5DBE0}
+.rail{position:relative;background:#003851;padding:10px max(5vw,16px)}
 @media(min-width:900px){.rail{position:sticky;top:0;z-index:5}}
 .rail .in{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.pill{flex:none;font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:1px solid #E8B630;background:transparent;color:#F2F7F6;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
-.pill.on{background:#F2F7F6;color:#0F4C5C;border-color:#F2F7F6}
-.pill.dn{background:#E8B630;color:#0F4C5C;border-color:#E8B630}
+.pill{flex:none;font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:1px solid #8222A5;background:transparent;color:#F3F5F7;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
+.pill.on{background:#F3F5F7;color:#003851;border-color:#F3F5F7}
+.pill.dn{background:#8222A5;color:#fff;border-color:#8222A5}
 .pill:disabled{opacity:.45;cursor:not-allowed}
-.bar{height:6px;background:#0F4C5C;border-radius:3px;max-width:880px;margin:8px auto 0;overflow:hidden}.bar i{display:block;height:100%;background:#E8B630;transition:width .4s}
+.bar{height:6px;background:#003851;border-radius:3px;max-width:880px;margin:8px auto 0;overflow:hidden}.bar i{display:block;height:100%;background:#8222A5;transition:width .4s}
 main{max-width:880px;margin:0 auto;padding:28px max(4vw,16px) 64px;display:grid;gap:22px}
 .card{background:var(--card);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
 .paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);display:grid;gap:12px}
-.dark{background:#0F4C5C;color:#F2F7F6;border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:10px}
-.dark h3,.dark h2{color:#F2F7F6}.dark i{color:#E8B630}
+.dark{background:#003851;color:#F3F5F7;border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:10px}
+.dark h3,.dark h2{color:#F3F5F7}.dark i{color:#D5DBE0}
 .mhead{display:grid;gap:6px}.mhead .lbl{color:var(--muted)}
 .goal{display:flex;gap:10px;align-items:flex-start;font-size:16px}
 .goal svg{flex:none;margin-top:3px}
@@ -58,15 +58,15 @@ main{max-width:880px;margin:0 auto;padding:28px max(4vw,16px) 64px;display:grid;
 .tag.no{background:transparent;color:var(--head);border:1px solid var(--acc)}
 textarea,input[type=text]{width:100%;font:16px/1.5 'DM Sans',sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px}
 textarea{min-height:90px;resize:vertical}
-:focus-visible{outline:3px solid #E8B630;outline-offset:2px}
+:focus-visible{outline:3px solid #8222A5;outline-offset:2px}
 label.q{font-weight:700;color:var(--head)}
 .hint{font-size:14px;color:var(--muted)}
 .warn{font-size:14px;font-weight:700;color:var(--head)}
 .cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:640px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .who{background:var(--paper);border-radius:12px;padding:14px;display:grid;gap:6px;justify-items:start;font-size:15px}
-.av{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#F2F7F6;flex:none}
-.av.d{background:#0F4C5C}.av.s{background:#E8B630;color:#0F4C5C}.av.a{background:#1B6B7A}.av.l{background:#0F4C5C}.av.m{background:#F2F7F6;color:#0F4C5C;border:2px solid #0F4C5C}
+.av{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#F3F5F7;flex:none}
+.av.d{background:#003851}.av.s{background:#8222A5;color:#fff}.av.a{background:#003851}.av.l{background:#003851}.av.m{background:#F3F5F7;color:#003851;border:2px solid #003851}
 .chat{display:grid;gap:10px}
 .msg{display:flex;gap:10px;align-items:flex-start}
 .msg .bub{background:var(--paper);border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:16px}
@@ -74,21 +74,21 @@ label.q{font-weight:700;color:var(--head)}
 .msg.silent .bub{font-style:italic;opacity:.8}
 .think{display:grid;gap:8px}
 .step{background:var(--paper);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
-.step .n{flex:none;width:28px;height:28px;border-radius:999px;background:#1B6B7A;color:#F2F7F6;display:grid;place-items:center;font-weight:700;font-size:14px}
+.step .n{flex:none;width:28px;height:28px;border-radius:999px;background:#003851;color:#F3F5F7;display:grid;place-items:center;font-weight:700;font-size:14px}
 .sortrow{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
 .sortrow .btns{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:2px solid var(--line);background:transparent;color:var(--head);cursor:pointer;min-height:40px}
-.chip.right{background:#1B6B7A;color:#F2F7F6;border-color:#1B6B7A}
+.chip.right{background:#003851;color:#F3F5F7;border-color:#003851}
 .chip.wrong{border-style:dashed}
 .chip:disabled{cursor:default}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}}
 .flip{background:var(--paper);border-radius:12px;padding:16px;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:6px;min-height:120px;align-content:start}
 .flip .es{font-size:14px;color:var(--muted)}
-.flip.open{background:#1B6B7A;color:#F2F7F6;border-color:#1B6B7A}.flip.open .es,.flip.open b{color:#F2F7F6}
+.flip.open{background:#003851;color:#F3F5F7;border-color:#003851}.flip.open .es,.flip.open b{color:#F3F5F7}
 .table{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:15px}
 .table div{background:var(--paper);border-radius:8px;padding:10px 12px}
-.table .h{background:#0F4C5C;color:#F2F7F6;font-weight:700}
+.table .h{background:#003851;color:#F3F5F7;font-weight:700}
 @media(max-width:600px){.table{grid-template-columns:minmax(0,1fr)}.table .h:first-child{display:none}}
 .chunks{display:flex;flex-wrap:wrap;gap:8px}
 .built{min-height:64px;background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -96,12 +96,12 @@ label.q{font-weight:700;color:var(--head)}
 .rate .r{display:grid;gap:6px}
 .scale{display:flex;gap:8px;flex-wrap:wrap}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:16px;cursor:pointer}
-.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1B6B7A}
-.model{background:#0F4C5C;color:#F2F7F6;border-radius:12px;padding:16px 18px;display:grid;gap:8px}
-.model q{font-family:'DM Serif Display',Georgia,serif;font-size:20px;line-height:1.35;color:#F2F7F6}
-.model .lbl{color:#E8B630}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#003851}
+.model{background:#003851;color:#F3F5F7;border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.model q{font-family:'DM Serif Display',Georgia,serif;font-size:20px;line-height:1.35;color:#F3F5F7}
+.model .lbl{color:#D5DBE0}
 
-.model .listen{color:#F2F7F6;border-color:#E8B630;justify-self:start}
+.model .listen{color:#F3F5F7;border-color:#D5DBE0;justify-self:start}
 .listen{font:600 13px 'DM Sans',sans-serif;border:1px solid var(--line);background:transparent;color:var(--head);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px}
 .outcome{border-radius:14px;padding:18px 20px;display:grid;gap:8px;background:var(--paper);border:2px solid var(--line)}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
@@ -112,12 +112,12 @@ ul.clean{margin:0;padding-left:20px;display:grid;gap:6px}
 </style>
 </head>
 <body>
-<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#E8B630;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+<div style="background:#003851;color:#F3F5F7;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#D5DBE0;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F3F5F7;opacity:.9">Versión de muestra</span></div>
 
 <header class="top"><div class="in">
 <p class="lbl">SELF-GUIDED LESSON · ABOUT 35 MINUTES · FOR YOU</p>
 <h1>Think like a <i>facilitator</i></h1>
-<p style="color:#DCE8E6;max-width:62ch">Learn to help a group find the evidence and make a good decision, first in your master’s team, then in a real workplace meeting.</p>
+<p style="color:#E3E7EB;max-width:62ch">Learn to help a group find the evidence and make a good decision, first in your master’s team, then in a real workplace meeting.</p>
 </div></header>
 <nav class="rail" aria-label="Modules"><div class="in" id="rail"></div><div class="bar"><i id="bar"></i></div></nav>
 <main id="main"></main>
@@ -233,7 +233,7 @@ const FINAL=[
 FINAL.splice(0,2);
 const BOTH={re:/because[\s\S]*risk|risk[\s\S]*because/i,msg:"Use both “because” and “risk”."};
 const ROUTINE=[["Look","What is happening right now? Who is talking and who is silent? Is there a claim with no data, a disagreement, or no decision?"],["Ask","Which question does the group need? <b>Who hasn’t spoken? What is the evidence? What have we decided?</b>"],["Weigh","For each option, ask what it gives the group and what it costs. Be suspicious of the most comfortable option: it often skips the evidence."],["Say","Choose, then explain: “I’d choose __ because… I wouldn’t choose __, because the risk is that…”"]];
-function routineCard(open){return`<details class="dark anim" ${open?"open":""}><summary style="cursor:pointer;font-weight:700;color:#E8B630;letter-spacing:2px;font-size:13px;min-height:32px">YOUR THINKING ROUTINE: LOOK · ASK · WEIGH · SAY</summary><div style="display:grid;gap:12px;margin-top:12px">${ROUTINE.map((r,k)=>`<div style="display:flex;gap:12px;align-items:flex-start"><span class="av s" style="width:34px;height:34px;font-size:15px">${k+1}</span><p><b>${r[0]}.</b> ${r[1]}</p></div>`).join("")}<p style="border-top:1px solid #1B6B7A;padding-top:12px"><b>The one rule:</b> my job is not to keep people comfortable. It is to help the group find the evidence and decide.</p><p style="color:#DCE8E6;font-size:15px"><b>Warning signs of a weak choice:</b> it avoids tension, decides for the group, accepts a claim because people agree, or ends without owners and a date.</p></div></details>`}
+function routineCard(open){return`<details class="dark anim" ${open?"open":""}><summary style="cursor:pointer;font-weight:700;color:#D5DBE0;letter-spacing:2px;font-size:13px;min-height:32px">YOUR THINKING ROUTINE: LOOK · ASK · WEIGH · SAY</summary><div style="display:grid;gap:12px;margin-top:12px">${ROUTINE.map((r,k)=>`<div style="display:flex;gap:12px;align-items:flex-start"><span class="av s" style="width:34px;height:34px;font-size:15px">${k+1}</span><p><b>${r[0]}.</b> ${r[1]}</p></div>`).join("")}<p style="border-top:1px solid #003851;padding-top:12px"><b>The one rule:</b> my job is not to keep people comfortable. It is to help the group find the evidence and decide.</p><p style="color:#E3E7EB;font-size:15px"><b>Warning signs of a weak choice:</b> it avoids tension, decides for the group, accepts a claim because people agree, or ends without owners and a date.</p></div></details>`}
 const SELF=["I can explain what a facilitator does in a meeting.","I can tell the difference between a claim and evidence.","I can compare options and explain the risk of each one."];
 const LEVELS=["Not yet","A little","Mostly","Confidently"];
 
