@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--pet:#003851;--teal:#00629B;--sage:#C9D1D8;--mist:#F3F5F7;--slate:#3A444D;
---bg:light-dark(#FFFFFF,#3A444D);--ink:light-dark(#3A444D,#F3F5F7);--line:light-dark(#C9D1D8,#00629B);--card:light-dark(#FFFFFF,#3A444D);--accent:light-dark(#003851,#C9D1D8);--btn:light-dark(#00629B,#C9D1D8);--btnInk:light-dark(#F3F5F7,#3A444D)}
+:root{color-scheme:light dark;--pet:#0F4C5C;--teal:#1B6B7A;--sage:#DCE8E6;--mist:#F2F7F6;--slate:#0F4C5C;
+--bg:light-dark(#FFFFFF,#0F4C5C);--ink:light-dark(#0F4C5C,#F2F7F6);--line:light-dark(#DCE8E6,#1B6B7A);--card:light-dark(#FFFFFF,#0F4C5C);--accent:light-dark(#0F4C5C,#DCE8E6);--btn:light-dark(#1B6B7A,#DCE8E6);--btnInk:light-dark(#F2F7F6,#0F4C5C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -24,16 +24,16 @@ input,textarea{font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:va
 <body>
 
 <style>
-.hero{background:#003851;color:#F3F5F7}
+.hero{background:#0F4C5C;color:#F2F7F6}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px}
 .hero h1{font-size:clamp(34px,5.5vw,52px)}
-.back{color:#C9D1D8;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:10px;min-height:44px;line-height:44px}
-.hero p{max-width:34em;margin:12px 0 0;color:#C9D1D8}
+.back{color:#DCE8E6;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:10px;min-height:44px;line-height:44px}
+.hero p{max-width:34em;margin:12px 0 0;color:#DCE8E6}
 .hero svg{width:100%;height:auto;display:block;border-radius:18px}
 .score{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
-.pill{background:#003851;border-radius:999px;padding:8px 16px;font-weight:700}
-.bar{flex:1 1 160px;height:12px;background:#003851;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#8222A5;transition:width .4s}
+.pill{background:#1B6B7A;border-radius:999px;padding:8px 16px;font-weight:700}
+.bar{flex:1 1 160px;height:12px;background:#1B6B7A;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#E8B630;transition:width .4s}
 @media(max-width:760px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero svg{max-height:60vh}
 @media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:14px}.hero h1{font-size:32px}.hero svg{max-height:62vh}.levels{position:static}}
@@ -47,29 +47,29 @@ input,textarea{font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:va
    <div class="score"><span class="pill" id="pts">0 points</span><div class="bar"><i id="barFill"></i></div><span id="pct">0%</span></div>
   </div>
   <svg viewBox="0 0 520 300" role="img" aria-label="Car driving on a coastal highway in California at sunset">
-   <rect width="520" height="300" fill="#00629B"/>
-   <circle cx="400" cy="120" r="54" fill="#C9D1D8"/>
-   <rect y="150" width="520" height="150" fill="#003851"/>
-   <path d="M0 165 Q130 150 260 168 T520 160" stroke="#C9D1D8" stroke-width="3" fill="none"/>
-   <path d="M0 190 Q140 178 280 192 T520 186" stroke="#C9D1D8" stroke-width="2" fill="none" opacity=".6"/>
-   <path d="M0 300 L0 210 Q120 150 230 170 Q330 190 520 120 L520 300Z" fill="#3A444D"/>
-   <path d="M0 300 C120 250 300 240 520 200 L520 222 C320 262 150 270 40 300Z" fill="#C9D1D8"/>
-   <path d="M40 294 C160 262 330 250 520 212" stroke="#F3F5F7" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+   <rect width="520" height="300" fill="#1B6B7A"/>
+   <circle cx="400" cy="120" r="54" fill="#E8B630"/>
+   <rect y="150" width="520" height="150" fill="#0F4C5C"/>
+   <path d="M0 165 Q130 150 260 168 T520 160" stroke="#DCE8E6" stroke-width="3" fill="none"/>
+   <path d="M0 190 Q140 178 280 192 T520 186" stroke="#DCE8E6" stroke-width="2" fill="none" opacity=".6"/>
+   <path d="M0 300 L0 210 Q120 150 230 170 Q330 190 520 120 L520 300Z" fill="#0F4C5C"/>
+   <path d="M0 300 C120 250 300 240 520 200 L520 222 C320 262 150 270 40 300Z" fill="#DCE8E6"/>
+   <path d="M40 294 C160 262 330 250 520 212" stroke="#F2F7F6" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
    <g transform="translate(250 222) rotate(-9)">
-    <rect x="0" y="0" width="92" height="26" rx="8" fill="#F3F5F7"/>
-    <path d="M18 0 L30 -18 H66 L80 0Z" fill="#F3F5F7"/>
-    <path d="M30 -14 H47 V0 H24Z M51 -14 H64 L74 0 H51Z" fill="#00629B"/>
-    <circle cx="22" cy="27" r="10" fill="#3A444D"/><circle cx="72" cy="27" r="10" fill="#3A444D"/>
-    <circle cx="22" cy="27" r="4" fill="#C9D1D8"/><circle cx="72" cy="27" r="4" fill="#C9D1D8"/>
+    <rect x="0" y="0" width="92" height="26" rx="8" fill="#F2F7F6"/>
+    <path d="M18 0 L30 -18 H66 L80 0Z" fill="#F2F7F6"/>
+    <path d="M30 -14 H47 V0 H24Z M51 -14 H64 L74 0 H51Z" fill="#1B6B7A"/>
+    <circle cx="22" cy="27" r="10" fill="#0F4C5C"/><circle cx="72" cy="27" r="10" fill="#0F4C5C"/>
+    <circle cx="22" cy="27" r="4" fill="#DCE8E6"/><circle cx="72" cy="27" r="4" fill="#DCE8E6"/>
    </g>
-   <g fill="#3A444D">
+   <g fill="#0F4C5C">
     <rect x="96" y="120" width="7" height="80" rx="3"/>
     <path d="M100 122 q-40 -6 -52 20 q30 -14 52 -16z M100 122 q40 -6 52 20 q-30 -14 -52 -16z M100 120 q-22 -30 -50 -26 q30 6 50 28z M100 120 q22 -30 50 -26 q-30 6 -50 28z"/>
     <rect x="152" y="138" width="6" height="66" rx="3"/>
     <path d="M155 140 q-30 -4 -40 16 q22 -10 40 -12z M155 140 q30 -4 40 16 q-22 -10 -40 -12z M155 138 q-16 -24 -38 -20 q22 4 38 22z M155 138 q16 -24 38 -20 q-22 4 -38 22z"/>
    </g>
-   <g font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#F3F5F7">
-    <rect x="22" y="24" width="150" height="30" rx="6" fill="#003851"/><text x="34" y="44">Highway 1 · Pacific</text>
+   <g font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#F2F7F6">
+    <rect x="22" y="24" width="150" height="30" rx="6" fill="#0F4C5C"/><text x="34" y="44">Highway 1 · Pacific</text>
    </g>
   </svg>
  </div>
@@ -110,20 +110,20 @@ main{padding-block:22px 60px}
 .opts{display:grid;gap:8px}
 .opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;padding:8px 12px}
 .opt:hover:not(:disabled){border-color:var(--accent)}
-.opt.ok{background:#C9D1D8;color:#3A444D;border-color:#C9D1D8;font-weight:700}
-.opt.no{background:#3A444D;color:#F3F5F7;border-color:#3A444D;text-decoration:line-through}
+.opt.ok{background:#DCE8E6;color:#0F4C5C;border-color:#DCE8E6;font-weight:700}
+.opt.no{background:#0F4C5C;color:#F2F7F6;border-color:#0F4C5C;text-decoration:line-through}
 :root .opt.no{outline:2px solid var(--sage)}
 .fb{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;display:none}
 .fb.show{display:block}
-.fb.good{background:#C9D1D8;color:#3A444D}
-.fb.bad{background:#003851;color:#F3F5F7}
+.fb.good{background:#DCE8E6;color:#0F4C5C}
+.fb.bad{background:#0F4C5C;color:#F2F7F6}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .btn{background:var(--btn);color:var(--btnInk);border:0;padding:8px 18px;font-weight:700}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:6px 14px}
 .story{border:2px solid var(--line);border-radius:16px;padding:20px;font-size:18px;line-height:2.3;max-width:900px}
 .story input{width:11em;padding:4px 8px;margin:0 2px}
-.story input.ok{border-color:#C9D1D8;background:#C9D1D8;color:#3A444D}
-.story input.no{border-color:#003851;border-style:dashed}
+.story input.ok{border-color:#DCE8E6;background:#DCE8E6;color:#0F4C5C}
+.story input.no{border-color:#0F4C5C;border-style:dashed}
 .story em{font-size:14px;opacity:.8}
 .row input{width:100%;margin-top:6px}
 .tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:52px}
@@ -133,14 +133,14 @@ main{padding-block:22px 60px}
 .timer{font-family:"DM Serif Display",serif;font-size:40px;color:var(--accent);line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{border-radius:99px;padding:4px 12px;font-size:14px;border:2px solid var(--line)}
-.chip.on{background:#8222A5;color:#fff;border-color:#8222A5;font-weight:700}
+.chip.on{background:#E8B630;color:#0F4C5C;border-color:#E8B630;font-weight:700}
 .card textarea{width:100%;min-height:110px;margin-top:8px}
 .model{margin-top:10px;font-size:15px;border-left:4px solid var(--sage);padding-left:12px;display:none}
 .model.show{display:block}
 .note{font-size:14px;opacity:.8;margin-top:6px}
-.done{margin-top:30px;border-radius:16px;background:#003851;color:#F3F5F7;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.dbtn{display:flex;flex-wrap:wrap;gap:8px}.done .wab{background:#8222A5;color:#fff;border-radius:12px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
-.done button{background:#F3F5F7;color:#003851;border:0;padding:8px 18px;font-weight:700}
+.done{margin-top:30px;border-radius:16px;background:#1B6B7A;color:#F2F7F6;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dbtn{display:flex;flex-wrap:wrap;gap:8px}.done .wab{background:#E8B630;color:#0F4C5C;border-radius:12px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.done button{background:#F2F7F6;color:#0F4C5C;border:0;padding:8px 18px;font-weight:700}
 </style>
 <main class="wrap" id="stage"></main>
 
