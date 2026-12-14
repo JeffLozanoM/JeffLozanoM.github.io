@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeeffry Montenegro · English Coach</title>
-<meta name="claude:search" content="Sitio profesional de un English Coach en Nicaragua con pestañas: Inicio, Sobre mí, Mi proyecto y Estudiantes. Muestra programas de inglés, formación, metodología en cuatro etapas, rutas, biblioteca de actividades con filtros y un acceso con código al espacio privado de cada estudiante. Diseño en petróleo y salvia con tipografía serif.">
+<meta name="claude:search" content="Sitio profesional de un English Coach en Nicaragua con pestañas: Inicio, Sobre mí, Mi proyecto y Estudiantes. Presenta coaching 1:1 de comunicación en inglés para profesionales, capacitación para empresas, trayectoria docente, un método basado en casos reales con práctica en cuatro etapas, rutas, biblioteca de actividades con filtros y un acceso con código al espacio privado de cada estudiante. Diseño en petróleo y salvia con tipografía serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -66,19 +66,37 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .hero{background:var(--pet);color:var(--nie)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(36px,7vw,84px)}
 .hero h1{color:var(--nie);font-size:clamp(40px,5.8vw,64px)}
-.hero p{max-width:30em;margin:18px 0 28px;font-size:18px}
+.hero p{max-width:30em;margin:18px 0 24px;font-size:18px}
 .hero .tag{color:var(--sal)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:15px;font-weight:700;color:var(--sal)}
+.how span{display:flex;align-items:center;gap:8px}
+.how b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--nie);font-size:14px}
 .hero svg{width:100%;height:auto;display:block;max-height:64vh}
 @media(max-width:820px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:22px}.hero h1{font-size:36px}.hero p{margin:10px 0 16px}}
-.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.prog article{background:var(--tin);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.prog article.d{background:var(--teal);color:var(--nie)}
-.prog article.d h3{color:var(--nie)}.prog article.d .tag{color:var(--sal)}
-.prog h3{font-size:28px}
-.prog p{margin:0;font-size:16px}
-.band{background:var(--teal);color:var(--nie)}
+.at{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.at p{margin:0 0 14px}
+.pain{background:var(--tin);border-radius:20px;padding:24px;font-size:17px}
+.trains{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.trains li{background:var(--pet);color:var(--nie);border-radius:14px;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:12px}
+.trains li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sal);flex:none}
+.motto{line-height:1.15;font-family:"DM Serif Display",serif;font-size:clamp(24px,3vw,32px);color:var(--teal);margin:22px 0}
+@media(max-width:820px){.at{grid-template-columns:minmax(0,1fr)}}
+.emp{background:var(--teal);color:var(--nie)}
+.emp h2,.emp h3{color:var(--nie)}.emp .tag{color:var(--sal)}
+.emp .lead{max-width:40em}
+.mods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.mods span{border:2px solid var(--sal);border-radius:99px;padding:6px 16px;font-weight:700}
+.e3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.e3>div{background:var(--pet);border-radius:20px;padding:22px}
+.e3 h3{font-size:24px;margin-bottom:12px}
+.e3 ul,.e3 ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+.e3 ol li::marker{color:var(--sal);font-weight:700}
+.emp .foot2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
+.emp .foot2 p{margin:0;max-width:34em}
+@media(max-width:900px){.e3{grid-template-columns:minmax(0,1fr)}}
+.band{background:var(--pet);color:var(--nie)}
 .band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:36px}
 .band h2{color:var(--nie);font-size:clamp(28px,3.6vw,38px)}
 .band p{margin:6px 0 0}
@@ -86,38 +104,62 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 <section data-view="inicio">
  <div class="hero"><div class="wrap">
   <div>
-   <div class="tag">English for Professional Impact</div>
-   <h1 style="margin-top:10px">Comunícate en inglés con <em class="k">impacto</em></h1>
-   <p>Programas de inglés para profesionales y capacitación para empresas en Nicaragua. Clases en línea y presenciales en Estelí y Managua, con práctica interactiva diseñada para ti.</p>
-   <div class="cta"><a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero agendar mi evaluación de inglés.">Agenda tu evaluación</a><a class="btn o" href="#proyecto">Conoce mi proyecto</a></div>
+   <div class="tag">English Coach · Coaching 1:1 en línea · Empresas</div>
+   <h1 style="margin-top:10px">Habla inglés con <em class="k">claridad</em> y seguridad</h1>
+   <p>Tu inglés ya te permite comunicarte. Ahora necesitas que te permita destacar. Entreno a profesionales y equipos para que su inglés esté a la altura de su experiencia.</p>
+   <div class="cta"><a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero agendar mi diagnóstico gratis.">Agenda tu diagnóstico gratis</a><a class="btn o" href="#empresas" id="toEmp">Para empresas</a></div>
+   <div class="how"><span><b>1</b>Diagnóstico</span><span><b>2</b>Plan a tu medida</span><span><b>3</b>Clases 1:1</span></div>
   </div>
-  <svg viewBox="0 0 520 380" role="img" aria-label="Ruta de aprendizaje en cuatro etapas: reconocer, practicar, aplicar y producir">
-   <rect x="8" y="8" width="504" height="364" rx="28" fill="#1B6B7A"/>
-   <path d="M86 300 C170 300 160 220 236 214 S320 140 380 132 S450 80 462 70" stroke="#8BC4B9" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
-   <g font-family="DM Sans,sans-serif" font-weight="700" font-size="15" text-anchor="middle">
-    <circle cx="86" cy="300" r="32" fill="#F2F7F6"/><text x="86" y="306" fill="#0F4C5C">1</text><text x="86" y="352" fill="#F2F7F6">Reconocer</text>
-    <circle cx="236" cy="214" r="32" fill="#F2F7F6"/><text x="236" y="220" fill="#0F4C5C">2</text><text x="236" y="266" fill="#F2F7F6">Practicar</text>
-    <circle cx="380" cy="132" r="32" fill="#8BC4B9"/><text x="380" y="138" fill="#0F4C5C">3</text><text x="380" y="184" fill="#F2F7F6">Aplicar</text>
-    <circle cx="462" cy="70" r="30" fill="#0F4C5C" stroke="#8BC4B9" stroke-width="4"/><text x="462" y="76" fill="#F2F7F6">4</text><text x="408" y="44" fill="#F2F7F6">Producir</text>
+  <svg viewBox="0 0 520 400" role="img" aria-label="Conversación de negocios en inglés entre un profesional y un cliente">
+   <rect x="8" y="8" width="504" height="384" rx="28" fill="#1B6B7A"/>
+   <rect x="36" y="44" width="448" height="92" rx="20" fill="#F2F7F6"/>
+   <path d="M76 136 l0 26 l26 -26z" fill="#F2F7F6"/>
+   <text x="64" y="80" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#1B6B7A">TÚ · REUNIÓN CON CLIENTE</text>
+   <text x="64" y="112" font-family="DM Serif Display,serif" font-size="22" fill="#0F4C5C">Let me walk you through our results.</text>
+   <rect x="120" y="186" width="364" height="92" rx="20" fill="#0F4C5C"/>
+   <path d="M440 278 l0 26 l-26 -26z" fill="#0F4C5C"/>
+   <text x="144" y="222" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#8BC4B9">CLIENTE</text>
+   <text x="144" y="254" font-family="DM Serif Display,serif" font-size="22" fill="#F2F7F6">That's very clear. What's next?</text>
+   <g font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#F2F7F6">
+    <text x="40" y="334">Claridad</text><rect x="120" y="324" width="150" height="10" rx="5" fill="#0F4C5C"/><rect x="120" y="324" width="132" height="10" rx="5" fill="#8BC4B9"/>
+    <text x="40" y="364">Seguridad</text><rect x="120" y="354" width="150" height="10" rx="5" fill="#0F4C5C"/><rect x="120" y="354" width="118" height="10" rx="5" fill="#8BC4B9"/>
    </g>
-   <rect x="36" y="40" width="210" height="104" rx="16" fill="#0F4C5C"/>
-   <text x="56" y="74" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#8BC4B9">TU RUTA</text>
-   <text x="56" y="106" font-family="DM Serif Display,serif" font-size="26" fill="#F2F7F6">Verb tenses</text>
-   <rect x="56" y="122" width="168" height="8" rx="4" fill="#1B6B7A"/><rect x="56" y="122" width="96" height="8" rx="4" fill="#8BC4B9"/>
+   <circle cx="420" cy="346" r="34" fill="#8BC4B9"/><path d="M404 346 l11 11 l22 -24" stroke="#0F4C5C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
  </div></div>
+
  <div class="wrap sec">
-  <div class="tag">Programas</div>
-  <h2 style="margin-top:8px">Inglés para tu realidad profesional</h2>
-  <p class="lead">Cada programa parte de una evaluación y se adapta a tu trabajo, tus metas y tu horario.</p>
-  <div class="prog">
-   <article class="d"><div class="tag">Individual</div><h3>English for Professional Impact</h3><p>Clases uno a uno con material personalizado, rutas de práctica y seguimiento cercano entre clases.</p></article>
-   <article><div class="tag">Empresas</div><h3>Capacitación corporativa</h3><p>Programas para gerentes y equipos, construidos sobre las situaciones reales de su trabajo.</p></article>
-   <article><div class="tag">Certificación</div><h3>Preparación TOEIC</h3><p>Práctica por secciones con ejercicios tipo examen y estrategias para cada parte.</p></article>
+  <div class="tag">Articulation Training</div>
+  <h2 style="margin-top:8px">English for Professional Impact</h2>
+  <p class="lead">Para profesionales con nivel intermedio, experiencia y responsabilidades en su empresa.</p>
+  <div class="at">
+   <div>
+    <div class="pain"><p>Cada vez que hablas con clientes o socios extranjeros, sientes ese nudo en el estómago. Sabes lo que quieres comunicar, pero no siempre encuentras cómo expresarlo en inglés.</p><p style="margin:0">Con English for Professional Impact desarrollas las habilidades lingüísticas y estratégicas para que tu inglés esté a la altura de tu experiencia.</p></div>
+    <p class="motto">Entrenar para comunicar, no para memorizar.</p>
+    <a class="btn wa" href="#" data-msg="Hola profe Jeeffry, quiero mejorar mi comunicación en inglés. Me interesa English for Professional Impact.">Quiero mejorar mi comunicación</a>
+   </div>
+   <div>
+    <h3 style="font-size:26px;margin-bottom:14px">Lo que entrenamos</h3>
+    <ul class="trains"><li>Expresar ideas con claridad</li><li>Participar en reuniones</li><li>Explicar y justificar decisiones</li><li>Responder con espontaneidad</li><li>Comunicarte con seguridad</li></ul>
+   </div>
   </div>
  </div>
+
+ <div class="emp sec" id="empresas"><div class="wrap">
+  <div class="tag">Para empresas y equipos</div>
+  <h2 style="margin-top:8px">Inglés que impulsa a tu equipo</h2>
+  <p class="lead">Tu equipo tiene la experiencia. Pero cuando debe comunicarse en inglés con clientes, proveedores o casa matriz, la empresa pierde oportunidades.</p>
+  <div class="mods"><span>Presencial</span><span>En línea</span><span>Híbrida</span></div>
+  <div class="e3">
+   <div><h3>Lo que entrenamos</h3><ul><li>Comunicación estratégica</li><li>Oratoria</li><li>Reuniones</li><li>Presentación de proyectos y resultados</li><li>Tours para clientes y visitantes</li></ul></div>
+   <div><h3>Cómo trabajamos</h3><ol><li>Visitamos tu empresa y conocemos sus necesidades</li><li>Diagnosticamos el nivel del equipo</li><li>Diseñamos y entrenamos con situaciones reales</li><li>Medimos y presentamos los resultados</li></ol></div>
+   <div><h3>La empresa recibe</h3><ul><li>Examen diagnóstico</li><li>Reportes de avance</li><li>Evaluación final</li><li>Certificado de participación</li><li>Reunión de resultados: antes y después</li></ul></div>
+  </div>
+  <div class="foot2"><p>Mi equipo y yo visitamos tu empresa para presentarte una propuesta a la medida. Experiencia con gerentes y personal de empresas tabacaleras.</p><a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero solicitar una visita para mi empresa.">Solicita una visita a tu empresa</a></div>
+ </div></div>
+
  <div class="band"><div class="wrap">
-  <div><h2>¿Ya eres estudiante?</h2><p>Entra a tu espacio con el código que te di: tareas, clases y práctica.</p></div>
+  <div><h2>¿Ya eres estudiante?</h2><p>Entra a tu espacio con tu código: tareas, clases y práctica.</p></div>
   <a class="btn s" href="estudiantes/index.html">Entrar con mi código</a>
  </div></div>
 </section>
@@ -125,47 +167,61 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 <!-- ============ SOBRE MÍ ============ -->
 <style>
 .about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.card-me{background:var(--pet);color:var(--nie);border-radius:24px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.card-me{background:var(--pet);color:var(--nie);border-radius:24px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:sticky;top:96px}
 .card-me .mono{width:96px;height:96px;font-size:40px}
 .card-me h3{color:var(--nie);font-size:30px}
 .card-me .tag{color:var(--sal)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:8px}
-.facts div{background:var(--teal);border-radius:14px;padding:14px}
-.facts b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:32px;line-height:1}
-.facts span{font-size:13px;color:var(--sal)}
+.card-me .big{font-family:"DM Serif Display",serif;font-size:56px;line-height:1}
+.card-me ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;width:100%}
+.card-me li{background:var(--teal);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px}
 .about p{margin:0 0 16px}
-.cred{display:grid;gap:10px;margin:22px 0 30px;padding:0;list-style:none}
+.focus{background:var(--tin);border-radius:20px;padding:24px;margin:24px 0 32px}
+.focus h3{font-size:26px;margin-bottom:10px}
+.cred{display:grid;gap:10px;margin:16px 0 32px;padding:0;list-style:none}
 .cred li{background:var(--tin);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cred b{color:var(--pet)}
 .cred span{color:var(--teal);font-size:15px;font-weight:700}
-.exp{display:flex;flex-wrap:wrap;gap:8px}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 32px}
 .exp span{border:2px solid var(--teal);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:500}
-@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.card-me{position:static}}
 </style>
 <section data-view="sobre-mi" class="wrap sec" hidden>
  <div class="about">
   <aside class="card-me">
    <span class="mono">JM</span>
    <h3>Jeeffry Montenegro</h3>
-   <div class="tag">English Coach</div>
-   <div class="facts"><div><b>13+</b><span>años enseñando</span></div><div><b>2</b><span>ciudades: Estelí y Managua</span></div></div>
-   <a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, me gustaría conocer sus programas de inglés." style="width:100%">Escríbeme por WhatsApp</a>
+   <div class="tag">Educación · Comunicación profesional · Formación corporativa</div>
+   <div><span class="big">13+</span><div style="color:var(--sal);font-size:15px">años desarrollando competencias comunicativas en inglés</div></div>
+   <ul><li>Docente de inglés</li><li>Diseñador de programas académicos</li><li>Especialista en educación virtual</li></ul>
+   <a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero solicitar mi evaluación comunicativa." style="width:100%;padding:10px 16px;text-align:center">Solicita tu evaluación comunicativa</a>
   </aside>
   <div>
    <div class="tag">Sobre mí</div>
-   <h2 style="margin-top:8px">Más de 13 años formando profesionales en inglés</h2>
-   <p class="lead" style="margin-bottom:14px">Trabajo en enseñanza del inglés, educación superior, formación profesional y capacitación empresarial en Nicaragua. Soy socio y director académico del Centro de Estudios Computacionales e Idiomas (CECEI) en Estelí.</p>
-   <p>Mi enfoque es práctico: aprendes la estructura, la practicas en situaciones de tu vida y terminas usándola con tus propias palabras. Mi meta no es la perfección, es que te comuniques con claridad e impacto.</p>
-   <h3 style="font-size:28px;margin-top:28px">Formación</h3>
+   <h2 style="margin:8px 0 14px">Desarrollo competencias comunicativas en inglés para profesionales y organizaciones</h2>
+   <p class="lead" style="margin-bottom:0">Más de 13 años en enseñanza del inglés, educación superior, formación profesional y capacitación empresarial en Nicaragua. Soy socio y director académico de CECEI, en Estelí.</p>
+   <div class="focus">
+    <h3>Mi enfoque: casos reales, análisis profundo</h3>
+    <p>Mi trabajo no es solo gramática. Trabajo con casos de tu realidad profesional: una reunión con un cliente, la presentación de resultados, una negociación o un tour para visitantes.</p>
+    <p style="margin:0">Analizamos cada caso a fondo: qué necesitas lograr, qué dices, cómo lo dices y cómo te percibe tu interlocutor. Y entrenamos hasta que te comunicas con claridad, espontaneidad y seguridad.</p>
+   </div>
+   <h3 style="font-size:28px">Experiencia docente</h3>
+   <ul class="cred">
+    <li><b>Docente de la Maestría en Enseñanza del Idioma Inglés</b><span>UNAN-Managua</span></li>
+    <li><b>Docente</b><span>UAM</span></li>
+    <li><b>Docente</b><span>American College</span></li>
+    <li><b>Docente</b><span>CCNN</span></li>
+    <li><b>Socio y director académico</b><span>CECEI · Estelí</span></li>
+   </ul>
+   <h3 style="font-size:28px">He formado profesionales en</h3>
+   <div class="exp"><span>Empresas tabacaleras</span><span>UNI Central</span><span>UNI-RUPAP</span><span>Edificio Escala</span><span>Edificio El Retiro</span></div>
+   <h3 style="font-size:28px">Formación y certificaciones</h3>
    <ul class="cred">
     <li><b>Maestría en Educación Virtual</b><span>UAM</span></li>
     <li><b>Especialización en Diseño Curricular</b><span>UAM</span></li>
     <li><b>Licenciatura en Enseñanza del Inglés</b><span>UNAN-Managua</span></li>
-    <li><b>SIT TESOL Certificate</b><span>Certificación internacional</span></li>
-    <li><b>ELTeach Certification</b><span>Certificación internacional</span></li>
+    <li><b>SIT TESOL Certificate</b><span>Costa Rica</span></li>
+    <li><b>ELTeach Certification</b><span>National Geographic Learning</span></li>
    </ul>
-   <h3 style="font-size:28px">Experiencia con</h3>
-   <div class="exp" style="margin-top:14px"><span>Gerentes y personal de empresas tabacaleras</span><span>UNI Central</span><span>UNI-RUPAP</span><span>Edificio Escala</span><span>Edificio El Retiro</span><span>CECEI Estelí</span></div>
   </div>
  </div>
 </section>
@@ -207,11 +263,25 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .c0{background:transparent!important;color:var(--teal)!important;border:1.5px dashed var(--sal)!important;font-weight:400!important}
 .c1{background:var(--teal);color:var(--nie)}.c2{background:var(--pet);color:var(--nie)}
 .scroll{overflow-x:auto}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.method div{background:var(--pet);color:var(--nie);border-radius:20px;padding:22px}
+.method div.d{background:var(--teal)}
+.method b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sal);color:var(--pet);font-family:"DM Serif Display",serif;font-weight:400;font-size:20px;margin-bottom:12px}
+.method h3{color:var(--nie);font-size:23px}.method p{margin:6px 0 0;font-size:15px}
+@media(max-width:900px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.method{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section data-view="proyecto" class="wrap sec" hidden>
  <div class="tag">Mi proyecto</div>
- <h2 style="margin-top:8px">Cada estructura, en cuatro etapas</h2>
- <p class="lead">Las actividades no están sueltas: cada una cumple una función. Así una misma estructura se puede reciclar con otro estudiante, otro nivel u otro contexto.</p>
+ <h2 style="margin-top:8px">Entrenar para comunicar, no para memorizar</h2>
+ <p class="lead">Un sistema completo: parto de un diagnóstico, diseño un plan para cada persona y entreno con casos reales en clases 1:1. Entre clase y clase, cada estudiante practica en su espacio privado.</p>
+ <div class="method">
+  <div><b>1</b><h3>Diagnóstico</h3><p>Evaluación comunicativa: cómo te expresas hoy y qué necesitas lograr en tu trabajo.</p></div>
+  <div><b>2</b><h3>Plan a tu medida</h3><p>Objetivos, situaciones y contenidos diseñados para tu cargo y tu industria.</p></div>
+  <div><b>3</b><h3>Clases 1:1 con casos</h3><p>Reuniones, presentaciones, negociaciones y tours: los analizamos a fondo y los entrenamos.</p></div>
+  <div class="d"><b>4</b><h3>Práctica entre sesiones</h3><p>Juegos, misiones de speaking y tareas en tu espacio, con seguimiento por WhatsApp.</p></div>
+ </div>
+ <h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:56px">La práctica sigue cuatro etapas</h2>
+ <p class="lead">Las actividades no están sueltas: cada una cumple una función, y se adaptan al contexto de cada estudiante.</p>
  <div class="stages" id="stages"></div>
  <div class="subnav" role="tablist" aria-label="Contenido del proyecto">
   <button role="tab" aria-selected="true" data-p="rutas">Rutas</button>
@@ -292,11 +362,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(a.dataset.msg||'');a.target='_blank';a.rel='noopener'});
 
 /* vistas */
-const views=['inicio','sobre-mi','proyecto','estudiantes'],tabs=$('tabs'),bur=$('burger');
-function show(){let v=location.hash.slice(1);if(!views.includes(v))v='inicio';
+const views=['inicio','sobre-mi','proyecto','estudiantes','empresas'],tabs=$('tabs'),bur=$('burger');
+function show(){let v=location.hash.slice(1),anchor=null;if(v=='empresas'){anchor=v;v='inicio'}if(!views.includes(v))v='inicio';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!=v);
  tabs.querySelectorAll('a[data-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.v==v?'page':'false'));
- tabs.classList.remove('open');bur.setAttribute('aria-expanded','false');scrollTo(0,0)}
+ tabs.classList.remove('open');bur.setAttribute('aria-expanded','false');if(anchor)document.getElementById(anchor).scrollIntoView();else scrollTo(0,0)}
 addEventListener('hashchange',show);show();
 bur.addEventListener('click',()=>{const o=tabs.classList.toggle('open');bur.setAttribute('aria-expanded',o)});
 
