@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--pet:#0F4C5C;--teal:#1B6B7A;--sage:#8BC4B9;--mist:#F2F7F6;--slate:#2F3E46;
---bg:light-dark(#F2F7F6,#2F3E46);--ink:light-dark(#2F3E46,#F2F7F6);--line:light-dark(#8BC4B9,#1B6B7A);--card:light-dark(#F2F7F6,#2F3E46);--accent:light-dark(#0F4C5C,#8BC4B9);--btn:light-dark(#1B6B7A,#8BC4B9);--btnInk:light-dark(#F2F7F6,#2F3E46)}
+--bg:light-dark(#FFFFFF,#2F3E46);--ink:light-dark(#2F3E46,#F2F7F6);--line:light-dark(#8BC4B9,#1B6B7A);--card:light-dark(#FFFFFF,#2F3E46);--accent:light-dark(#0F4C5C,#8BC4B9);--btn:light-dark(#1B6B7A,#8BC4B9);--btnInk:light-dark(#F2F7F6,#2F3E46)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -33,7 +33,7 @@ input,textarea{font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:va
 .score{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
 .pill{background:#1B6B7A;border-radius:999px;padding:8px 16px;font-weight:700}
 .bar{flex:1 1 160px;height:12px;background:#1B6B7A;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#8BC4B9;transition:width .4s}
+.bar i{display:block;height:100%;width:0;background:#E8B630;transition:width .4s}
 @media(max-width:760px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero svg{max-height:60vh}
 @media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:14px}.hero h1{font-size:32px}.hero svg{max-height:62vh}.levels{position:static}}
@@ -48,7 +48,7 @@ input,textarea{font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:va
   </div>
   <svg viewBox="0 0 520 300" role="img" aria-label="Car driving on a coastal highway in California at sunset">
    <rect width="520" height="300" fill="#1B6B7A"/>
-   <circle cx="400" cy="120" r="54" fill="#F2F7F6"/>
+   <circle cx="400" cy="120" r="54" fill="#E8B630"/>
    <rect y="150" width="520" height="150" fill="#0F4C5C"/>
    <path d="M0 165 Q130 150 260 168 T520 160" stroke="#8BC4B9" stroke-width="3" fill="none"/>
    <path d="M0 190 Q140 178 280 192 T520 186" stroke="#8BC4B9" stroke-width="2" fill="none" opacity=".6"/>
@@ -133,13 +133,13 @@ main{padding-block:22px 60px}
 .timer{font-family:"DM Serif Display",serif;font-size:40px;color:var(--accent);line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{border-radius:99px;padding:4px 12px;font-size:14px;border:2px solid var(--line)}
-.chip.on{background:#8BC4B9;color:#2F3E46;border-color:#8BC4B9;font-weight:700}
+.chip.on{background:#E8B630;color:#2F3E46;border-color:#E8B630;font-weight:700}
 .card textarea{width:100%;min-height:110px;margin-top:8px}
 .model{margin-top:10px;font-size:15px;border-left:4px solid var(--sage);padding-left:12px;display:none}
 .model.show{display:block}
 .note{font-size:14px;opacity:.8;margin-top:6px}
 .done{margin-top:30px;border-radius:16px;background:#1B6B7A;color:#F2F7F6;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.dbtn{display:flex;flex-wrap:wrap;gap:8px}.done .wab{background:#8BC4B9;color:#0F4C5C;border-radius:12px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.dbtn{display:flex;flex-wrap:wrap;gap:8px}.done .wab{background:#E8B630;color:#2F3E46;border-radius:12px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
 .done button{background:#F2F7F6;color:#0F4C5C;border:0;padding:8px 18px;font-weight:700}
 </style>
 <main class="wrap" id="stage"></main>
