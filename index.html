@@ -20,6 +20,7 @@ a{color:var(--pet)}
 .btn{font:700 16px "DM Sans",sans-serif;min-height:48px;padding:0 24px;border-radius:12px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;background:var(--pet);color:var(--nie)}
 .btn.s{background:var(--sal);color:var(--pet)}.btn.o{background:transparent;color:var(--nie);border:2px solid var(--sal)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sal);outline-offset:2px}
+html{scroll-padding-top:84px}
 .sec{padding-block:clamp(40px,7vw,80px)}.lead{max-width:44em;margin:10px 0 26px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -96,6 +97,47 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .emp .foot2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
 .emp .foot2 p{margin:0;max-width:34em}
 @media(max-width:900px){.e3{grid-template-columns:minmax(0,1fr)}}
+.live{background:var(--teal);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:400px}
+.lh{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--sal)}
+.lh .lg{margin-left:auto;background:var(--pet);color:var(--nie);border-radius:99px;padding:4px 12px;letter-spacing:0;text-transform:none;font-size:13px}
+.dotrec{width:10px;height:10px;border-radius:50%;background:var(--sal);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.stage{flex:1;background:var(--nie);color:var(--piz);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:290px}
+.stage .k{font-size:12px;font-weight:700;letter-spacing:1.4px;color:var(--teal);text-transform:uppercase}
+.stage .q{font-family:"DM Serif Display",serif;font-size:22px;line-height:1.2;color:var(--pet)}
+.op{border:2px solid var(--sal);border-radius:12px;padding:9px 12px;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.op.ok{background:var(--pet);color:var(--nie);border-color:var(--pet);font-weight:700}
+.op.dim{opacity:.45}
+.why{background:var(--tin);border-radius:12px;padding:10px 12px;font-size:14px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.why.on{opacity:1;transform:none}
+.tm{display:flex;align-items:center;gap:12px}
+.tm b{font-family:"DM Serif Display",serif;font-weight:400;font-size:40px;color:var(--pet);min-width:2.6em}
+.tm .bar{flex:1;height:10px;border-radius:5px;background:var(--tin);overflow:hidden}.tm .bar i{display:block;height:100%;background:var(--teal);transition:width 1s linear}
+.pick{display:flex;gap:8px}.pick span{flex:1;text-align:center;border:2px solid var(--sal);border-radius:12px;padding:9px;font-weight:700}.pick span.ok{background:var(--sal);color:var(--pet)}
+.typed{font-family:"DM Serif Display",serif;font-size:21px;color:var(--pet);min-height:2.6em;line-height:1.25}
+.typed::after{content:"|";color:var(--teal);animation:blink 1s infinite}
+.basic{text-decoration:line-through;color:var(--teal);font-size:16px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.bins div{border:2px dashed var(--sal);border-radius:12px;padding:10px;min-height:86px;font-size:13px;font-weight:700;color:var(--teal);display:flex;flex-direction:column;gap:6px}
+.chipm{background:var(--pet);color:var(--nie);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;transition:transform .6s ease,opacity .4s}
+.lf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ldots{display:flex;gap:6px}
+.ldots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.ldots button i{display:block;width:26px;height:6px;border-radius:3px;background:var(--pet)}
+.ldots button[aria-current=true] i{background:var(--sal)}
+.lpause{min-height:44px;border-radius:12px;border:2px solid var(--sal);background:transparent;color:var(--nie);font:700 14px "DM Sans",sans-serif;padding:0 14px;cursor:pointer}
+.reel{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:slide 55s linear infinite;padding:6px 0}
+.reel:hover .track,.reel:focus-within .track,.reel.paused .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.gcard{width:290px;flex:none;background:var(--tin);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--piz)}
+.gcard:hover{background:var(--pet);color:var(--nie)}.gcard:hover h3{color:var(--nie)}.gcard:hover .tag{color:var(--sal)}
+.gcard .ic{width:48px;height:48px;border-radius:14px;background:var(--pet);color:var(--sal);display:grid;place-items:center}
+.gcard:hover .ic{background:var(--sal);color:var(--pet)}
+.gcard h3{font-size:24px}.gcard p{margin:0;font-size:15px;flex:1}
+.gcard .go{font-weight:700;font-size:15px}
+.reelctl{display:flex;justify-content:flex-end;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.reel{mask-image:none;-webkit-mask-image:none;overflow-x:auto}.track .dup{display:none}}
 .band{background:var(--pet);color:var(--nie)}
 .band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:36px}
 .band h2{color:var(--nie);font-size:clamp(28px,3.6vw,38px)}
@@ -110,22 +152,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
    <div class="cta"><a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero agendar mi diagnóstico gratis.">Agenda tu diagnóstico gratis</a><a class="btn o" href="#empresas" id="toEmp">Para empresas</a></div>
    <div class="how"><span><b>1</b>Diagnóstico</span><span><b>2</b>Plan a tu medida</span><span><b>3</b>Clases 1:1</span></div>
   </div>
-  <svg viewBox="0 0 520 400" role="img" aria-label="Conversación de negocios en inglés entre un profesional y un cliente">
-   <rect x="8" y="8" width="504" height="384" rx="28" fill="#1B6B7A"/>
-   <rect x="36" y="44" width="448" height="92" rx="20" fill="#F2F7F6"/>
-   <path d="M76 136 l0 26 l26 -26z" fill="#F2F7F6"/>
-   <text x="64" y="80" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#1B6B7A">TÚ · REUNIÓN CON CLIENTE</text>
-   <text x="64" y="112" font-family="DM Serif Display,serif" font-size="22" fill="#0F4C5C">Let me walk you through our results.</text>
-   <rect x="120" y="186" width="364" height="92" rx="20" fill="#0F4C5C"/>
-   <path d="M440 278 l0 26 l-26 -26z" fill="#0F4C5C"/>
-   <text x="144" y="222" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#8BC4B9">CLIENTE</text>
-   <text x="144" y="254" font-family="DM Serif Display,serif" font-size="22" fill="#F2F7F6">That's very clear. What's next?</text>
-   <g font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#F2F7F6">
-    <text x="40" y="334">Claridad</text><rect x="120" y="324" width="150" height="10" rx="5" fill="#0F4C5C"/><rect x="120" y="324" width="132" height="10" rx="5" fill="#8BC4B9"/>
-    <text x="40" y="364">Seguridad</text><rect x="120" y="354" width="150" height="10" rx="5" fill="#0F4C5C"/><rect x="120" y="354" width="118" height="10" rx="5" fill="#8BC4B9"/>
-   </g>
-   <circle cx="420" cy="346" r="34" fill="#8BC4B9"/><path d="M404 346 l11 11 l22 -24" stroke="#0F4C5C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
+  <div class="live" id="live" aria-roledescription="carrusel" aria-label="Clase en vivo: momentos de mis juegos">
+   <div class="lh"><span class="dotrec" aria-hidden="true"></span><span>Clase en acción</span><span class="lg" id="lgame"></span></div>
+   <div class="stage" id="lstage" aria-live="off"></div>
+   <div class="lf"><div class="ldots" id="ldots"></div><button type="button" class="lpause" id="lpause" aria-pressed="false">Pausar</button></div>
+  </div>
  </div></div>
 
  <div class="wrap sec">
@@ -145,6 +176,15 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
   </div>
  </div>
 
+
+ <div class="sec" id="clases" style="padding-top:0"><div class="wrap">
+  <div class="tag">Así son mis clases</div>
+  <h2 style="margin-top:8px">Juegos y casos que entrenan cómo te comunicas</h2>
+  <p class="lead">Cada clase se acompaña de actividades interactivas diseñadas para la realidad de cada estudiante. Toca una y pruébala: son versiones de muestra.</p>
+ </div>
+ <div class="reel" id="reel"><div class="track" id="track"></div></div>
+ <div class="wrap reelctl"><button type="button" class="btn o" id="reelPause" style="color:var(--pet)" aria-pressed="false">Pausar movimiento</button></div>
+ </div>
  <div class="emp sec" id="empresas"><div class="wrap">
   <div class="tag">Para empresas y equipos</div>
   <h2 style="margin-top:8px">Inglés que impulsa a tu equipo</h2>
@@ -362,11 +402,56 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(a.dataset.msg||'');a.target='_blank';a.rel='noopener'});
 
 /* vistas */
-const views=['inicio','sobre-mi','proyecto','estudiantes','empresas'],tabs=$('tabs'),bur=$('burger');
-function show(){let v=location.hash.slice(1),anchor=null;if(v=='empresas'){anchor=v;v='inicio'}if(!views.includes(v))v='inicio';
+const views=['inicio','sobre-mi','proyecto','estudiantes','empresas','clases'],tabs=$('tabs'),bur=$('burger');
+function show(){let v=location.hash.slice(1),anchor=null;if(v=='empresas'||v=='clases'){anchor=v;v='inicio'}if(!views.includes(v))v='inicio';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!=v);
  tabs.querySelectorAll('a[data-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.v==v?'page':'false'));
  tabs.classList.remove('open');bur.setAttribute('aria-expanded','false');if(anchor)document.getElementById(anchor).scrollIntoView();else scrollTo(0,0)}
+
+/* ---------- vitrina de juegos ---------- */
+const IC={talk:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',swap:'M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',up:'M12 19V5M5 12l7-7 7 7',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',chat:'M4 4h16v12H8l-4 4z',map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z'};
+const G=[
+ ['Defend Your Position','Speaking · Argumentación','Toma una postura, defiéndela 60 segundos y responde a las objeciones.','juegos/demo/defend/index.html','talk'],
+ ['Best Response','Casos · Respuesta estratégica','Diez situaciones reales: elige la respuesta más estratégica y entiende por qué.','juegos/demo/best/index.html','target'],
+ ['Mission Cards','Speaking contra reloj','Elige una misión al azar y respóndela antes de que termine el tiempo.','juegos/demo/missions/index.html','clock'],
+ ['Register Switch','Registro profesional','¿Profesional o cotidiano? Clasifica frases y cambia de registro en voz alta.','juegos/demo/register/index.html','swap'],
+ ['Level Up Challenge','Precisión y nivel','Elige la versión avanzada y sin errores de una frase básica.','juegos/demo/levelup/index.html','up'],
+ ['Think Like a Facilitator','Empresas · Facilitación','Una lección guiada para estructurar respuestas como un facilitador.','juegos/demo/facilitator/index.html','users'],
+ ['Feedback That Helps','Empresas · Retroalimentación','Da y pide retroalimentación clara y útil en inglés.','juegos/demo/feedback/index.html','chat'],
+ ['California trip','Práctica personalizada','Seis tiempos verbales en una historia de viaje, con misiones de speaking.','juegos/verb-tenses/index.html','map']];
+const card=(g,dup)=>`<a class="gcard${dup?' dup':''}" href="${g[3]}"${dup?' aria-hidden="true" tabindex="-1"':''}><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[g[4]]}"/></svg></span><span class="tag">${g[1]}</span><h3>${g[0]}</h3><p>${g[2]}</p><span class="go">Pruébalo →</span></a>`;
+$('track').innerHTML=G.map(g=>card(g)).join('')+G.map(g=>card(g,1)).join('');
+const reel=$('reel'),rp=$('reelPause');
+rp.addEventListener('click',()=>{const p=reel.classList.toggle('paused');rp.setAttribute('aria-pressed',p);rp.textContent=p?'Reanudar movimiento':'Pausar movimiento'});
+
+/* ---------- clase en vivo ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st=$('lstage'),lg=$('lgame'),ld=$('ldots'),lp=$('lpause'),live=$('live');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const S=[
+ {g:'Best Response',run(a){a(0,()=>{st.append(el('div','k','Caso · Cliente molesto'),el('div','q','Your client says: “The delivery is late again.”'));this.o=['Calm down, these things happen sometimes.','I understand. Let me check and call you by 3.','It’s not our fault, the supplier was late.'].map(x=>st.appendChild(el('div','op',x)));this.w=st.appendChild(el('div','why','Reconoce el problema, asume responsabilidad y propone un siguiente paso.'))});
+  a(1900,()=>{this.o.forEach((o,i)=>o.classList.add(i==1?'ok':'dim'));this.o[1].textContent='✓ '+this.o[1].textContent});a(2700,()=>this.w.classList.add('on'))}},
+ {g:'Defend Your Position',run(a){a(0,()=>{st.append(el('div','k','Argumenta tu postura'),el('div','q','“Remote work makes teams less productive.”'));const p=st.appendChild(el('div','pick'));this.p=[p.appendChild(el('span','','Agree')),p.appendChild(el('span','','Disagree'))];const t=st.appendChild(el('div','tm'));this.t=t.appendChild(el('b','','1:00'));const b=t.appendChild(el('div','bar'));this.b=b.appendChild(el('i'));this.b.style.width='100%';st.appendChild(el('div','why on','Defiende tu postura durante 60 segundos, con razones y un ejemplo.'))});
+  a(1300,()=>this.p[1].classList.add('ok'));for(let i=1;i<=5;i++)a(1300+i*1000,()=>{this.t.textContent='0:'+String(60-i).padStart(2,'0');this.b.style.width=((60-i)/60*100)+'%'})}},
+ {g:'Level Up Challenge',run(a){const T='I’d like to walk you through the issue and our options.';a(0,()=>{st.append(el('div','k','De básico a profesional'),el('div','basic','I want to talk about the problem.'));this.y=st.appendChild(el('div','typed',''));this.w=st.appendChild(el('div','why','Más precisa, más cortés y con un objetivo claro.'))});
+  for(let i=1;i<=T.length;i++)a(900+i*55,()=>{this.y.textContent=T.slice(0,i)});a(900+T.length*55+300,()=>this.w.classList.add('on'))}},
+ {g:'Register Switch',run(a){a(0,()=>{st.append(el('div','k','¿Profesional o cotidiano?'));this.c1=st.appendChild(el('div','chipm','Gonna send it ASAP.'));this.c2=st.appendChild(el('div','chipm','I’ll send it by the end of the day.'));const bn=st.appendChild(el('div','bins'));this.e=bn.appendChild(el('div','','Cotidiano'));this.f=bn.appendChild(el('div','','Profesional'))});
+  a(1500,()=>this.e.appendChild(this.c1));a(3000,()=>this.f.appendChild(this.c2))}},
+ {g:'Mission Cards',run(a){a(0,()=>{st.append(el('div','k','Misión de speaking'),el('div','q','Explain a delay to your manager. Be clear, honest and propose a solution.'));const t=st.appendChild(el('div','tm'));this.t=t.appendChild(el('b','','0:45'));const b=t.appendChild(el('div','bar'));this.b=b.appendChild(el('i'));this.b.style.width='100%';st.appendChild(el('div','why on','Responde en voz alta antes de que termine el tiempo y gana estrellas.'))});
+  for(let i=1;i<=6;i++)a(400+i*1000,()=>{this.t.textContent='0:'+String(45-i).padStart(2,'0');this.b.style.width=((45-i)/45*100)+'%'})}}];
+let cur=0,timers=[],paused=RM,loop=null;
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function play(i){clear();cur=(i+S.length)%S.length;st.replaceChildren();lg.textContent=S[cur].g;
+ ld.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j==cur));
+ const sc=Object.create(S[cur]);let fin=0;
+ sc.run((ms,fn)=>{fin=Math.max(fin,ms);if(RM)fn();else timers.push(setTimeout(fn,ms))});
+ if(!paused)timers.push(setTimeout(()=>play(cur+1),fin+2600))}
+ld.innerHTML=S.map((s,i)=>`<button type="button" aria-label="Ver ${s.g}"><i></i></button>`).join('');
+ld.addEventListener('click',e=>{const b=e.target.closest('button');if(b)play([...ld.children].indexOf(b))});
+function setPause(p){paused=p;lp.setAttribute('aria-pressed',p);lp.textContent=p?'Reproducir':'Pausar';if(!p)play(cur+1);else{const keep=timers;timers=[];keep.forEach(clearTimeout);S[cur]&&play(cur)}}
+lp.addEventListener('click',()=>setPause(!paused));
+if(RM){lp.textContent='Reproducir'}
+play(0);
 addEventListener('hashchange',show);show();
 bur.addEventListener('click',()=>{const o=tabs.classList.toggle('open');bur.setAttribute('aria-expanded',o)});
 

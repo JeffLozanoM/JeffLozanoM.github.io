@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#8BC4B9;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+
+<title>Mission Cards</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one game board, controls on top, the play card in the centre, score to the side */
+:root{--petrol:#0F4C5C;--teal:#1B6B7A;--sage:#8BC4B9;--mist:#F2F7F6;--slate:#2F3E46;
+--bg:var(--mist);--fg:var(--slate);--card:#F2F7F6;--ink:var(--petrol);--accent:var(--teal);--soft:var(--sage);--onAccent:var(--mist);
+--display:'DM Serif Display',Georgia,serif;--body:'DM Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.top{background:var(--petrol);color:var(--mist);border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.how{margin:0;max-width:70ch;color:var(--mist)}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+button{font-family:var(--body);font-size:16px;cursor:pointer;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--fg);padding:10px 18px;font-weight:500}
+button:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--onAccent);font-weight:700}
+button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+button:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border:2px solid var(--soft);border-radius:22px;padding:22px}
+.es{font-size:15px;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+.board{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.board{grid-template-columns:1fr}}
+.picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pick{border-radius:14px;padding:14px 0;font-family:var(--display);font-size:26px;background:var(--petrol);color:var(--mist);border-color:var(--petrol)}
+.pick.used{opacity:.45}
+.pick[aria-pressed="true"]{background:var(--sage);color:var(--slate);border-color:var(--sage);opacity:1}
+.flip{animation:flip .4s ease}
+@keyframes flip{from{transform:rotateX(80deg);opacity:0}to{transform:none;opacity:1}}
+.cardtitle{font-family:var(--display);font-size:30px;line-height:1.15;color:var(--ink);margin:0}
+.prompt{font-size:21px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--soft);border-radius:14px;padding:6px 12px;font-style:italic}
+.ring{width:150px;height:150px;position:relative;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:42px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stars{display:flex;flex-direction:column;gap:8px}
+.star{display:flex;justify-content:space-between;width:100%;border-radius:14px;text-align:left}
+.total{font-family:var(--display);font-size:44px;color:var(--ink);line-height:1}
+.rank{font-weight:700;color:var(--accent)}
+.side{display:flex;flex-direction:column;gap:16px}
+.mrow{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Speaking Lab · Game 1</p><h1>Mission Cards</h1>
+<p class="how">Pick a mission, choose one of the six face-down cards and answer it aloud before the clock runs out. Then your teacher awards up to three stars: Clear (Know, Unsure, Next), Natural (no silence over 3 seconds) and Advanced (one level-up phrase).</p></header>
+<nav class="row" id="tabs" aria-label="Missions"></nav>
+<div class="board">
+<section class="panel" style="display:flex;flex-direction:column;gap:16px">
+<p class="label" id="rule"></p>
+<div><p class="label">Choose a card</p><div class="picks" id="picks" role="group" aria-label="Cards"></div></div>
+<div id="face" aria-live="polite" style="display:flex;flex-direction:column;gap:8px"><h2 class="cardtitle" id="ctitle"></h2><p class="prompt" id="cbody"></p><p class="es" id="ces"></p></div>
+<div><p class="label">Key expressions</p><div class="chips" id="xs"></div></div>
+</section>
+<aside class="side">
+<section class="panel" style="display:flex;flex-direction:column;gap:12px;align-items:center">
+<p class="label">Clock</p>
+<div class="ring"><svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="64" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="64" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="0"/></svg><div class="n" id="tn">60</div></div>
+<div class="row"><button id="tgo" class="primary">Start</button><button id="treset">Reset</button></div>
+</section>
+<section class="panel stars"><p class="label">Stars for this mission</p>
+<button class="star" data-s="0" aria-pressed="false"><span>Clear</span><span>★</span></button>
+<button class="star" data-s="1" aria-pressed="false"><span>Natural</span><span>★</span></button>
+<button class="star" data-s="2" aria-pressed="false"><span>Advanced</span><span>★</span></button>
+</section>
+<section class="panel" style="display:flex;flex-direction:column;gap:8px"><p class="label">Scoreboard</p>
+<div class="row" style="justify-content:space-between"><span class="total" id="tot">0</span><span class="rank" id="rank">Law Clerk</span></div>
+<div id="per"></div><button id="clear">New game</button></section>
+</aside></div></div>
+<script>
+const M=[{"id": "m1", "name": "Briefing", "t": 60, "rule": "Brief Ms. Reyes in 60 seconds: what you know, what is unclear, what happens next.", "x": ["What we know so far is…", "We still need to establish whether…", "Until we confirm that, I would advise against…"], "cards": [["The hidden lien", "The registry report shows a US$18,000 mortgage lien. The seller says it was paid, but he has no release document.", "lien = gravamen · release = cancelación"], ["The expired ID", "The seller’s ID expired last week. The bank’s loan deadline is today.", "deadline = plazo"], ["The silent co-owner", "One co-owner lives abroad and sent a power of attorney that does not mention selling property.", "power of attorney = poder"], ["The size mismatch", "The survey plan shows 300 m², but the deed says 250 m².", "survey plan = plano catastral · deed = escritura"], ["The unpaid taxes", "Municipal records show two years of unpaid property tax on the house.", "property tax = impuesto de bienes inmuebles"], ["The name mismatch", "The seller’s surname is spelled differently on his ID and on the deed.", "surname = apellido · to spell = deletrear"]]}, {"id": "m2", "name": "Objections", "t": 30, "rule": "Mr. Alvarado wants to sign the warehouse lease today. Answer his objection: reason + detail + action.", "x": ["I understand your concern. However…", "We cannot rule out…", "If we can confirm…, then we may be able to…"], "cards": [["Doubt", "“You’re being too cautious.”", "cautious = prudente"], ["Shortcut", "“Can’t we just sign now and fix it later?”", "to fix = arreglar"], ["Detail", "“What exactly do you need to verify?”", "to verify = verificar"], ["Risk", "“What if the landlord refuses to cooperate?”", "landlord = arrendador"], ["Second opinion", "“My cousin is a lawyer, and he says it’s fine.”", "second opinion = segunda opinión"], ["Threat", "“If we wait, I’ll find another lawyer.”", "threat = amenaza"]]}, {"id": "m3", "name": "Plans gone wrong", "t": 45, "rule": "Daniela cancelled your non-refundable trip to Granada. React, ask, and negotiate.", "x": ["I was really looking forward to it.", "I see where you’re coming from, but…", "Could we reschedule for…?"], "cards": [["The text", "“So sorry, something came up. I can’t go this weekend.”", "something came up = surgió algo"], ["The mystery", "“It’s important, but I’d rather not talk about it.”", "I’d rather not = prefiero no"], ["The new date", "“Can we go next weekend instead?” You already have plans.", "instead = en cambio"], ["The deposit", "“Could you cover my deposit? I’ll pay you back.”", "to pay back = devolver"], ["The reminder", "“You cancelled on me last month, remember?”", "to cancel on someone = dejar plantado"], ["The swap", "“My sister could go in my place. Is that okay?”", "in my place = en mi lugar"]]}, {"id": "m4", "name": "Rescue", "t": 30, "rule": "Video call about a US$250,000 investment. Repair the problem and keep going. Never restart.", "x": ["Could you clarify what you mean by…?", "Let me put that another way.", "Let me correct one point."], "cards": [["Unknown term", "A colleague says: “Let’s put the funds in escrow.” Ask what it means, smoothly.", "escrow = depósito en garantía"], ["Mix-up", "The client confuses a power of attorney with a will. Rephrase with an example.", "will = testamento"], ["Lost word", "You forget the word “lien”. Explain the idea in English.", "lien = gravamen"], ["Challenge", "“Isn’t the deadline 30 days, not 15?” Admit a possible error and say what you know.", "deadline = plazo"], ["Self-correction", "You said “void”. You meant “voidable”. Correct yourself.", "void = nulo · voidable = anulable"], ["Signed or notarized?", "“So the contract is signed. Isn’t that the same as notarized?” Explain the difference simply.", "to notarize = protocolizar / autenticar"]]}, {"id": "m5", "name": "Boss round", "t": 120, "rule": "Two minutes, no script. Think in three beats: Know, Unsure, Next.", "x": ["What remains uncertain is…", "My recommendation would be to…", "To be honest, I see it differently."], "cards": [["Pressure", "“We have already waited two weeks. Why haven’t you solved this yet?”", "pressure = presión"], ["Disagreement", "“I don’t think your interpretation of the document is correct.”", "interpretation = interpretación"], ["Opinion", "“A good lawyer should always give clients a definite answer.”", "definite = definitivo"], ["Friend", "“You always cancel plans because of work.”", "to cancel = cancelar"], ["Phone call", "Mid-answer, the client calls: “I need the deed today, no excuses.”", "no excuses = sin excusas"], ["Small talk", "A friend asks: “Why are lawyers always so complicated?”", "complicated = complicado"]]}];
+const S={cur:0,stars:M.map(()=>[0,0,0]),card:{},used:M.map(()=>[])};
+const $=id=>document.getElementById(id);let left=60,run=null,total=60;
+function tabs(){$('tabs').innerHTML=M.map((m,i)=>`<button aria-pressed="${i===S.cur}" data-i="${i}">${i+1}. ${m.name}</button>`).join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;render()})}
+function picks(){const u=S.used[S.cur],cur=S.card[S.cur];$('picks').innerHTML=[1,2,3,4,5,6].map(n=>`<button class="pick${u.includes(n)?' used':''}" aria-pressed="${n===cur}" data-n="${n}" aria-label="Card ${n}">${n}</button>`).join('');
+ $('picks').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;S.card[S.cur]=n;if(!S.used[S.cur].includes(n))S.used[S.cur].push(n);picks();show(n,true);stop();left=total;tick()})}
+function show(n,anim){const f=$('face');if(!n){$('ctitle').textContent='Choose a card to see your situation';$('cbody').textContent='Each card is a different problem. Cards you have used turn pale.';$('ces').textContent='';return}
+ const c=M[S.cur].cards[n-1];$('ctitle').textContent=c[0];$('cbody').textContent=c[1];$('ces').textContent=c[2];if(anim){f.classList.remove('flip');void f.offsetWidth;f.classList.add('flip')}}
+function render(){const m=M[S.cur];tabs();$('rule').textContent=m.rule;$('xs').innerHTML=m.x.map(x=>`<span class="chip">${x}</span>`).join('');
+ picks();show(S.card[S.cur]);stop();total=left=m.t;tick();
+ document.querySelectorAll('.star').forEach(b=>b.setAttribute('aria-pressed',S.stars[S.cur][b.dataset.s]?'true':'false'));score()}
+function tick(){$('tn').textContent=left;$('arc').setAttribute('stroke-dashoffset',402.1*(1-left/total))}
+function stop(){clearInterval(run);run=null;$('tgo').textContent='Start'}
+$('tgo').onclick=()=>{if(run){stop();return}if(left<=0)left=total;$('tgo').textContent='Pause';run=setInterval(()=>{left--;tick();if(left<=0){stop();$('tn').textContent='Time!'}},1000)};
+$('treset').onclick=()=>{stop();left=total;tick()};
+
+document.querySelectorAll('.star').forEach(b=>b.onclick=()=>{const s=S.stars[S.cur];s[b.dataset.s]^=1;b.setAttribute('aria-pressed',s[b.dataset.s]?'true':'false');score()});
+function score(){const t=S.stars.flat().reduce((a,b)=>a+b,0);$('tot').textContent=t+' ★';
+ $('rank').textContent=t>=13?'Partner':t>=9?'Senior Associate':t>=5?'Associate':'Law Clerk';
+ $('per').innerHTML=M.map((m,i)=>`<div class="mrow"><span>${i+1}. ${m.name}</span><span>${S.stars[i].reduce((a,b)=>a+b,0)} / 3</span></div>`).join('')}
+$('clear').onclick=()=>{S.stars=M.map(()=>[0,0,0]);S.card={};S.used=M.map(()=>[]);render()};
+render();
+</script>
+</body></html>

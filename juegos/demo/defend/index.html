@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#8BC4B9;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+
+<title>Defend Your Position</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one game board, controls on top, the play card in the centre, score to the side */
+:root{--petrol:#0F4C5C;--teal:#1B6B7A;--sage:#8BC4B9;--mist:#F2F7F6;--slate:#2F3E46;
+--bg:var(--mist);--fg:var(--slate);--card:#F2F7F6;--ink:var(--petrol);--accent:var(--teal);--soft:var(--sage);--onAccent:var(--mist);
+--display:'DM Serif Display',Georgia,serif;--body:'DM Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.top{background:var(--petrol);color:var(--mist);border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.how{margin:0;max-width:70ch;color:var(--mist)}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+button{font-family:var(--body);font-size:16px;cursor:pointer;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--fg);padding:10px 18px;font-weight:500}
+button:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--onAccent);font-weight:700}
+button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+button:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border:2px solid var(--soft);border-radius:22px;padding:22px}
+.es{font-size:15px;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:2px solid var(--soft);color:var(--fg)}
+.step.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.claim{font-family:var(--display);font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--ink);margin:0;text-wrap:balance}
+.stance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.stance{grid-template-columns:1fr}}
+.stance button{border-radius:16px;padding:14px}
+.frame{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.frame{grid-template-columns:1fr 1fr}}
+.fr{border:2px solid var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fr b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.fr i{font-size:15px;color:var(--accent)}
+.opp{background:var(--petrol);color:var(--mist);border-radius:18px;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+.opp p{margin:0;font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.2}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.4;width:100%}
+.opt .why{display:block;font-size:15px;margin-top:6px}
+.opt.right{background:var(--accent);color:var(--onAccent)}
+.opt.wrong{border-style:dashed}
+.clock{font-family:var(--display);font-size:44px;color:var(--ink);font-variant-numeric:tabular-nums;min-width:3ch}
+.stars{display:flex;flex-wrap:wrap;gap:10px}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--ink)}
+</style>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Speaking Lab · Game 5</p><h1>Defend Your Position</h1>
+<p class="how">Six statements. For each one, take a position and argue it aloud for 60 seconds. Then your opponent pushes back: choose the strongest defence, say it aloud in 30 seconds and earn up to three stars.</p></header>
+<section class="panel" id="game" style="display:flex;flex-direction:column;gap:18px">
+<div class="row" style="justify-content:space-between"><div class="steps"><span class="step" id="st1">1 · Position</span><span class="step" id="st2">2 · Argue</span><span class="step" id="st3">3 · Defend</span><span class="step" id="st4">4 · Score</span></div><span class="label" id="count"></span></div>
+<p class="claim" id="claim"></p>
+<div id="p1" style="display:flex;flex-direction:column;gap:10px"><p class="label">What is your position?</p><div class="stance">
+<button data-v="agree">I agree</button><button data-v="partly">I partly agree</button><button data-v="disagree">I disagree</button></div></div>
+<div id="p2" hidden style="display:flex;flex-direction:column;gap:14px"><p class="label">Argue for 60 seconds using this frame</p>
+<div class="frame">
+<div class="fr"><b>Position</b><span id="fpos"></span><i id="fposes"></i></div>
+<div class="fr"><b>Reason</b><span>The main reason is that…</span><i>La razón principal es que…</i></div>
+<div class="fr"><b>Example</b><span>For instance, in my practice…</span><i>Por ejemplo, en mi práctica…</i></div>
+<div class="fr"><b>Concession</b><span>Admittedly, … but …</span><i>Es cierto que…, pero…</i></div></div>
+<div class="row"><span class="clock" id="c2">60</span><button class="primary" id="go2">Start 60 seconds</button><button id="done2">I’ve finished</button></div></div>
+<div id="p3" hidden style="display:flex;flex-direction:column;gap:14px">
+<div class="opp"><span class="eyebrow">Your opponent says</span><p id="counter"></p></div>
+<p class="label">Choose your strongest defence</p><div class="opts" id="opts"></div>
+<div class="row" id="say3" hidden><span class="clock" id="c3">30</span><button class="primary" id="go3">Say it aloud: 30 seconds</button><button id="done3">Score this round</button></div></div>
+<div id="p4" hidden style="display:flex;flex-direction:column;gap:12px"><p class="label">Teacher: award stars for this round</p>
+<div class="stars"><button class="sb" aria-pressed="false">★ Clear position</button><button class="sb" aria-pressed="false">★ Strong reason or example</button><button class="sb" aria-pressed="false">★ Handled the pushback</button></div>
+<div class="row"><span>Total so far: <b id="tot">0</b> ★</span><button class="primary" id="nextr">Next statement</button></div></div>
+</section>
+<section class="panel" id="end" hidden style="display:flex;flex-direction:column;gap:12px">
+<p class="label">Final result</p><div class="big" id="fs"></div><p style="margin:0" id="rank"></p>
+<p class="es" style="margin:0">Phrases to keep: “Fair point, but…” (Buen punto, pero…) · “My point is that…” (Lo que quiero decir es que…) · “That’s true for…, still…” (Eso es cierto para…, aun así…)</p>
+<div><button class="primary" id="again">Play again</button></div></section></div>
+<script>
+const DEF=[{"s": "A good lawyer should always give clients a definite answer.", "con": ["Law is uncertain. Promising a definite answer can mislead the client.", ["Fair point. By “definite” I mean a clear recommendation, not a guarantee. “I advise you not to sign until…” is definite and honest.", "No. Clients always want certainty, and that’s all.", "You obviously don’t have many clients."]], "pro": ["Clients pay for answers. If you say “it depends”, they will go to another lawyer.", ["I agree clients need direction. That’s why I give a clear recommendation and explain the risks instead of a false promise.", "Then they can go. I don’t care.", "Well, maybe you’re right. I don’t know."]]}, {"s": "Digital signatures will make notaries unnecessary.", "con": ["Who will check identity and consent if there is no notary?", ["That’s a valid concern. Identity can be verified digitally, and a notary could supervise remotely. The role changes, but the control stays.", "Technology solves everything.", "Notaries are just old-fashioned."]], "pro": ["Digital signatures are faster and cheaper. Why keep the old system?", ["Speed matters, but so does legal certainty. A notary verifies capacity and consent, which prevents fraud that is very expensive later.", "Because it has always been like that.", "Digital is simply bad."]]}, {"s": "If a client is unhappy, the lawyer must have done something wrong.", "con": ["Sometimes clients are unhappy because the law is not on their side.", ["True, but the lawyer should manage expectations early. If the client is surprised at the end, communication failed somewhere.", "No. The lawyer is always guilty.", "Clients are never happy anyway."]], "pro": ["If the client is unhappy, something obviously went wrong.", ["Something went wrong, but not necessarily the lawyer’s work. A client can lose a well-handled case simply because the evidence was weak.", "Clients complain about everything.", "That’s not my problem."]]}, {"s": "Working from home makes professionals less productive.", "con": ["Many studies say remote workers are just as productive.", ["Some do, and it depends on the job. In legal work, quick questions to colleagues and access to physical files can be slower from home.", "Studies are always wrong.", "I just know I’m right."]], "pro": ["At home there are too many distractions.", ["There can be, but a routine reduces them. Many lawyers draft faster at home because there are fewer interruptions than in an office.", "Not at my house.", "Distractions are everywhere, so it doesn’t matter."]]}, {"s": "It’s better to avoid disagreements with clients.", "con": ["If you never disagree, the client may make a costly mistake.", ["You’re right that silence can be dangerous. I mean avoiding conflict in tone, not in content: you can disagree politely and still protect the client.", "The client is always right.", "Their mistakes are their problem."]], "pro": ["Disagreeing with clients damages the relationship.", ["It can, if it’s done badly. Done respectfully, it builds trust, because the client sees you are protecting their interests.", "I don’t care about the relationship.", "Clients should just listen to me."]]}, {"s": "Experience is more valuable than a university degree.", "con": ["Without a degree, you can’t even practise law.", ["Exactly. The degree is the entry ticket. My point is that, after that, experience is what makes a lawyer good at negotiating and reading people.", "Degrees are useless.", "Universities only want money."]], "pro": ["An experienced lawyer knows things no university teaches.", ["That’s true for practical skills. Still, formal education gives you the method to analyse new laws, which experience alone doesn’t guarantee.", "Experience is overrated.", "I studied, so I know better."]]}],WHY=["Strong defence: you acknowledge their point, clarify yours and give a reason or example.", "Weak defence: it repeats an opinion or gives up, with no reason.", "Risky defence: it attacks the person or sounds rude, so you lose credibility."];
+const POS={agree:['I agree that…','Estoy de acuerdo en que…'],partly:['I partly agree. On the one hand…','Estoy parcialmente de acuerdo. Por un lado…'],disagree:['I don’t agree that…','No estoy de acuerdo en que…']};
+const $=id=>document.getElementById(id);let order=[],i=0,stance='',total=0,timer=null;
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function step(n){[1,2,3,4].forEach(k=>{$('p'+k).hidden=k!==n;$('st'+k).classList.toggle('on',k===n)})}
+function clock(id,sec,btn){clearInterval(timer);let t=sec;$(id).textContent=t;$(btn).disabled=true;timer=setInterval(()=>{t--;$(id).textContent=t>0?t:'Time!';if(t<=0){clearInterval(timer);$(btn).disabled=false}},1000)}
+function start(){order=shuffle(DEF.map((_,k)=>k));i=total=0;$('end').hidden=true;$('game').hidden=false;round()}
+function round(){const d=DEF[order[i]];$('claim').textContent='“'+d.s+'”';$('count').textContent=`Statement ${i+1} of ${DEF.length}`;
+ clearInterval(timer);$('c2').textContent=60;$('c3').textContent=30;$('go2').disabled=$('go3').disabled=false;$('say3').hidden=true;
+ document.querySelectorAll('.sb').forEach(b=>b.setAttribute('aria-pressed','false'));step(1)}
+document.querySelectorAll('.stance button').forEach(b=>b.onclick=()=>{stance=b.dataset.v;$('fpos').textContent=POS[stance][0];$('fposes').textContent=POS[stance][1];step(2)});
+$('go2').onclick=()=>clock('c2',60,'go2');
+$('done2').onclick=()=>{clearInterval(timer);const d=DEF[order[i]],c=stance==='disagree'?d.pro:d.con;$('counter').textContent='“'+c[0]+'”';
+ const idx=shuffle([0,1,2]);$('opts').innerHTML=idx.map(k=>`<button class="opt" data-k="${k}">${c[1][k]}<span class="why" hidden>${WHY[k]}</span></button>`).join('');
+ $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$('opts').querySelectorAll('.opt').forEach(o=>{o.disabled=true;o.querySelector('.why').hidden=false;const kk=+o.dataset.k;if(kk===0)o.classList.add('right');else if(kk===k)o.classList.add('wrong')});$('say3').hidden=false;$('go3').focus()});step(3)};
+$('go3').onclick=()=>clock('c3',30,'go3');
+$('done3').onclick=()=>{clearInterval(timer);step(4);$('tot').textContent=total};
+document.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);total+=on?1:-1;$('tot').textContent=total});
+$('nextr').onclick=()=>{i++;if(i<DEF.length)round();else{$('game').hidden=true;$('end').hidden=false;$('fs').textContent=total+' / 18 ★';
+ $('rank').textContent=total>=15?'Senior Partner: you defend your position with calm, reasons and flexibility.':total>=10?'Partner: strong arguments. Work on handling the pushback.':total>=5?'Associate: clear positions. Add more reasons and examples.':'Law Clerk: play again and use the four-part frame every time.'}};
+$('again').onclick=start;start();
+</script>
+</body></html>

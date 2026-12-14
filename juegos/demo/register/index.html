@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#8BC4B9;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+
+<title>Register Switch</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one game board, controls on top, the play card in the centre, score to the side */
+:root{--petrol:#0F4C5C;--teal:#1B6B7A;--sage:#8BC4B9;--mist:#F2F7F6;--slate:#2F3E46;
+--bg:var(--mist);--fg:var(--slate);--card:#F2F7F6;--ink:var(--petrol);--accent:var(--teal);--soft:var(--sage);--onAccent:var(--mist);
+--display:'DM Serif Display',Georgia,serif;--body:'DM Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.top{background:var(--petrol);color:var(--mist);border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.how{margin:0;max-width:70ch;color:var(--mist)}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+button{font-family:var(--body);font-size:16px;cursor:pointer;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--fg);padding:10px 18px;font-weight:500}
+button:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--onAccent);font-weight:700}
+button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+button:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border:2px solid var(--soft);border-radius:22px;padding:22px}
+.es{font-size:15px;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+.hud{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.hud .v{font-family:var(--display);font-size:40px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.phrase{font-family:var(--display);font-size:clamp(28px,4.4vw,44px);line-height:1.15;color:var(--ink);margin:0;min-height:2.4em;display:flex;align-items:center;text-wrap:balance}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bin{border-radius:20px;padding:20px;font-size:20px;font-weight:700;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left}
+.bin small{font-weight:400;font-size:15px}
+.bin.pro{background:var(--petrol);color:var(--mist);border-color:var(--petrol)}
+.flash{border-left:6px solid var(--accent);padding:2px 0 2px 14px;min-height:3em}
+.list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--soft);padding:6px 0}
+.tag{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+</style>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Speaking Lab · Game 3</p><h1>Register Switch</h1>
+<p class="how">You have 60 seconds. A sentence appears: is it something you would say to a client (Professional) or to a friend (Everyday)? Tap the right side, or press ← and →. Every correct answer in a row builds a streak bonus.</p></header>
+<section class="panel" style="display:flex;flex-direction:column;gap:18px" id="play">
+<div class="hud"><div><span class="label">Time</span><div class="v" id="time">60</div></div><div><span class="label">Score</span><div class="v" id="score">0</div></div><div><span class="label">Streak</span><div class="v" id="streak">0</div></div></div>
+<p class="phrase" id="phrase" aria-live="polite">Press Start when you are ready.</p>
+<div class="bins"><button class="bin pro" id="bp" disabled>← Professional<small>to a client or colleague</small></button><button class="bin" id="be" disabled>Everyday →<small>to a friend</small></button></div>
+<div class="flash" id="flash"><span class="es">Feedback and the Spanish meaning appear here.</span></div>
+<div><button class="primary" id="go">Start</button></div>
+</section>
+<section class="panel" id="end" hidden style="display:flex;flex-direction:column;gap:14px">
+<p class="label">Round over</p><p class="hud" style="margin:0"><span><span class="label">Score</span><span class="v" id="fs" style="display:block"></span></span><span><span class="label">Accuracy</span><span class="v" id="fa" style="display:block"></span></span></p>
+<p class="label">Speaking finale</p><p style="margin:0">Pick two sentences from the list below and switch them into the other register aloud. Example: “Ugh, the paperwork was a mess.” becomes “The delay was due to incomplete documentation.”</p>
+<ul class="list" id="rev"></ul><div><button class="primary" id="again">Play again</button></div></section></div>
+<script>
+const P=[["The delay was due to incomplete documentation.", "P", "due to = debido a"], ["We still need to establish whether the lien is active.", "P", "to establish = determinar"], ["I would advise holding off until Friday.", "P", "to hold off = posponer"], ["Please find the draft deed attached.", "P", "draft deed = borrador de escritura"], ["Could you confirm the date of the registry certificate?", "P", "registry certificate = certificado registral"], ["What remains uncertain is the co-owner’s consent.", "P", "consent = consentimiento"], ["I’m afraid the appointment has been postponed.", "P", "I’m afraid = lamentablemente"], ["Allow me to clarify one point.", "P", "to clarify = aclarar"], ["We cannot rule out a further delay.", "P", "to rule out = descartar"], ["I’ll keep you informed of any developments.", "P", "developments = novedades"], ["Sorry I’m late, it’s been a crazy day!", "E", "crazy day = día de locos"], ["Ugh, the paperwork was a total mess.", "E", "a mess = un desastre"], ["Let me make it up to you.", "E", "to make it up to someone = compensar a alguien"], ["No worries, these things happen.", "E", "no worries = no te preocupes"], ["Something came up at work.", "E", "something came up = surgió algo"], ["I was really looking forward to it.", "E", "to look forward to = tener muchas ganas de"], ["Wanna grab dinner on Friday instead?", "E", "to grab dinner = ir a cenar algo"], ["I’m totally wiped out.", "E", "wiped out = agotado"], ["Don’t sweat it.", "E", "don’t sweat it = no te preocupes"], ["Let’s play it by ear.", "E", "to play it by ear = improvisar sobre la marcha"]];
+const $=id=>document.getElementById(id);let deck=[],cur=null,t=60,sc=0,st=0,run=null,log=[];
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function next(){if(!deck.length)deck=shuffle(P.slice());cur=deck.pop();$('phrase').textContent='“'+cur[0]+'”'}
+function start(){t=60;sc=st=0;log=[];deck=shuffle(P.slice());$('end').hidden=true;$('play').hidden=false;$('go').hidden=true;$('bp').disabled=$('be').disabled=false;
+ hud();next();$('bp').focus();run=setInterval(()=>{t--;hud();if(t<=0)finish()},1000)}
+function hud(){$('time').textContent=t;$('score').textContent=sc;$('streak').textContent=st}
+function answer(c){if(!run)return;const ok=c===cur[1];if(ok){st++;sc+=1+Math.min(Math.floor(st/3),3)}else st=0;log.push([cur,ok]);
+ $('flash').innerHTML=`<b>${ok?'Correct':'Not this time'}.</b> ${cur[1]==='P'?'Professional':'Everyday'} · <span class="es">${cur[2]}</span>`;hud();next()}
+$('bp').onclick=()=>answer('P');$('be').onclick=()=>answer('E');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')answer('P');if(e.key==='ArrowRight')answer('E')});
+function finish(){clearInterval(run);run=null;$('bp').disabled=$('be').disabled=true;$('play').hidden=true;$('end').hidden=false;
+ const right=log.filter(x=>x[1]).length;$('fs').textContent=sc;$('fa').textContent=log.length?Math.round(right/log.length*100)+'%':'–';
+ $('rev').innerHTML=log.map(([p,ok])=>`<li><span>${ok?'':'✗ '}${p[0]}</span><span class="tag">${p[1]==='P'?'Professional':'Everyday'}</span></li>`).join('')||'<li>No answers this round.</li>'}
+$('go').onclick=start;$('again').onclick=()=>{$('go').hidden=false;start()};
+</script>
+</body></html>

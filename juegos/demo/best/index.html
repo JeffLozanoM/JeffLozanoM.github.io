@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#8BC4B9;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+
+<title>Best Response</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one game board, controls on top, the play card in the centre, score to the side */
+:root{--petrol:#0F4C5C;--teal:#1B6B7A;--sage:#8BC4B9;--mist:#F2F7F6;--slate:#2F3E46;
+--bg:var(--mist);--fg:var(--slate);--card:#F2F7F6;--ink:var(--petrol);--accent:var(--teal);--soft:var(--sage);--onAccent:var(--mist);
+--display:'DM Serif Display',Georgia,serif;--body:'DM Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--slate);--fg:var(--mist);--card:var(--petrol);--ink:var(--mist);--accent:var(--sage);--soft:var(--teal);--onAccent:var(--slate);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.top{background:var(--petrol);color:var(--mist);border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.how{margin:0;max-width:70ch;color:var(--mist)}
+.label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+button{font-family:var(--body);font-size:16px;cursor:pointer;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--fg);padding:10px 18px;font-weight:500}
+button:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--onAccent);font-weight:700}
+button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+button:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border:2px solid var(--soft);border-radius:22px;padding:22px}
+.es{font-size:15px;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+.meter{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.sit{font-family:var(--display);font-size:clamp(26px,3.6vw,36px);line-height:1.2;color:var(--ink);margin:0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.4;width:100%;display:flex;gap:14px;align-items:flex-start}
+.opt b{font-family:var(--display);font-size:22px;font-weight:400;flex:none;width:26px}
+.opt .why{display:block;font-size:15px;margin-top:6px}
+.opt.right{background:var(--accent);color:var(--onAccent)}
+.opt.wrong{border-style:dashed}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--ink)}
+</style>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Speaking Lab · Game 4</p><h1>Best Response</h1>
+<p class="how">Read the situation and choose the most strategic answer: clear, professional and still human. After each answer you will see why each option works or doesn’t. Then say the best answer aloud in your own words.</p></header>
+<section class="panel" id="game" style="display:flex;flex-direction:column;gap:18px">
+<div class="row" style="justify-content:space-between"><span class="label" id="ctx"></span><span class="label" id="count"></span></div>
+<div class="meter" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+<p class="sit" id="sit"></p>
+<div class="opts" id="opts" role="group" aria-label="Choose the best response"></div>
+<p class="es" id="gl" hidden></p>
+<div class="row"><button class="primary" id="next" hidden>Next situation</button><span class="es" id="say" hidden>Say it aloud in your own words before you continue.</span></div>
+</section>
+<section class="panel" id="end" hidden style="display:flex;flex-direction:column;gap:14px">
+<p class="label">Final result</p><div class="big" id="sc"></div><p style="margin:0" id="msg"></p>
+<p class="label">Speaking finale</p><p style="margin:0">Choose the situation you found hardest. Role-play it with your teacher for two minutes, and keep going when they push back.</p>
+<div><button class="primary" id="again">Play again</button></div></section></div>
+<script>
+const B=[["Client meeting", "Your client asks: “Can you guarantee we will win the case?”", [["Yes, don’t worry. We will definitely win.", "A promise you can’t keep creates false expectations and possible liability."], ["I can’t guarantee an outcome, but I can explain our strengths and the risks so you can decide.", "Honest, calm and useful: no promise, but a clear next step."], ["Nobody knows. It’s the judge’s decision.", "True, but cold and unhelpful. The client leaves with nothing."]], 1, "outcome = resultado · liability = responsabilidad legal"], ["Notary office", "A buyer says: “My wife doesn’t need to come. Just let me sign for both of us.”", [["I understand you’re busy, but if the property is jointly owned, her consent is required. Let’s find a time that works for her.", "Acknowledges him, explains the rule and offers a solution."], ["Okay, sign here. We can fix it later.", "This puts the deed, and your notary practice, at risk."], ["That’s illegal. I can’t believe you asked me that.", "Correct rule, but the tone attacks the client."]], 0, "jointly owned = en copropiedad · consent = consentimiento"], ["Colleague", "A colleague says: “Your contract draft has far too many clauses.”", [["My draft is perfect. I’ve done this for years.", "Defensive. It closes the conversation."], ["Maybe. I don’t really know.", "Gives up your position without a reason."], ["Which clauses seem unnecessary to you? I included them to cover payment delays, but I’m open to simplifying.", "Asks for specifics, defends the purpose and stays open."]], 2, "draft = borrador · clause = cláusula"], ["Fees", "An upset client says: “Your fees are much too high.”", [["I understand. Let me break down what the fee covers, and we can look at a payment plan.", "Validates the concern, explains value and offers flexibility."], ["That’s the price. Take it or leave it.", "Too blunt. You may lose a good client."], ["Sorry, sorry. I can lower it as much as you want.", "Undervalues your work and sounds unprofessional."]], 0, "fee = honorario · to break down = desglosar"], ["Friend", "Your friend says: “You never have time for me anymore.”", [["That’s not true at all.", "Denial starts an argument instead of solving it."], ["You’re right, I’ve been swamped lately. How about dinner on Thursday? My treat.", "Admits it, explains briefly and proposes a plan."], ["Work is more important right now, sorry.", "Honest, but it hurts the friendship."]], 1, "swamped = muy ocupado · my treat = yo invito"], ["Opposing counsel", "The other lawyer says: “Your client clearly breached the contract.”", [["No, he didn’t.", "A flat denial with no evidence."], ["Maybe he did. I’m not completely sure.", "You weaken your client’s position."], ["I’d disagree with “clearly”. The delay was caused by a force majeure event, and we have the documentation.", "Challenges the key word and backs it with a reason and evidence."]], 2, "to breach = incumplir · force majeure = fuerza mayor"], ["Late-night call", "A client calls at 9 p.m.: “I need an answer right now.”", [["I want to give you an accurate answer. I’ll review the file first thing tomorrow and call you by 10 a.m.", "Sets a boundary and a concrete commitment."], ["Please don’t call me at this time.", "A fair boundary, but no solution for the client."], ["Okay, I think it’s probably fine.", "A guess under pressure can become a serious mistake."]], 0, "accurate = preciso · first thing = a primera hora"], ["Official request", "A registry official asks for a figure you don’t have with you.", [["It’s about 40,000 dollars, I think.", "Guessing a figure in an official setting is risky."], ["I don’t have that figure in front of me. I’ll confirm it and send it to you by tomorrow.", "Admits the gap and commits to a deadline."], ["I don’t know.", "Honest, but it stops there."]], 1, "figure = cifra · to confirm = confirmar"], ["Ethics", "A client asks: “Could you date the deed last month? It would help me with the bank.”", [["Sure, no problem. It’s just a date.", "Backdating a public document can be a serious offence."], ["Hmm, maybe. Let me see what I can do.", "Sounds like you might do it. Never leave doubt here."], ["I can’t do that. A deed must show the date it is signed. What I can do is write to the bank to explain the timing.", "A firm no, the reason and an alternative."]], 2, "to backdate = antedatar · deed = escritura"], ["Friend", "Your friend says: “Come out with us tonight! You work too much.”", [["I’d love to, but I’m wiped out. Can I take a rain check for Saturday?", "Warm, honest, and it keeps the plan alive."], ["No. I’m busy.", "Too short. It sounds cold."], ["Okay, fine… I guess I’ll go.", "You agree against your will and may regret it."]], 0, "wiped out = agotado · rain check = dejarlo para otra ocasión"]];
+const $=id=>document.getElementById(id);let order=[],i=0,sc=0;
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(){order=shuffle(B.map((_,k)=>k));i=sc=0;$('end').hidden=true;$('game').hidden=false;round()}
+function round(){const q=B[order[i]];$('ctx').textContent=q[0];$('count').textContent=`Situation ${i+1} of ${B.length} · ${sc} correct`;$('bar').style.width=(i/B.length*100)+'%';
+ $('sit').textContent=q[1];$('gl').hidden=$('next').hidden=$('say').hidden=true;
+ const idx=shuffle([0,1,2]);$('opts').innerHTML=idx.map((k,n)=>`<button class="opt" data-k="${k}"><b>${'ABC'[n]}</b><span>${q[2][k][0]}<span class="why" hidden>${q[2][k][1]}</span></span></button>`).join('');
+ $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k))}
+function pick(k){const q=B[order[i]];if(k===q[3])sc++;
+ $('opts').querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.querySelector('.why').hidden=false;const kk=+b.dataset.k;if(kk===q[3])b.classList.add('right');else if(kk===k)b.classList.add('wrong')});
+ $('gl').textContent=q[4];$('gl').hidden=$('next').hidden=$('say').hidden=false;$('count').textContent=`Situation ${i+1} of ${B.length} · ${sc} correct`;
+ $('next').textContent=i===B.length-1?'See results':'Next situation';$('next').focus()}
+$('next').onclick=()=>{i++;if(i<B.length)round();else{$('game').hidden=true;$('end').hidden=false;$('sc').textContent=sc+'/'+B.length;
+ $('msg').textContent=sc>=9?'Excellent judgement. You choose answers like a senior lawyer.':sc>=6?'Good judgement. Review the explanations for the ones you missed.':'Play again and focus on the pattern: acknowledge, explain, offer a next step.'}};
+$('again').onclick=start;start();
+</script>
+</body></html>

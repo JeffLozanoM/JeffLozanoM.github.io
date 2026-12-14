@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback That Helps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a coach talking to you as "you"; clear, warm, demanding.
+   IDEA: a six-part workbook that builds one tool, the CLEAR feedback framework, from theory to real tasks.
+   PICTURE: the live section itself: reveal steps, tap cards, sorting, side-by-side comparisons, writing tasks.
+   COLOUR and TYPE: Jeeffry Montenegro brand only: petróleo, azul verdoso, salvia, niebla, pizarra (+ niebla-tinta). DM Serif Display titles, DM Sans text.
+   LAYOUT: one 880px column; section rail above; stacks on a phone. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F7F6,#0F4C5C);--card:light-dark(#DCE8E6,#1B6B7A);--paper:light-dark(#FFFFFF,#0F4C5C);
+--ink:light-dark(#2F3E46,#F2F7F6);--head:light-dark(#0F4C5C,#F2F7F6);--muted:light-dark(#1B6B7A,#CFE0DD);
+--acc:light-dark(#0F4C5C,#8BC4B9);--accInk:light-dark(#F2F7F6,#0F4C5C);--line:light-dark(#8BC4B9,#8BC4B9);
+--good:light-dark(#1B6B7A,#8BC4B9);--shadow:0 6px 16px rgba(15,76,92,.14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--head);margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:22px}
+p{margin:0}
+.top{background:#0F4C5C;color:#F2F7F6;padding:28px max(5vw,16px) 22px}
+.top .in{max-width:880px;margin:0 auto;display:grid;gap:10px}
+.top h1{color:#F2F7F6}.top h1 i{color:#8BC4B9}
+.lbl{font-size:13px;font-weight:700;letter-spacing:2px;color:#8BC4B9}
+.rail{background:#1B6B7A;padding:10px max(5vw,16px)}
+@media(min-width:900px){.rail{position:sticky;top:0;z-index:5}}
+.rail .in{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.pill{flex:none;font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:1px solid #8BC4B9;background:transparent;color:#F2F7F6;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
+.pill.on{background:#F2F7F6;color:#0F4C5C;border-color:#F2F7F6}.pill.dn{background:#8BC4B9;color:#0F4C5C;border-color:#8BC4B9}
+.pill:disabled{opacity:.45;cursor:not-allowed}
+.bar{height:6px;background:#0F4C5C;border-radius:3px;max-width:880px;margin:8px auto 0;overflow:hidden}.bar i{display:block;height:100%;background:#8BC4B9;transition:width .4s}
+main{max-width:880px;margin:0 auto;padding:28px max(4vw,16px) 64px;display:grid;gap:22px}
+.card{background:var(--card);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);display:grid;gap:12px}
+.dark{background:#0F4C5C;color:#F2F7F6;border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;gap:10px}
+.dark h3,.dark h2{color:#F2F7F6}.dark i{color:#8BC4B9}
+.mhead{display:grid;gap:6px}.mhead .lbl{color:var(--muted)}
+.goal{display:flex;gap:10px;align-items:flex-start;font-size:16px}.goal svg{flex:none;margin-top:3px}
+.btn{font:700 16px 'DM Sans',sans-serif;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;min-height:46px;background:var(--acc);color:var(--accInk);justify-self:start;box-shadow:var(--shadow)}
+.btn.soft{background:transparent;color:var(--head);border:2px solid var(--acc);box-shadow:none}
+.btn.sm{padding:8px 16px;min-height:40px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b.k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);color:var(--head)}
+.opt.right{border-color:var(--good);border-width:3px}.opt.wrong{border-style:dashed;opacity:.85}.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:12px 16px;background:var(--paper);border-left:4px solid var(--acc);font-size:16px}
+.fb strong{color:var(--head)}
+.chip{font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:8px 14px;border:2px solid var(--line);background:transparent;color:var(--head);cursor:pointer;min-height:40px;text-align:left}
+.chip.right{background:#1B6B7A;color:#F2F7F6;border-color:#1B6B7A}.chip.wrong{border-style:dashed}.chip:disabled{cursor:default}
+.sortrow{background:var(--paper);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.sortrow .btns{display:flex;gap:8px;flex-wrap:wrap}
+textarea{width:100%;font:16px/1.5 'DM Sans',sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px;min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid #8BC4B9;outline-offset:2px}
+label.q{font-weight:700;color:var(--head)}
+.hint{font-size:14px;color:var(--muted)}
+.warn{font-size:14px;font-weight:700;color:var(--head)}
+.clear{display:grid;gap:10px}
+.cstep{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;background:var(--paper);border-radius:12px;padding:14px 16px;align-items:start}
+.letter{width:54px;height:54px;border-radius:12px;background:#0F4C5C;color:#8BC4B9;font-family:'DM Serif Display',Georgia,serif;font-size:32px;display:grid;place-items:center}
+.cstep q{display:block;font-style:italic;color:var(--head);margin-top:6px}
+.ghost .letter{background:var(--card);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.flip{background:var(--paper);border-radius:12px;padding:16px;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:8px;min-height:110px;align-content:start}
+.flip b{color:var(--head);font-size:18px}
+.flip.open{background:#1B6B7A;color:#F2F7F6;border-color:#1B6B7A}.flip.open b,.flip.open .hint{color:#F2F7F6}
+.flip q{font-style:italic}
+.qual{background:#0F4C5C;color:#F2F7F6;border-radius:12px;padding:16px;display:grid;gap:4px}
+.qual b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:22px;color:#8BC4B9}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.ver{font:inherit;color:inherit;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;display:grid;gap:8px;align-content:start}
+.ver.right{border-color:var(--good);border-width:3px}.ver.wrong{border-style:dashed;opacity:.8}.ver:disabled{cursor:default}
+.ver .vl{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+.built{min-height:64px;background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.built .piece{display:flex;gap:10px;align-items:flex-start}
+.built .piece span.n{flex:none;width:26px;height:26px;border-radius:999px;background:#1B6B7A;color:#F2F7F6;display:grid;place-items:center;font-size:13px;font-weight:700}
+.chunks{display:grid;gap:8px}
+table.data{border-collapse:collapse;width:100%;font-size:16px;background:var(--paper);border-radius:12px;overflow:hidden}
+table.data th,table.data td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--card)}
+table.data th{background:#0F4C5C;color:#F2F7F6}
+table.data td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.model{background:#0F4C5C;color:#F2F7F6;border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.model q{font-family:'DM Serif Display',Georgia,serif;font-size:19px;line-height:1.4;color:#F2F7F6}
+.model .lbl{color:#8BC4B9}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:16px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1B6B7A}
+.listen{font:600 13px 'DM Sans',sans-serif;border:1px solid #8BC4B9;background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px;justify-self:start}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.av{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-weight:700;color:#F2F7F6;background:#2F3E46;flex:none}
+.bub{background:var(--paper);border-radius:4px 14px 14px 14px;padding:10px 14px}
+.bub b{display:block;font-size:13px;color:var(--muted)}
+details.dark summary{cursor:pointer;font-weight:700;color:#8BC4B9;letter-spacing:2px;font-size:13px;min-height:32px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.fresh .anim{animation:in .3s ease-out both}@keyframes in{from{opacity:.3;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div style="background:#0F4C5C;color:#F2F7F6;font:700 14px 'DM Sans',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px 16px"><a href="../../../index.html#clases" style="color:#8BC4B9;text-decoration:none;min-height:40px;display:inline-flex;align-items:center">← Volver al sitio de Jeeffry Montenegro</a><span style="color:#F2F7F6;opacity:.9">Versión de muestra</span></div>
+
+<header class="top"><div class="in">
+<p class="lbl">INTERACTIVE LESSON · ABOUT 38 MINUTES · FOR YOU</p>
+<h1>Feedback that <i>helps</i></h1>
+<p style="color:#DCE8E6;max-width:64ch"><b>Objective:</b> deliver specific, constructive, evidence-based feedback that helps people understand performance gaps and identify improvement actions.</p>
+</div></header>
+<nav class="rail" aria-label="Sections"><div class="in" id="rail"></div><div class="bar"><i id="bar"></i></div></nav>
+<main id="main"></main>
+
+<script>
+{
+const M=[{t:"How to give feedback",min:6},{t:"Strategies",min:7},{t:"Exercises",min:7},{t:"Where you’ll use it",min:4},{t:"Effective vs. non-effective",min:6},{t:"Your tasks",min:8}];
+const KEY="feedback-that-helps-v1";
+const blank=()=>({m:0,done:{},reveal:0,mc:{},open:{},order:[],build:[],refl:"",t1:{},t1Rev:false,t1Chk:{},t2:"",t2Rev:false,t3:"",t3Rev:false,t3Chk:{}});
+let st;try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){st=blank()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const canSpeak="speechSynthesis" in window;
+const listen=t=>canSpeak?`<button class="listen" data-act="speak" data-t="${esc(t)}" type="button">Listen</button>`:"";
+const tick=`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l5 5L20 7"/></svg>`;
+const target=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>`;
+
+/* Real-text check: blocks filler like "g g g" */
+function quality(t,min){const toks=(String(t).toLowerCase().match(/[a-záéíóúñü’']+/g)||[]);
+ const real=toks.filter(w=>/[aeiouyáéíóú]/.test(w)&&!/(.)\1\1/.test(w)&&!/[bcdfghjklmnpqrstvwxz]{5,}/.test(w)&&w.length<=20);
+ return{ok:real.length>=min&&new Set(real).size>=Math.ceil(min*.6)&&real.length>=toks.length*.8,n:real.length}}
+const FIELDS={
+ "refl":{min:10},
+ "t1.c":{min:8,re:/\d/,msg:"Include at least one number from the data."},
+ "t1.l":{min:8},
+ "t1.e":{min:6,re:/\?/,msg:"Write it as a question (use “?”)."},
+ "t1.a":{min:8,re:/\b(by|on|until|before|next|from|starting|monday|tuesday|wednesday|thursday|friday|week|weeks|days|tomorrow)\b|\d/i,msg:"Give the action a date or deadline (for example, “by Friday”)."},
+ "t1.r":{min:6},
+ "t2":{min:15,re:/\?/,msg:"Include at least one question (“?”) to explore the cause."},
+ "t3":{min:35,re:/\?/,msg:"Include at least one question (“?”)."}};
+const get=k=>k.split(".").reduce((o,x)=>o?.[x],st)||"";
+function msgFor(k){const f=FIELDS[k],v=get(k),q=quality(v,f.min);if(!q.ok)return`Write at least ${f.min} real words (${q.n}/${f.min}).`;if(f.re&&!f.re.test(v))return f.msg;return""}
+const ok=k=>!msgFor(k);
+
+/* ---------- CONTENT ---------- */
+const CLEAR=[
+ ["C","Check the facts","Describe what happened with specific, observable evidence: numbers, actions, examples. Not opinions about the person.","This month, output rose from 1,000 to 1,150 units, and the defect rate rose from 3% to 7%."],
+ ["L","Link to impact","Explain why it matters: the consequence for quality, time, cost, customers or the team.","As a result, rework went from 20 to 38 hours, so much of the extra output was spent fixing defects."],
+ ["E","Explore the causes","Ask questions and listen before you decide why it happened.","What changed on the line this month that could explain the increase?"],
+ ["A","Agree on actions","Decide one or two specific actions together, each with an owner and a date.","Let’s review the defect data by shift. Can you bring it by Thursday?"],
+ ["R","Review the results","Set a moment to check if the action worked.","Let’s meet again on the 15th and compare the defect rate."]];
+const QUALS=[["Specific","It names exactly what happened, not “in general”."],["Evidence-based","It rests on facts anyone could check."],["Action-oriented","It ends with what to do next, by whom and when."]];
+const CHECK=[
+ {g:"q1",q:"Which sentence is a fact for the C step?",o:["Your report showed that you weren’t focused on the calculations.","Your report seemed rushed, and several numbers looked careless.","Your report had four calculation errors in Table 2, all in the totals."],b:2,
+  r:"Right. It’s specific, and anyone can check it in the document.",w:"It sounds factual, but it’s an interpretation. Could anyone check it in the document?"},
+ {g:"q2",q:"What is the main purpose of the E step?",o:["To understand the cause before you decide which action to take.","To let the person explain, so they feel heard and stay motivated.","To collect more evidence that the mistake really happened."],b:0,
+  r:"Yes. Without exploring, you may choose an action that fixes the wrong cause.",w:"That may happen during the conversation, but it isn’t the purpose. What do you need to know before choosing an action?"},
+ {g:"q3",q:"Which one is a real A step?",o:["Pay closer attention to the labels on every shift from now on.","You’ll check labels at each shift start from Monday; we review Friday.","Let’s make label quality our main priority for the rest of the month."],b:1,
+  r:"Yes. It names who, what, from when, and when you review it.",w:"It sounds like an action, but who does what exactly, and by when?"}];
+const STRAT=[
+ ["Describe, don’t judge","People defend themselves when they feel judged. They act when they see facts.","“I noticed three labels were wrong on Tuesday.” Not: “You’re careless.”"],
+ ["Show the impact","Without impact, a fact sounds small and easy to ignore.","“This added 18 hours of rework this month.”"],
+ ["Ask before you conclude","The real cause is often something you can’t see from outside.","“What do you think contributed to this?”"],
+ ["Agree on one or two actions","Too many actions means no action. An owner and a date make it real.","“What specific step can we take, and by when?”"],
+ ["Make it a conversation","The other person has information you don’t, and people commit to what they help decide.","“How do you see it?”"],
+ ["Mention what works, if it’s specific and true","Specific praise shows what to repeat. Praise used only to soften criticism loses its value.","“Your output rose 15%. That’s real progress.”"]];
+const SMATCH=[
+ {g:"s1",q:"You are about to tell a teammate: “Your slides were bad.”",o:["Make it a conversation","Describe, don’t judge","Mention what works"],b:1},
+ {g:"s2",q:"The supervisor answers: “So what? It’s only 4% more defects.”",o:["Ask before you conclude","Describe, don’t judge","Show the impact"],b:2},
+ {g:"s3",q:"You have already decided why Sofía’s data was late, and you plan to tell her the solution.",o:["Ask before you conclude","Agree on one or two actions","Show the impact"],b:0},
+ {g:"s4",q:"Your feedback ends with: “Try to improve.”",o:["Make it a conversation","Agree on one or two actions","Show the impact"],b:1}];
+const ORDER=[["C","In yesterday’s practice, our presentation took 18 minutes. The limit is 10."],["L","If that happens on Friday, the professor will stop us before we show the results."],["E","Which parts do you think we could cut or explain faster?"],["A","Let’s cut the history slides and keep three key charts. Can you send the new version by Wednesday?"],["R","We’ll time it again together on Thursday."]];
+const OBS=[
+ {g:"o1",q:"“You’re careless.”",o:["You don’t seem to check your work before you send it to the line.","Your attention to detail has dropped a lot in the last few weeks.","Three labels in Tuesday’s batch had the wrong date printed on them."],b:2},
+ {g:"o2",q:"“Your presentation was boring.”",o:["You read from the slides for 12 minutes, and nobody asked a question.","The audience looked bored, and you didn’t connect with them at all.","Your presentation had too much text and not enough energy overall."],b:0},
+ {g:"o3",q:"“You’re always late.”",o:["You often arrive late, and it’s becoming a habit the team notices.","You arrived after 8:15 on three days this week; the shift starts at 8.","You don’t take the start time seriously, especially on Mondays."],b:1}];
+const EXPL=[
+ {g:"x1",ctx:["The checklist wasn’t used on the night shift this week.","Two defective batches went to the customer."],o:["What made it difficult to use the checklist on the night shift?","Why wasn’t the checklist used on the night shift this week?","Who on the night shift decided not to use the checklist?"],b:0,
+  w:["","Close. But “Why wasn’t…?” points at a failure, so people defend themselves. Ask about the situation instead.","This looks for someone to blame. You still won’t know the cause."]},
+ {g:"x2",ctx:["You sent the data two days after we agreed.","We couldn’t practise the presentation."],o:["Can you make sure the data arrives on time next week?","Why didn’t you tell us earlier that the data would be late?","What happened with the data this week that delayed it?"],b:2,
+  w:["This jumps to the action before you know the cause.","This sounds like an accusation, so you’ll get a defense, not information.",""]}];
+const BUILD=["The defect rate on your line rose from 3% to 7% this month.","That doubled our rework hours, from 20 to 38.","What changed on your shift that could explain it?","Let’s check the labels at the start of each shift, starting Monday.","We’ll review the numbers together next Friday."];
+const CTX=[
+ ["Your master’s team","Giving feedback to a peer","Diego, in our last two calls you spoke for most of the time, and Sofía’s data came up only at the end. We almost chose the wrong cause. How can we make sure everyone’s data is heard? Let’s start Monday’s call with a two-minute update from each person.","Peers aren’t your employees: agree on the action together."],
+ ["A classmate’s presentation","Peer review","Your Pareto chart was clear: everyone understood the main cause. The conclusion slide had no numbers, so the recommendation sounded like an opinion. Could you add the 58% figure there before Friday?","Say what to keep as specifically as what to fix."],
+ ["Your first internship","Receiving feedback","When you receive vague feedback, ask for CLEAR: “Could you give me an example? What should I do differently next time?”","You can use the framework to receive feedback, not only to give it."],
+ ["A quality review at work","Feedback on a process","The audit found six missing records on Line 2 in March, so we risk failing the certification. What makes it hard to complete them? Let’s add a record check at shift change, owned by the shift leader, and review it in two weeks.","Make sure your data is accurate before you start."]];
+const WHY=["Vague","Judges the person","No evidence","No action","Hides the message"];
+const PAIRS=[
+ {a:"Great month! Output is up and the team looks motivated. Defects went up a little, so keep an eye on that. Overall, you’re doing an excellent job. Keep it up!",
+  b:"Output rose 15%, which is real progress. But defects rose from 3% to 7%, and rework doubled. What changed on the line? Let’s agree on one action and review it Friday.",good:"b",why:4,
+  note:"The problem is surrounded by general praise, so it sounds unimportant. The person leaves remembering “great job”, not the defects."},
+ {a:"The report is missing the defect data by shift, so we can’t see where the problem is. Could you add that section by Wednesday?",
+  b:"The report is good, but it could be more complete and clearer in some parts. Could you improve it a little before Wednesday?",good:"a",why:0,
+  note:"Version B has a deadline, but it never says what is missing. The person doesn’t know what to change."},
+ {a:"In the last two meetings, you shared your analysis only at the end, so the team decided without it. What would help you share it earlier?",
+  b:"In the last two meetings, you weren’t really a team player, so the team decided without your analysis. What would help you change that?",good:"a",why:1,
+  note:"“Not a team player” is a label about the person. It creates defense, not change. Describe the behavior and its effect instead."},
+ {a:"Your defect rate is 7%, up from 3%, and it’s costing 18 extra rework hours a month. That’s a serious problem for the plant, and it needs to improve.",
+  b:"Your defect rate is 7%, up from 3%, costing 18 extra rework hours. Let’s test a label check at each shift start; you own it, and we review on the 15th.",good:"b",why:3,
+  note:"Version A has facts and impact, but it stops there. Nobody knows what happens next, or who does it."}];
+const T1MODEL=[["C","This month, daily production rose from 1,000 to 1,150 units, and that’s progress. But the defect rate also rose from 3% to 7%."],
+ ["L","As a result, rework hours almost doubled, from 20 to 38, so a lot of the extra output was spent fixing defects."],
+ ["E","What changed on the line this month that might explain the increase in defects?"],
+ ["A","Let’s look at the defect data by shift and add a quality check where defects are highest. Can you lead that, starting Monday?"],
+ ["R","Let’s meet on Friday the 12th and compare the defect rate and rework hours."]];
+const T2MODEL="Thanks, that’s important context. How has losing two experienced operators affected inspection on your line? Which shifts were hit hardest, and what support would help the new operators most?";
+const T3MODEL="Diego, I want to give you some feedback about our team calls. In the last two calls, you spoke for about 15 of the 20 minutes, and Sofía’s data didn’t come up until the third day. Because of that, we almost chose the wrong cause. How do you see it? What could help everyone share their data earlier? Let’s try a two-minute update from each person at the start of Monday’s call, and check on Friday if it worked.";
+
+/* ---------- COMPLETION ---------- */
+const mcOk=g=>{const all=[...CHECK,...SMATCH,...OBS,...EXPL].find(x=>x.g===g);return st.mc[g]===all.b};
+const isDone=[
+ ()=>st.reveal>=5&&CHECK.every(c=>mcOk(c.g)),
+ ()=>STRAT.every((_,k)=>st.open["s"+k])&&SMATCH.every(s=>mcOk(s.g)),
+ ()=>st.order.join()==="0,1,2,3,4"&&OBS.every(o=>mcOk(o.g))&&EXPL.every(x=>mcOk(x.g))&&st.build.join()==="0,1,2,3,4",
+ ()=>CTX.every((_,k)=>st.open["c"+k])&&ok("refl"),
+ ()=>PAIRS.every((p,k)=>st.mc["p"+k]===p.good&&st.mc["w"+k]===p.why),
+ ()=>st.t1Rev&&Object.values(st.t1Chk).filter(Boolean).length>=3&&st.t2Rev&&st.t3Rev&&Object.values(st.t3Chk).filter(Boolean).length>=3];
+const unlocked=i=>i===0||M.slice(0,i).every((_,k)=>st.done[k]);
+
+/* ---------- PIECES ---------- */
+function formula(open){return`<details class="dark anim" ${open?"open":""}><summary>THE CLEAR FEEDBACK FRAMEWORK</summary><div style="display:grid;gap:10px;margin-top:12px">
+ ${CLEAR.map(c=>`<div style="display:flex;gap:12px;align-items:flex-start"><span class="letter" style="width:38px;height:38px;font-size:22px;background:#1B6B7A;color:#F2F7F6;border-radius:10px;flex:none">${c[0]}</span><p><b>${c[1]}.</b> ${c[2]}</p></div>`).join("")}
+ <p style="border-top:1px solid #1B6B7A;padding-top:10px"><b>Before you speak, check:</b> Is it specific? Is it based on evidence? Does it lead to an action?</p></div></details>`}
+function head(i,goal){return`<section class="mhead anim"><p class="lbl">SECTION ${i+1} OF ${M.length} · ABOUT ${M[i].min} MIN</p><h2>${M[i].t}</h2><p class="goal">${target}<span><b>Your goal:</b> ${goal}</span></p></section>${i>0?formula(false):""}`}
+function nav(i){const d=isDone[i]();return`<div class="nav">${i>0?`<button class="btn soft sm" data-act="go" data-i="${i-1}" type="button">Back</button>`:"<span></span>"}
+ ${i<M.length-1?`<div class="row"><span class="hint" id="navmsg">${d?"Section complete.":"Finish the activities above to continue."}</span><button class="btn" data-act="next" type="button" ${d?"":"disabled"}>Next section</button></div>`:""}</div>`}
+function mc(x,label){const p=st.mc[x.g],done=p===x.b;
+ return`<div class="sortrow">${label?`<p>${label}</p>`:""}<div style="display:grid;gap:8px">${x.o.map((o,k)=>`<button class="opt ${p===k?(k===x.b?"right":"wrong"):(done&&k===x.b?"right":"")}" type="button" data-act="mc" data-g="${x.g}" data-v="${k}" ${done?"disabled":""}><b class="k">${"ABC"[k]}</b><span>${o}</span></button>`).join("")}</div>
+ ${p!=null?`<p class="fb" role="status"><strong>${done?"Yes.":"Not quite. Try again."}</strong> ${done?(x.r||"").replace(/^(Yes|Right)\.\s*/,""):(x.w&&typeof x.w==="string"?x.w:(x.w?.[p]||""))}</p>`:""}</div>`}
+function chips(x,label){const p=st.mc[x.g],done=p===x.b;
+ return`<div class="sortrow"><p>${label}</p><div class="btns">${x.o.map((o,k)=>`<button class="chip ${p===k?(k===x.b?"right":"wrong"):""}" type="button" data-act="mc" data-g="${x.g}" data-v="${k}" ${done?"disabled":""}>${o}</button>`).join("")}</div>${p!=null&&!done?`<p class="hint">Not quite. Try again.</p>`:""}</div>`}
+function field(k,label,ph){return`<label class="q" for="f-${k}">${label}</label><textarea id="f-${k}" data-k="${k}" placeholder="${esc(ph)}" ${(k.startsWith("t1")&&st.t1Rev)||(k==="t2"&&st.t2Rev)||(k==="t3"&&st.t3Rev)?"readonly":""}>${esc(get(k))}</textarea><p class="hint" id="h-${k}">${msgFor(k)||"Good. Your answer is complete."}</p>`}
+function sequencer(key,items,label){const done=st[key].length===items.length;const right=st[key].join()===items.map((_,k)=>k).join();
+ return`<div class="built">${st[key].length?st[key].map((k,n)=>`<div class="piece"><span class="n">${n+1}</span><span>${items[k]}</span></div>`).join(""):`<span class="hint">${label}</span>`}</div>
+ <div class="chunks">${shuf(key,items.length).filter(k=>!st[key].includes(k)).map(k=>`<button class="chip" type="button" data-act="seq" data-key="${key}" data-v="${k}">${items[k]}</button>`).join("")}</div>
+ <div class="row">${right?`<span class="warn">Correct order.</span>`:`<button class="btn soft sm" data-act="seqreset" data-key="${key}" type="button">Start again</button>${done?`<span class="warn">Not the right order yet. Think C, L, E, A, R. Start again.</span>`:""}`}</div>`}
+const shufs={};function shuf(key,n){if(!shufs[key]){let a=[...Array(n).keys()];do{for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}}while(a.join()===[...Array(n).keys()].join());shufs[key]=a}return shufs[key]}
+
+/* ---------- SECTIONS ---------- */
+const R=[
+/* 1 */ i=>`${head(i,"understand what feedback is, the three qualities of useful feedback, and the CLEAR framework.")}
+<div class="card anim"><h3>What is feedback?</h3>
+<p>Feedback is information about a person’s performance compared with an expected standard or objective. Its purpose is <b>not</b> just to point out mistakes. It helps the person understand <b>what is working</b>, <b>what needs to improve</b>, and <b>what to do next</b>.</p>
+<p>You will give feedback to teammates in your master’s, and one day to operators, supervisors and suppliers. You will also receive it.</p></div>
+<div class="grid3 anim">${QUALS.map(q=>`<div class="qual"><b>${q[0]}</b><span>${q[1]}</span></div>`).join("")}</div>
+<div class="card anim"><h3>The CLEAR framework</h3><p>Five steps that turn any feedback into a useful conversation. Reveal them one at a time. The example is about a production supervisor at CaféPack, the coffee packaging company from your case.</p>
+<div class="clear">${CLEAR.map((c,k)=>k<st.reveal?`<div class="cstep"><span class="letter">${c[0]}</span><div><p><b>${c[1]}.</b> ${c[2]}</p><q>“${c[3]}”</q></div></div>`:`<div class="cstep ghost"><span class="letter">${c[0]}</span><p class="hint">${k===st.reveal?"Next step":""}</p></div>`).join("")}</div>
+${st.reveal<5?`<button class="btn soft sm" data-act="reveal" type="button">Reveal step ${CLEAR[st.reveal][0]} (${st.reveal}/5)</button>`:`<p class="fb"><strong>Notice:</strong> the first sentence mentions what is working (output rose). That’s fine when it is specific and true. It doesn’t hide the problem.</p>`}</div>
+${st.reveal>=5?`<div class="card anim"><h3>Quick check</h3>${CHECK.map(c=>mc(c,`<b>${c.q}</b>`)).join("")}</div>`:""}${nav(i)}`,
+
+/* 2 */ i=>`${head(i,"learn six strategies that make feedback work, and when to use each one.")}
+<p class="anim">Tap each card to open it.</p>
+<div class="grid2 anim">${STRAT.map((s,k)=>{const o=st.open["s"+k];return`<button class="flip ${o?"open":""}" type="button" data-act="open" data-v="s${k}"><b>${k+1}. ${s[0]}</b>${o?`<span><b style="font-size:15px">Why it works:</b> ${s[1]}</span><q>${s[2]}</q>`:`<span class="hint">Tap to open</span>`}</button>`}).join("")}</div>
+${STRAT.every((_,k)=>st.open["s"+k])?`<div class="card anim"><h3>Which strategy does this person need?</h3>${SMATCH.map(s=>chips(s,s.q)).join("")}</div>`:""}${nav(i)}`,
+
+/* 3 */ i=>`${head(i,"practise each part of CLEAR before you write your own feedback.")}
+<div class="card anim"><p class="lbl" style="color:var(--muted)">EXERCISE 1 · PUT IT IN ORDER</p><h3>Your team’s presentation is too long</h3><p class="hint">Tap the lines in the CLEAR order.</p>${sequencer("order",ORDER.map(o=>o[1]),"Your conversation appears here.")}</div>
+<div class="card anim"><p class="lbl" style="color:var(--muted)">EXERCISE 2 · FROM JUDGMENT TO FACT</p><h3>Choose the observation that could replace each judgment</h3>${OBS.map(o=>mc({...o,r:"Yes. It’s specific, and anyone could check it with a record or a number.",w:"It sounds specific, but it’s still an interpretation. Could someone check it with a record or a number?"},`Instead of <b>${o.q}</b>`)).join("")}</div>
+<div class="card anim"><p class="lbl" style="color:var(--muted)">EXERCISE 3 · THE MISSING QUESTION</p><h3>Choose the best E (explore) question</h3>${EXPL.map(x=>`<div class="paper" style="gap:8px"><p><b>C:</b> ${x.ctx[0]}<br><b>L:</b> ${x.ctx[1]}<br><b>E:</b> …?</p>${mc({...x,r:"Yes. It’s an open question about the situation, not about the person."})}</div>`).join("")}</div>
+<div class="card anim"><p class="lbl" style="color:var(--muted)">EXERCISE 4 · BUILD IT</p><h3>Build complete CLEAR feedback</h3><p class="hint">Tap the five sentences in the right order.</p>${sequencer("build",BUILD,"Your feedback appears here.")}</div>${nav(i)}`,
+
+/* 4 */ i=>`${head(i,"see where you will use CLEAR feedback, now and in your future job.")}
+<p class="anim">Tap each situation to see how CLEAR feedback sounds there.</p>
+<div class="grid2 anim">${CTX.map((c,k)=>{const o=st.open["c"+k];return`<button class="flip ${o?"open":""}" type="button" data-act="open" data-v="c${k}"><span class="hint">${c[1].toUpperCase()}</span><b>${c[0]}</b>${o?`<q>“${c[2]}”</q><span><b style="font-size:15px">Tip:</b> ${c[3]}</span>`:`<span class="hint">Tap to open</span>`}</button>`}).join("")}</div>
+${CTX.every((_,k)=>st.open["c"+k])?`<div class="paper anim">${field("refl","Which of these situations will you face first, and what feedback do you expect to give or receive?","Write 2 or 3 sentences…")}</div>`:""}${nav(i)}`,
+
+/* 5 */ i=>`${head(i,"recognize effective feedback and explain why the other version fails.")}
+${PAIRS.map((p,k)=>{const pick=st.mc["p"+k],okP=pick===p.good,w=st.mc["w"+k],okW=w===p.why;const bad=p.good==="a"?"b":"a";
+ return`<div class="card anim"><p class="lbl" style="color:var(--muted)">PAIR ${k+1} OF ${PAIRS.length}</p><p><b>1. Which version is effective feedback?</b></p>
+ <div class="pair">${["a","b"].map(v=>`<button class="ver ${pick===v?(v===p.good?"right":"wrong"):(okP&&v===p.good?"right":"")}" type="button" data-act="pick" data-i="${k}" data-v="${v}" ${okP?"disabled":""}><span class="vl">VERSION ${v.toUpperCase()}</span><span>“${p[v]}”</span></button>`).join("")}</div>
+ ${pick&&!okP?`<p class="fb"><strong>Look again.</strong> Both sound professional. Check each one: is it specific, based on evidence, and does it lead to an action?</p>`:""}
+ ${okP?`<p><b>2. Why does version ${bad.toUpperCase()} fail?</b></p><div class="row">${WHY.map((t,j)=>`<button class="chip ${w===j?(okW?"right":"wrong"):""}" type="button" data-act="why" data-i="${k}" data-v="${j}" ${okW?"disabled":""}>${t}</button>`).join("")}</div>
+ ${w!=null?`<p class="fb"><strong>${okW?"Exactly.":"Not the main problem. Try again."}</strong> ${okW?p.note:""}</p>`:""}`:""}</div>`}).join("")}${nav(i)}`,
+
+/* 6 */ i=>{const t1ok=["t1.c","t1.l","t1.e","t1.a","t1.r"].every(ok);
+ return`${head(i,"give complete CLEAR feedback in three real situations.")}
+<div class="card anim"><p class="lbl" style="color:var(--muted)">TASK 1 OF 3 · AT WORK</p><h3>“We hit the target!”</h3>
+<p>You are a quality analyst at CaféPack. Carlos, a production supervisor, tells you proudly that his line reached its production target. These are the results:</p>
+<table class="data"><thead><tr><th>Indicator</th><th>Previous period</th><th>Current period</th></tr></thead><tbody>
+<tr><td>Daily production</td><td class="num">1,000 units</td><td class="num">1,150 units</td></tr><tr><td>Defect rate</td><td class="num">3%</td><td class="num">7%</td></tr><tr><td>Rework hours</td><td class="num">20</td><td class="num">38</td></tr></tbody></table>
+<p class="hint">Write what you would say to Carlos, one box for each CLEAR step.</p>
+${field("t1.c","C · Check the facts (use the numbers)","This month, daily production…")}
+${field("t1.l","L · Link to impact","As a result…")}
+${field("t1.e","E · Explore the causes (a question)","What…?")}
+${field("t1.a","A · Agree on an action (with an owner and a date)","Let’s… by…")}
+${field("t1.r","R · Review the results","Let’s meet on…")}
+${st.t1Rev?"":`<button class="btn" data-act="rev" data-v="t1Rev" data-req="t1.c,t1.l,t1.e,t1.a,t1.r" type="button" ${t1ok?"":"disabled"}>Compare with the model</button>`}
+${st.t1Rev?`<div class="model"><p class="lbl">ONE STRONG ANSWER</p>${T1MODEL.map(m=>`<p><b style="color:#8BC4B9">${m[0]}</b> ${m[1]}</p>`).join("")}${listen(T1MODEL.map(m=>m[1]).join(" "))}</div>
+<div class="paper"><h3>Check your feedback</h3><p class="hint">Tick only what your feedback really did.</p>${["My facts used numbers, not opinions.","I explained the cost of the problem (rework).","My question asked about the situation, not about Carlos as a person.","My action has an owner and a date.","I recognized the progress without hiding the problem."].map((c,k)=>`<label class="check"><input type="checkbox" data-act="chk" data-key="t1Chk" data-i="${k}" ${st.t1Chk[k]?"checked":""}> ${c}</label>`).join("")}
+${Object.values(st.t1Chk).filter(Boolean).length<3?`<p class="hint">Tick at least 3 to continue. If you can’t, improve your boxes using the model, then tick.</p>`:""}</div>`:""}</div>
+${st.t1Rev&&Object.values(st.t1Chk).filter(Boolean).length>=3?`<div class="card anim"><p class="lbl" style="color:var(--muted)">TASK 2 OF 3 · PUSHBACK</p><h3>Carlos disagrees</h3>
+<div class="msg"><span class="av">C</span><div class="bub"><b>Carlos · production supervisor</b>That’s not fair. Two of my experienced operators were moved to Line 3 last month, and the new ones are still learning.</div></div>
+<p class="fb"><strong>Remember:</strong> don’t reject his explanation, and don’t accept it as the end of the conversation. Explore it.</p>
+${field("t2","How do you respond? Write your exact words.","Thanks, that’s important…")}
+${st.t2Rev?`<div class="model"><p class="lbl">ONE STRONG ANSWER</p><q>${T2MODEL}</q>${listen(T2MODEL)}<p>It thanks him, takes his explanation seriously, and turns it into questions about the impact and the support he needs. The conversation moves toward an action instead of an argument.</p></div>`:`<button class="btn" data-act="rev" data-v="t2Rev" data-req="t2" type="button" ${ok("t2")?"":"disabled"}>Compare with the model</button>`}</div>`:""}
+${st.t2Rev?`<div class="card anim"><p class="lbl" style="color:var(--muted)">TASK 3 OF 3 · YOUR MASTER’S TEAM</p><h3>Feedback for Diego</h3>
+<p>In your last two team calls, Diego spoke for about 15 of the 20 minutes each time. Sofía had the defect data, but she shared it only on the third day. The team almost chose the wrong cause for the proposal.</p>
+${field("t3","Write your complete feedback for Diego. Use all five CLEAR steps in one short paragraph.","Diego, I want to give you some feedback about our calls…")}
+${st.t3Rev?`<div class="model"><p class="lbl">ONE STRONG ANSWER</p><q>${T3MODEL}</q>${listen(T3MODEL)}</div>
+<div class="paper"><h3>Check your feedback</h3>${["I described what Diego did, with facts (minutes, days).","I explained the impact on the team.","I asked at least one open question.","I proposed or agreed on an action with a date.","I stayed respectful: I talked about the behavior, not about Diego as a person."].map((c,k)=>`<label class="check"><input type="checkbox" data-act="chk" data-key="t3Chk" data-i="${k}" ${st.t3Chk[k]?"checked":""}> ${c}</label>`).join("")}</div>`
+:`<button class="btn" data-act="rev" data-v="t3Rev" data-req="t3" type="button" ${ok("t3")?"":"disabled"}>Compare with the model</button>`}</div>`:""}
+${isDone[5]()?summary():""}${nav(i)}`}];
+
+function summary(){return`<div class="dark anim"><p class="lbl">LESSON COMPLETE</p><h2>Well done!</h2><p>Use CLEAR every time you give feedback, and ask for it when you receive feedback that is vague.</p></div>${formula(true)}
+<div class="row"><button class="btn" data-act="copy" type="button">Copy my answers for my teacher</button><span id="copied" role="status" class="hint"></span></div>`}
+function report(){const L=x=>x||"(no answer)";const first=(g)=>st.mc[g];
+ return["Feedback That Helps: you's answers","",
+ `Where he'll use feedback: ${L(st.refl)}`,"",
+ "Task 1 – Feedback for Carlos:",...["c","l","e","a","r"].map(k=>`${k.toUpperCase()}: ${L(st.t1[k])}`),`Self-check: ${Object.values(st.t1Chk).filter(Boolean).length}/5`,"",
+ `Task 2 – Response to pushback: ${L(st.t2)}`,"",
+ `Task 3 – Feedback for Diego: ${L(st.t3)}`,`Self-check: ${Object.values(st.t3Chk).filter(Boolean).length}/5`].join("\n")}
+
+/* ---------- RENDER & EVENTS ---------- */
+function rail(){$("rail").innerHTML=M.map((m,i)=>`<button class="pill ${i===st.m?"on":st.done[i]?"dn":""}" type="button" data-act="go" data-i="${i}" ${unlocked(i)?"":"disabled"}>${st.done[i]?tick:i+1+"."} ${m.t}</button>`).join("");
+ $("bar").style.width=(M.filter((_,k)=>st.done[k]).length/M.length*100)+"%"}
+function render(fresh){if(!unlocked(st.m))st.m=0;M.forEach((_,k)=>{if(isDone[k]())st.done[k]=true});save();rail();
+ $("main").classList.toggle("fresh",!!fresh);$("main").innerHTML=R[st.m](st.m)}
+function setPath(path,v){const ks=path.split(".");let o=st;ks.slice(0,-1).forEach(k=>{o[k]=o[k]&&typeof o[k]==="object"?o[k]:{};o=o[k]});o[ks.at(-1)]=v}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.tagName==="INPUT")return;
+ const a=b.dataset.act,v=b.dataset.v,i=+b.dataset.i;let fresh=false;
+ switch(a){
+ case"go":st.m=i;fresh=true;break;
+ case"next":st.done[st.m]=isDone[st.m]();st.m++;fresh=true;break;
+ case"reveal":st.reveal=Math.min(5,st.reveal+1);break;
+ case"mc":st.mc[b.dataset.g]=+v;break;
+ case"open":st.open[v]=true;break;
+ case"seq":st[b.dataset.key].push(+v);break;
+ case"seqreset":st[b.dataset.key]=[];break;
+ case"pick":st.mc["p"+i]=v;break;
+ case"why":st.mc["w"+i]=+v;break;
+ case"rev":st[v]=true;break;
+ case"speak":try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.t);u.lang="en-US";u.rate=.92;speechSynthesis.speak(u)}catch(err){}return;
+ case"copy":(async()=>{try{await navigator.clipboard.writeText(report());$("copied").textContent="Copied. Paste it in a message to your teacher."}catch(err){$("copied").textContent="Copy is blocked here. Take a screenshot instead."}})();return;
+ default:return}
+ const y=window.scrollY;render(fresh);if(fresh)window.scrollTo({top:0});else window.scrollTo(0,y)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.act==="chk"){st[t.dataset.key][t.dataset.i]=t.checked;const y=window.scrollY;render();window.scrollTo(0,y)}});
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;setPath(k,t.value);save();
+ const h=$("h-"+k);if(h)h.textContent=msgFor(k)||"Good. Your answer is complete.";
+ document.querySelectorAll('[data-act="rev"]').forEach(btn=>{btn.disabled=!btn.dataset.req.split(",").every(ok)});
+ const d=isDone[st.m]();if(d)st.done[st.m]=true;rail();
+ const nx=document.querySelector('[data-act="next"]');if(nx)nx.disabled=!d;const nm=$("navmsg");if(nm)nm.textContent=d?"Section complete.":"Finish the activities above to continue.";
+});
+render(true);
+}
+</script>
+</body>
+</html>
