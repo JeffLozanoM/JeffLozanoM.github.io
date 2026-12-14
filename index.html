@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jeeffry Montenegro · English practice</title>
-<meta name="claude:search" content="Sitio de un profesor de inglés con una biblioteca de actividades interactivas organizada por habilidad, estructura gramatical, nivel, contexto y etapa de aprendizaje, con rutas de aprendizaje, un mapa de estructuras por habilidad y un generador de enlaces personalizados para alumnos. Diseño en petróleo y salvia, como una plataforma de cursos.">
+<title>Jeeffry Montenegro · English Coach</title>
+<meta name="claude:search" content="Sitio profesional de un English Coach en Nicaragua con pestañas: Inicio, Sobre mí, Mi proyecto y Estudiantes. Muestra programas de inglés, formación, metodología en cuatro etapas, rutas, biblioteca de actividades con filtros y un acceso con código al espacio privado de cada estudiante. Diseño en petróleo y salvia con tipografía serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F2F7F6,#2F3E46);--ink:light-dark(#2F3E46,#F2F7F6);--line:light-dark(#8BC4B9,#1B6B7A);--accent:light-dark(#0F4C5C,#8BC4B9);--btn:light-dark(#1B6B7A,#8BC4B9);--btnInk:light-dark(#F2F7F6,#2F3E46)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--pet:#0F4C5C;--teal:#1B6B7A;--sal:#8BC4B9;--nie:#F2F7F6;--piz:#2F3E46;--tin:#DCE8E6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4.4vw,44px)}
-a{color:inherit}html{scroll-padding-top:72px}
-button,.btn{font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:10px 20px;background:var(--btn);color:var(--btnInk);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-select,input{font:16px "DM Sans",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8BC4B9;outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
-.sec{padding-block:clamp(36px,6vw,64px)}.lead{margin:8px 0 22px;max-width:46em}
-.scroll{overflow-x:auto}
+body{margin:0;background:var(--nie);color:var(--piz);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--pet)}
+h2{font-size:clamp(32px,4.4vw,46px)}
+em.k{font-style:italic;color:var(--sal)}
+a{color:var(--pet)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.tag{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--teal);text-transform:uppercase}
+.btn{font:700 16px "DM Sans",sans-serif;min-height:48px;padding:0 24px;border-radius:12px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;background:var(--pet);color:var(--nie)}
+.btn.s{background:var(--sal);color:var(--pet)}.btn.o{background:transparent;color:var(--nie);border:2px solid var(--sal)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sal);outline-offset:2px}
+.sec{padding-block:clamp(40px,7vw,80px)}.lead{max-width:44em;margin:10px 0 26px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -28,282 +28,295 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <body>
 
 <style>
-.top{background:#0F4C5C;color:#F2F7F6;position:sticky;top:0;z-index:10}
-.top .wrap{display:flex;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:8px}
-.logo{font-family:"DM Serif Display",serif;font-size:23px;text-decoration:none;flex:none}
-.logo span{color:#8BC4B9}
-.top nav{display:flex;gap:2px 18px;overflow-x:auto}
-.top nav a{flex:none;text-decoration:none;color:#8BC4B9;font-weight:700;min-height:44px;display:flex;align-items:center;font-size:15px}
-@media(max-width:820px) and (orientation:portrait){.top .wrap{flex-direction:column;align-items:stretch}.logo{padding-top:4px}}
+.top{background:var(--pet);color:var(--nie);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--nie)}
+.mono{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--sal);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:18px}
+.brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;display:block;line-height:1.1}
+.brand small{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--sal)}
+.tabs{display:flex;align-items:stretch;gap:2px;align-self:stretch}
+.tabs a{display:flex;align-items:center;padding:0 16px;color:var(--nie);text-decoration:none;font-weight:500;font-size:15px;border-bottom:4px solid transparent;padding-top:4px}
+.tabs a[aria-current=page]{font-weight:700;border-bottom-color:var(--sal)}
+.tabs a.go{margin:14px 0 14px 10px;padding:0 18px;border-radius:12px;background:var(--sal);color:var(--pet);font-weight:700;border:0}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:0;background:var(--teal);color:var(--nie);cursor:pointer;place-items:center}
+@media(max-width:900px){
+ .burger{display:grid}
+ .tabs{display:none;position:absolute;left:0;right:0;top:72px;background:var(--pet);flex-direction:column;padding:12px 18px 20px;gap:8px;border-top:1px solid var(--teal)}
+ .tabs.open{display:flex}
+ .tabs a{min-height:56px;border-radius:12px;background:var(--teal);padding:0 18px;border:0;font-family:"DM Serif Display",serif;font-size:22px;font-weight:400}
+ .tabs a[aria-current=page]{background:var(--nie);color:var(--pet)}
+ .tabs a.go{margin:6px 0 0;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:700;justify-content:center}
+}
 </style>
 <header class="top"><div class="wrap">
- <a class="logo" href="#inicio">Jeeffry <span>Montenegro</span></a>
- <nav class="scroll" aria-label="Secciones"><a href="#rutas">Rutas</a><a href="#biblioteca">Biblioteca</a><a href="#mapa">Mapa de estructuras</a><a href="#programas">Programas</a><a href="#profesor" class="tonly">Profesor</a><a href="#contacto">Contacto</a></nav>
+ <a class="brand" href="#inicio"><span class="mono">JM</span><span><b>Jeeffry Montenegro</b><small>ENGLISH COACH</small></span></a>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="tabs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="tabs" id="tabs" aria-label="Secciones">
+  <a href="#inicio" data-v="inicio">Inicio</a>
+  <a href="#sobre-mi" data-v="sobre-mi">Sobre mí</a>
+  <a href="#proyecto" data-v="proyecto">Mi proyecto</a>
+  <a href="#estudiantes" data-v="estudiantes">Estudiantes</a>
+  <a class="go" href="estudiantes/index.html">Acceso estudiantes</a>
+ </nav>
 </div></header>
 
-<div id="main">
-
+<main>
+<!-- ============ INICIO ============ -->
 <style>
-.hero{background:#0F4C5C;color:#F2F7F6}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(24px,5vw,56px)}
-.hero h1{font-size:clamp(36px,5.4vw,56px)}
-.hero p{color:#8BC4B9;max-width:32em;margin:14px 0 22px}
-.hi{display:flex;flex-wrap:wrap;gap:10px}
-.hero .btn{background:#8BC4B9;color:#2F3E46}
-.hero .ghost{background:transparent;color:#F2F7F6;border:2px solid #8BC4B9}
-.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:26px}
-.stats b{display:block;font-family:"DM Serif Display",serif;font-size:40px;font-weight:400;line-height:1;color:#F2F7F6}
-.stats span{font-size:14px;color:#8BC4B9}
-.hero svg{width:100%;height:auto;display:block;max-height:62vh}
-@media(max-width:760px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:18px}.hero h1{font-size:34px}.hero svg{max-height:70vh}.stats b{font-size:30px}}
+.hero{background:var(--pet);color:var(--nie)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(36px,7vw,84px)}
+.hero h1{color:var(--nie);font-size:clamp(40px,5.8vw,64px)}
+.hero p{max-width:30em;margin:18px 0 28px;font-size:18px}
+.hero .tag{color:var(--sal)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero svg{width:100%;height:auto;display:block;max-height:64vh}
+@media(max-width:820px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:22px}.hero h1{font-size:36px}.hero p{margin:10px 0 16px}}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.prog article{background:var(--tin);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.prog article.d{background:var(--teal);color:var(--nie)}
+.prog article.d h3{color:var(--nie)}.prog article.d .tag{color:var(--sal)}
+.prog h3{font-size:28px}
+.prog p{margin:0;font-size:16px}
+.band{background:var(--teal);color:var(--nie)}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:36px}
+.band h2{color:var(--nie);font-size:clamp(28px,3.6vw,38px)}
+.band p{margin:6px 0 0}
 </style>
-<section class="hero" id="inicio"><div class="wrap">
- <div>
-  <h1 id="hello">Inglés práctico, paso a paso</h1>
-  <p id="sub">Actividades interactivas organizadas por habilidad, estructura y nivel. Cada ruta te lleva de reconocer una estructura a usarla con tus propias palabras.</p>
-  <div class="hi"><a class="btn" href="#rutas">Empezar una ruta</a><a class="btn ghost" href="#biblioteca">Explorar la biblioteca</a></div>
-  <div class="stats" id="stats"></div>
+<section data-view="inicio">
+ <div class="hero"><div class="wrap">
+  <div>
+   <div class="tag">English for Professional Impact</div>
+   <h1 style="margin-top:10px">Comunícate en inglés con <em class="k">impacto</em></h1>
+   <p>Programas de inglés para profesionales y capacitación para empresas en Nicaragua. Clases en línea y presenciales en Estelí y Managua, con práctica interactiva diseñada para ti.</p>
+   <div class="cta"><a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero agendar mi evaluación de inglés.">Agenda tu evaluación</a><a class="btn o" href="#proyecto">Conoce mi proyecto</a></div>
+  </div>
+  <svg viewBox="0 0 520 380" role="img" aria-label="Ruta de aprendizaje en cuatro etapas: reconocer, practicar, aplicar y producir">
+   <rect x="8" y="8" width="504" height="364" rx="28" fill="#1B6B7A"/>
+   <path d="M86 300 C170 300 160 220 236 214 S320 140 380 132 S450 80 462 70" stroke="#8BC4B9" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
+   <g font-family="DM Sans,sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+    <circle cx="86" cy="300" r="32" fill="#F2F7F6"/><text x="86" y="306" fill="#0F4C5C">1</text><text x="86" y="352" fill="#F2F7F6">Reconocer</text>
+    <circle cx="236" cy="214" r="32" fill="#F2F7F6"/><text x="236" y="220" fill="#0F4C5C">2</text><text x="236" y="266" fill="#F2F7F6">Practicar</text>
+    <circle cx="380" cy="132" r="32" fill="#8BC4B9"/><text x="380" y="138" fill="#0F4C5C">3</text><text x="380" y="184" fill="#F2F7F6">Aplicar</text>
+    <circle cx="462" cy="70" r="30" fill="#0F4C5C" stroke="#8BC4B9" stroke-width="4"/><text x="462" y="76" fill="#F2F7F6">4</text><text x="408" y="44" fill="#F2F7F6">Producir</text>
+   </g>
+   <rect x="36" y="40" width="210" height="104" rx="16" fill="#0F4C5C"/>
+   <text x="56" y="74" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#8BC4B9">TU RUTA</text>
+   <text x="56" y="106" font-family="DM Serif Display,serif" font-size="26" fill="#F2F7F6">Verb tenses</text>
+   <rect x="56" y="122" width="168" height="8" rx="4" fill="#1B6B7A"/><rect x="56" y="122" width="96" height="8" rx="4" fill="#8BC4B9"/>
+  </svg>
+ </div></div>
+ <div class="wrap sec">
+  <div class="tag">Programas</div>
+  <h2 style="margin-top:8px">Inglés para tu realidad profesional</h2>
+  <p class="lead">Cada programa parte de una evaluación y se adapta a tu trabajo, tus metas y tu horario.</p>
+  <div class="prog">
+   <article class="d"><div class="tag">Individual</div><h3>English for Professional Impact</h3><p>Clases uno a uno con material personalizado, rutas de práctica y seguimiento cercano entre clases.</p></article>
+   <article><div class="tag">Empresas</div><h3>Capacitación corporativa</h3><p>Programas para gerentes y equipos, construidos sobre las situaciones reales de su trabajo.</p></article>
+   <article><div class="tag">Certificación</div><h3>Preparación TOEIC</h3><p>Práctica por secciones con ejercicios tipo examen y estrategias para cada parte.</p></article>
+  </div>
  </div>
- <svg viewBox="0 0 520 340" role="img" aria-label="Ruta de aprendizaje en cuatro etapas: reconocer, practicar, aplicar y producir">
-  <rect x="10" y="10" width="500" height="320" rx="26" fill="#1B6B7A"/>
-  <path d="M80 270 C150 270 140 190 220 190 S300 110 380 110 S440 60 460 60" stroke="#8BC4B9" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
-  <g font-family="DM Sans,sans-serif" font-weight="700" font-size="15">
-   <circle cx="80" cy="270" r="30" fill="#F2F7F6"/><text x="80" y="276" text-anchor="middle" fill="#0F4C5C">1</text>
-   <text x="80" y="320" text-anchor="middle" fill="#F2F7F6">Reconocer</text>
-   <circle cx="220" cy="190" r="30" fill="#F2F7F6"/><text x="220" y="196" text-anchor="middle" fill="#0F4C5C">2</text>
-   <text x="220" y="244" text-anchor="middle" fill="#F2F7F6">Practicar</text>
-   <circle cx="380" cy="110" r="30" fill="#8BC4B9"/><text x="380" y="116" text-anchor="middle" fill="#2F3E46">3</text>
-   <text x="380" y="164" text-anchor="middle" fill="#F2F7F6">Aplicar</text>
-   <circle cx="460" cy="60" r="30" fill="#0F4C5C" stroke="#8BC4B9" stroke-width="4"/><text x="460" y="66" text-anchor="middle" fill="#F2F7F6">4</text>
-   <text x="430" y="30" text-anchor="end" fill="#F2F7F6">Producir</text>
-  </g>
-  <rect x="40" y="40" width="190" height="96" rx="14" fill="#0F4C5C"/>
-  <text x="58" y="72" font-family="DM Sans,sans-serif" font-size="13" fill="#8BC4B9" font-weight="700">Estructura</text>
-  <text x="58" y="104" font-family="DM Serif Display,serif" font-size="25" fill="#F2F7F6">Present perfect</text>
-  <rect x="58" y="116" width="150" height="8" rx="4" fill="#2F3E46"/><rect x="58" y="116" width="96" height="8" rx="4" fill="#8BC4B9"/>
- </svg>
-</div></section>
+ <div class="band"><div class="wrap">
+  <div><h2>¿Ya eres estudiante?</h2><p>Entra a tu espacio con el código que te di: tareas, clases y práctica.</p></div>
+  <a class="btn s" href="estudiantes/index.html">Entrar con mi código</a>
+ </div></div>
+</section>
 
+<!-- ============ SOBRE MÍ ============ -->
 <style>
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stages div{border-top:6px solid var(--line);padding:12px 4px 0}
-.stages div:nth-child(3),.stages div:nth-child(4){border-color:var(--accent)}
-.stages b{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:var(--accent);display:block}
-.stages p{margin:4px 0 0;font-size:15px}
-@media(max-width:700px) and (orientation:portrait){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.card-me{background:var(--pet);color:var(--nie);border-radius:24px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.card-me .mono{width:96px;height:96px;font-size:40px}
+.card-me h3{color:var(--nie);font-size:30px}
+.card-me .tag{color:var(--sal)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:8px}
+.facts div{background:var(--teal);border-radius:14px;padding:14px}
+.facts b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:32px;line-height:1}
+.facts span{font-size:13px;color:var(--sal)}
+.about p{margin:0 0 16px}
+.cred{display:grid;gap:10px;margin:22px 0 30px;padding:0;list-style:none}
+.cred li{background:var(--tin);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cred b{color:var(--pet)}
+.cred span{color:var(--teal);font-size:15px;font-weight:700}
+.exp{display:flex;flex-wrap:wrap;gap:8px}
+.exp span{border:2px solid var(--teal);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:500}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="wrap sec" id="metodo">
- <h2>Cada estructura en cuatro etapas</h2>
- <p class="lead">Las actividades no están sueltas: cada una cumple una función dentro del aprendizaje. Así se puede reciclar una misma estructura con otro alumno, otro nivel u otro contexto.</p>
+<section data-view="sobre-mi" class="wrap sec" hidden>
+ <div class="about">
+  <aside class="card-me">
+   <span class="mono">JM</span>
+   <h3>Jeeffry Montenegro</h3>
+   <div class="tag">English Coach</div>
+   <div class="facts"><div><b>13+</b><span>años enseñando</span></div><div><b>2</b><span>ciudades: Estelí y Managua</span></div></div>
+   <a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, me gustaría conocer sus programas de inglés." style="width:100%">Escríbeme por WhatsApp</a>
+  </aside>
+  <div>
+   <div class="tag">Sobre mí</div>
+   <h2 style="margin-top:8px">Más de 13 años formando profesionales en inglés</h2>
+   <p class="lead" style="margin-bottom:14px">Trabajo en enseñanza del inglés, educación superior, formación profesional y capacitación empresarial en Nicaragua. Soy socio y director académico del Centro de Estudios Computacionales e Idiomas (CECEI) en Estelí.</p>
+   <p>Mi enfoque es práctico: aprendes la estructura, la practicas en situaciones de tu vida y terminas usándola con tus propias palabras. Mi meta no es la perfección, es que te comuniques con claridad e impacto.</p>
+   <h3 style="font-size:28px;margin-top:28px">Formación</h3>
+   <ul class="cred">
+    <li><b>Maestría en Educación Virtual</b><span>UAM</span></li>
+    <li><b>Especialización en Diseño Curricular</b><span>UAM</span></li>
+    <li><b>Licenciatura en Enseñanza del Inglés</b><span>UNAN-Managua</span></li>
+    <li><b>SIT TESOL Certificate</b><span>Certificación internacional</span></li>
+    <li><b>ELTeach Certification</b><span>Certificación internacional</span></li>
+   </ul>
+   <h3 style="font-size:28px">Experiencia con</h3>
+   <div class="exp" style="margin-top:14px"><span>Gerentes y personal de empresas tabacaleras</span><span>UNI Central</span><span>UNI-RUPAP</span><span>Edificio Escala</span><span>Edificio El Retiro</span><span>CECEI Estelí</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MI PROYECTO ============ -->
+<style>
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stages div{background:var(--tin);border-radius:18px;padding:20px}
+.stages b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pet);color:var(--nie);font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;margin-bottom:12px}
+.stages div:nth-child(2) b{background:var(--teal)}.stages div:nth-child(3) b{background:var(--sal);color:var(--pet)}.stages div:nth-child(4) b{background:var(--nie);color:var(--pet);border:2px dashed var(--teal)}
+.stages h3{font-size:24px}.stages p{margin:6px 0 0;font-size:15px}
+@media(max-width:760px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.subnav{display:flex;gap:6px;background:var(--tin);padding:6px;border-radius:16px;margin:40px 0 24px;overflow-x:auto}
+.subnav button{flex:1 0 auto;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--pet);font:700 15px "DM Sans",sans-serif;padding:0 18px;cursor:pointer}
+.subnav button[aria-selected=true]{background:var(--pet);color:var(--nie)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.rcard{background:var(--pet);color:var(--nie);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.rcard h3{color:var(--nie);font-size:28px}.rcard small{color:var(--sal);font-weight:700}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:8px;border-radius:4px;background:var(--sal)}
+.rsteps{margin:4px 0 0;padding-left:20px;font-size:15px}
+.libgrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.filters{display:grid;gap:12px;background:var(--tin);border-radius:18px;padding:18px}
+.filters label{display:grid;gap:4px;font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--teal);text-transform:uppercase}
+.filters select,.filters input{font:16px "DM Sans",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--nie);background:var(--nie);color:var(--piz);padding:0 10px;width:100%;text-transform:none;letter-spacing:0}
+.filters button{min-height:44px;border-radius:10px;border:2px solid var(--teal);background:transparent;color:var(--pet);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.act{background:var(--tin);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.act h3{font-size:24px}.act p{margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chips span{background:var(--nie);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:500}
+.act .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-size:14px}
+.act .foot a{background:var(--teal);color:var(--nie);border-radius:10px;padding:8px 16px;font-weight:700;text-decoration:none}
+.count{font-weight:700;color:var(--pet);margin:0 0 12px}
+.empty{border:2px dashed var(--teal);border-radius:18px;padding:20px}
+@media(max-width:860px){.libgrid{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}
+.map{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%}
+.map th{font-size:13px;font-weight:700;text-align:left;color:var(--teal);padding:6px}
+.map td button{width:100%;min-height:44px;border-radius:8px;border:0;font:700 16px "DM Sans",sans-serif;cursor:pointer}
+.c0{background:transparent!important;color:var(--teal)!important;border:1.5px dashed var(--sal)!important;font-weight:400!important}
+.c1{background:var(--teal);color:var(--nie)}.c2{background:var(--pet);color:var(--nie)}
+.scroll{overflow-x:auto}
+</style>
+<section data-view="proyecto" class="wrap sec" hidden>
+ <div class="tag">Mi proyecto</div>
+ <h2 style="margin-top:8px">Cada estructura, en cuatro etapas</h2>
+ <p class="lead">Las actividades no están sueltas: cada una cumple una función. Así una misma estructura se puede reciclar con otro estudiante, otro nivel u otro contexto.</p>
  <div class="stages" id="stages"></div>
-</section>
-
-<style>
-.routes{background:#1B6B7A;color:#F2F7F6}
-.routes .lead{color:#8BC4B9}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
-.rcard{background:#0F4C5C;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.rcard small{color:#8BC4B9;font-weight:700}
-.rcard h3{font-size:30px}
-.rcard p{margin:0;color:#F2F7F6;font-size:15px}
-.steps{display:flex;gap:4px}
-.steps i{flex:1;height:8px;border-radius:4px;background:#8BC4B9}
-.rcard .btn{background:#8BC4B9;color:#2F3E46;align-self:flex-start}
-.rsoon{border:2px dashed #8BC4B9;border-radius:20px;padding:22px;color:#8BC4B9;display:flex;flex-direction:column;justify-content:center}
-.rsoon h3{font-size:24px;color:#F2F7F6}
-</style>
-<section class="routes sec" id="rutas"><div class="wrap">
- <h2>Rutas de aprendizaje</h2>
- <p class="lead">Una ruta ordena las actividades de una estructura de la más guiada a la más libre. Es lo que se le asigna a un alumno.</p>
- <div class="rgrid" id="rgrid"></div>
-</div></section>
-
-<style>
-.libgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
-.filters{display:grid;gap:12px;position:sticky;top:76px}
-.filters label{display:grid;gap:4px;font-weight:700;font-size:14px}
-.filters .clear{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.count{font-size:15px;margin:0 0 12px;color:var(--accent);font-weight:700}
-.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
-.act{border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.act .stg{font-size:13px;font-weight:700;color:var(--accent)}
-.act h3{font-size:24px}
-.act p{margin:0;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tags span{border:1.5px solid var(--line);border-radius:99px;padding:1px 9px;font-size:13px}
-.act .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:14px}
-.empty{border:2px dashed var(--line);border-radius:18px;padding:20px}
-@media(max-width:860px){.libgrid{grid-template-columns:minmax(0,1fr)}.filters{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}
-</style>
-<section class="wrap sec" id="biblioteca">
- <h2>Biblioteca de actividades</h2>
- <p class="lead">Combiná filtros para encontrar lo que necesitás: por ejemplo, <i>Speaking + Present perfect + B1</i>.</p>
- <div class="libgrid">
-  <form class="filters" id="ff">
-   <label>Buscar<input id="fq" type="search" placeholder="travel, questions…"></label>
-   <label>Habilidad<select id="fs"></select></label>
-   <label>Estructura<select id="fe"></select></label>
-   <label>Nivel<select id="fl"></select></label>
-   <label>Contexto<select id="fc"></select></label>
-   <label>Etapa<select id="fg"></select></label>
-   <button type="reset" class="clear">Limpiar filtros</button>
-  </form>
-  <div><p class="count" id="cnt"></p><div class="agrid" id="agrid"></div></div>
+ <div class="subnav" role="tablist" aria-label="Contenido del proyecto">
+  <button role="tab" aria-selected="true" data-p="rutas">Rutas</button>
+  <button role="tab" aria-selected="false" data-p="biblioteca">Biblioteca</button>
+  <button role="tab" aria-selected="false" data-p="mapa">Mapa de estructuras</button>
+ </div>
+ <div data-panel="rutas"><div class="rgrid" id="rgrid"></div></div>
+ <div data-panel="biblioteca" hidden>
+  <div class="libgrid">
+   <form class="filters" id="ff">
+    <label>Buscar<input id="fq" type="search" placeholder="travel, questions…"></label>
+    <label>Habilidad<select id="fs"></select></label>
+    <label>Estructura<select id="fe"></select></label>
+    <label>Nivel<select id="fl"></select></label>
+    <label>Etapa<select id="fg"></select></label>
+    <button type="reset">Limpiar filtros</button>
+   </form>
+   <div><p class="count" id="cnt"></p><div class="agrid" id="agrid"></div></div>
+  </div>
+ </div>
+ <div data-panel="mapa" hidden>
+  <p style="margin-top:0">Cantidad de actividades por estructura y habilidad. Toca una casilla para ver esas actividades.</p>
+  <div class="scroll"><table class="map" id="mtab"></table></div>
  </div>
 </section>
 
+<!-- ============ ESTUDIANTES ============ -->
 <style>
-.mapw{background:#2F3E46;color:#F2F7F6}
-.mapw .lead{color:#8BC4B9}
-.mapw table{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%}
-.mapw th{font-weight:700;font-size:14px;text-align:left;color:#8BC4B9;padding:6px}
-.mapw td{padding:0}
-.mapw td button{width:100%;min-height:44px;border-radius:8px;padding:4px;font-size:16px}
-.c0{background:transparent;color:#8BC4B9;border:1.5px dashed #1B6B7A!important;font-weight:400!important}
-.c1{background:#1B6B7A;color:#F2F7F6}
-.c2{background:#8BC4B9;color:#2F3E46}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#8BC4B9;margin-top:12px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat div{background:var(--tin);border-radius:16px;padding:18px}
+.feat h3{font-size:22px}.feat p{margin:4px 0 0;font-size:15px}
+.door{background:var(--pet);color:var(--nie);border-radius:24px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px}
+.door h2{color:var(--nie)}
+.door p{margin:0}
+.door small{color:var(--sal)}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="mapw sec" id="mapa"><div class="wrap">
- <h2>Mapa de estructuras</h2>
- <p class="lead">Cuántas actividades hay de cada estructura en cada habilidad. Tocá una casilla para ver esas actividades. Las casillas vacías muestran qué material conviene crear después.</p>
- <div class="scroll"><table id="mtab"></table></div>
- <div class="legend"><span>Casilla vacía: sin actividades todavía</span><span>Azul verdoso: 1 actividad</span><span>Salvia: 2 o más</span></div>
-</div></section>
-
-<style>
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.pgrid div{border:2px solid var(--line);border-radius:18px;padding:20px}
-.pgrid h3{font-size:26px;color:var(--accent)}
-.pgrid p{margin:8px 0 0;font-size:15px}
-.cred{margin-top:22px;font-size:15px;max-width:62em}
-</style>
-<section class="wrap sec" id="programas">
- <h2>Programas</h2>
- <p class="lead">Más de 13 años de experiencia en enseñanza del inglés, educación superior y capacitación empresarial. Clases en línea y presenciales en Estelí y Managua.</p>
- <div class="pgrid">
-  <div><h3>Corporativo</h3><p>Inglés para gerentes y personal de empresas, con situaciones reales de su trabajo.</p></div>
-  <div><h3>Privado</h3><p>Clases uno a uno con material adaptado a tus metas y a tu vida diaria.</p></div>
-  <div><h3>Grupal</h3><p>Grupos pequeños con conversación guiada y actividades interactivas.</p></div>
-  <div><h3>TOEIC</h3><p>Preparación por secciones con práctica tipo examen.</p></div>
+<section data-view="estudiantes" class="wrap sec" hidden>
+ <div class="st">
+  <div>
+   <div class="tag">Estudiantes</div>
+   <h2 style="margin-top:8px">Un espacio privado para cada estudiante</h2>
+   <p class="lead">Cada estudiante tiene su propia carpeta, protegida con un código personal. Nadie más puede ver lo que hay dentro.</p>
+   <div class="feat">
+    <div><h3>Tareas</h3><p>Lo que te pido para la próxima clase, con su fecha.</p></div>
+    <div><h3>Mis clases</h3><p>Las presentaciones de cada clase para repasar.</p></div>
+    <div><h3>Práctica</h3><p>Juegos y rutas interactivas con tu nombre.</p></div>
+    <div><h3>Mi progreso</h3><p>Lo que ya completaste y tus puntos.</p></div>
+   </div>
+  </div>
+  <div class="door">
+   <h2>Entra a tu espacio</h2>
+   <p>Usa el código personal que te envié por WhatsApp.</p>
+   <a class="btn s" href="estudiantes/index.html">Entrar con mi código</a>
+   <small>¿No tienes código o lo perdiste? <a class="wa" href="#" data-msg="Hola profe Jeeffry, necesito mi código de estudiante." style="color:var(--nie);font-weight:700">Pídemelo por WhatsApp</a></small>
+  </div>
  </div>
- <p class="cred">Licenciatura en Enseñanza del Inglés (UNAN-Managua) · Maestría en Educación Virtual (UAM) · Especialización en Diseño Curricular (UAM) · SIT TESOL Certificate · ELTeach Certification</p>
 </section>
+</main>
 
 <style>
-.teach{background:#1B6B7A;color:#F2F7F6}
-.teach .lead{color:#8BC4B9}
-.lform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:end;max-width:900px}
-.lform label{display:grid;gap:4px;font-weight:700;font-size:14px}
-.lform select,.lform input{background:#F2F7F6;color:#2F3E46;border-color:#8BC4B9}
-.lform button{background:#8BC4B9;color:#2F3E46}
-.out{margin-top:16px;background:#0F4C5C;border-radius:14px;padding:16px;max-width:900px}
-.out code{display:block;overflow-wrap:anywhere;font-size:15px;margin-bottom:12px;color:#F2F7F6}
-.out .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.out .btn,.out button{background:#8BC4B9;color:#2F3E46}
-.ok{font-size:14px;color:#8BC4B9;font-weight:700}
+.foot{background:var(--piz);color:var(--nie);padding-block:36px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot a{color:var(--sal);font-weight:700}
+.foot small{display:block;margin-top:6px;color:var(--tin);font-size:13px}
 </style>
-<section class="teach sec tonly" id="profesor"><div class="wrap">
- <h2>Asignar a un alumno</h2>
- <p class="lead">Elegí una ruta completa o una sola actividad, escribí el nombre del alumno y copiá el enlace para enviarlo por WhatsApp. El material lo saluda por su nombre y adapta la historia.</p>
- <form class="lform" id="lf">
-  <label>Asignar<select id="lg"></select></label>
-  <label>Nombre del alumno<input id="ln" placeholder="Ej.: Claudia" autocomplete="off"></label>
-  <button type="submit">Crear enlace</button>
- </form>
- <div class="out" id="out" hidden><code id="url"></code><div class="row"><button type="button" id="cp">Copiar enlace</button><a class="btn" id="open" href="#">Abrir</a><span class="ok" id="okmsg" aria-live="polite"></span></div></div>
-</div></section>
-
-</div>
-
-<style>
-.route{padding-block:clamp(28px,5vw,56px)}
-.route .back{font-weight:700;color:var(--accent);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.route h2{margin-top:6px}
-.rsteps{display:grid;gap:12px;margin-top:22px;counter-reset:s}
-.rstep{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
-.rstep .n{width:48px;height:48px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:24px}
-.rstep small{font-weight:700;color:var(--accent);font-size:13px}
-.rstep h3{font-size:24px}
-.rstep p{margin:2px 0 0;font-size:15px}
-@media(max-width:600px){.rstep{grid-template-columns:48px minmax(0,1fr)}.rstep .btn{grid-column:1/-1}}
-</style>
-<section class="wrap route" id="routeView" hidden></section>
-
-<style>
-.contact{background:#0F4C5C;color:#F2F7F6;padding-block:40px}
-.contact p{color:#8BC4B9;margin:10px 0 0}
-.contact small{display:block;margin-top:24px;color:#8BC4B9;font-size:13px}
-</style>
-<footer class="contact" id="contacto"><div class="wrap">
- <h2>¿Querés empezar?</h2>
- <p>Escribime para conocer horarios y programas.</p>
- <p><b>WhatsApp:</b> número pendiente · <b>TikTok:</b> @jeffreyjosmontene</p>
- <small>© Jeeffry Montenegro · English teaching</small>
+<footer class="foot"><div class="wrap">
+ <div><b style="font-family:'DM Serif Display',serif;font-weight:400;font-size:22px">Jeeffry Montenegro · English Coach</b><small>Estelí y Managua, Nicaragua · En línea</small></div>
+ <div>WhatsApp: <a class="wa" href="#" data-msg="Hola profe Jeeffry, quiero información sobre sus clases de inglés.">+505 8588 1443</a> · TikTok: @jeffreyjosmontene</div>
 </div></footer>
 
+<script src="assets/catalogo.js"></script>
 <script>
 {
-/* ====== CATÁLOGO: para agregar material, se añaden filas aquí ====== */
-const SK=["Grammar","Vocabulary","Reading","Listening","Speaking","Writing"];
-const ST=[["pres","Simple present"],["past","Simple past"],["pcont","Present continuous"],["pperf","Present perfect"],["will","Future: will"],["going","Future: going to"],["neg","Negative forms"],["q","Questions"]];
-const LV=["A1","A2","B1","B2","C1"];
-const CX=["Viajes","Trabajo y cuidado","Vida diaria","Negocios","TOEIC"];
-const SG=[["rec","Reconocer","Identifica la forma y el significado de la estructura."],["prac","Practicar","Usa la estructura con apoyo y corrección inmediata."],["apl","Aplicar","Elige la respuesta correcta en situaciones reales."],["prod","Producir","Habla o escribe con sus propias palabras."]];
-const VT="juegos/verb-tenses/index.html",T6=["pres","past","pcont","pperf","will","going"];
-const A=[
- {id:"vt-clues",t:"Clue hunt",g:"California trip",u:VT,h:"clues",sk:["Grammar"],st:T6,lv:["A2","B1"],cx:["Viajes","Trabajo y cuidado"],sg:"rec",m:10,ty:"Opción múltiple",d:"Encuentra la pista de tiempo (right now, yet, since…) y elige la forma verbal correcta."},
- {id:"vt-diary",t:"Trip diary",g:"California trip",u:VT,h:"diary",sk:["Grammar","Writing"],st:T6.concat("neg"),lv:["A2","B1"],cx:["Viajes","Trabajo y cuidado"],sg:"prac",m:12,ty:"Completar texto",d:"Completa un diario de viaje con 13 verbos en tiempos mezclados."},
- {id:"vt-facts",t:"Fix the facts",g:"California trip",u:VT,h:"facts",sk:["Grammar","Writing"],st:["pres","past","pcont","pperf","will","going","neg"],lv:["A2","B1"],cx:["Viajes","Trabajo y cuidado"],sg:"prac",m:8,ty:"Transformación",d:"Corrige información falsa escribiendo la oración en negativo sin cambiar el tiempo."},
- {id:"vt-ask",t:"Question builder",g:"California trip",u:VT,h:"ask",sk:["Grammar","Speaking"],st:["pres","past","pcont","pperf","will","going","q"],lv:["A2","B1"],cx:["Viajes","Trabajo y cuidado"],sg:"prac",m:8,ty:"Ordenar palabras",d:"Ordena palabras para formar preguntas, con una palabra de más que confunde."},
- {id:"vt-talk",t:"What do you say?",g:"California trip",u:VT,h:"talk",sk:["Reading","Speaking"],st:T6,lv:["A2","B1"],cx:["Viajes","Trabajo y cuidado"],sg:"apl",m:10,ty:"Situaciones",d:"Elige la respuesta correcta en gramática y significado en situaciones reales del viaje."},
- {id:"vt-speak",t:"Speaking missions",g:"California trip",u:VT,h:"speak",sk:["Speaking"],st:T6.concat("q"),lv:["A2","B1"],cx:["Viajes","Trabajo y cuidado"],sg:"prod",m:15,ty:"Misiones con cronómetro",d:"Seis misiones orales con tiempo, estructuras objetivo y respuesta modelo."}
-];
-const R=[
- {id:"tiempos-verbales",t:"Verb tenses in real life",lv:"A2–B1",d:"Los seis tiempos verbales básicos, de reconocerlos a usarlos al hablar de rutinas, experiencias y planes.",s:["vt-clues","vt-diary","vt-facts","vt-ask","vt-talk","vt-speak"]}
-];
-/* ================================================================ */
-const $=id=>document.getElementById(id);
+const C=window.CAT,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const P=new URLSearchParams(location.search);
-const NAME=(P.get('alumno')||'').replace(/[^\p{L} -]/gu,'').trim().slice(0,30);
-const SN=Object.fromEntries(ST),GN=Object.fromEntries(SG.map(g=>[g[0],g[1]])),byId=Object.fromEntries(A.map(a=>[a.id,a]));
-const link=(a,n)=>{const u=new URL(a.u,location.href);if(n)u.searchParams.set('alumno',n);u.hash=a.h;return u.href};
-const rlink=(r,n)=>{const u=new URL(location.href);u.search=n?'?alumno='+encodeURIComponent(n):'';u.hash='ruta-'+r.id;return u.href};
+document.querySelectorAll('.wa').forEach(a=>{a.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(a.dataset.msg||'');a.target='_blank';a.rel='noopener'});
 
-if(NAME){$('hello').textContent='Hello, '+NAME+'!';$('sub').textContent='Este es tu espacio de práctica. Empezá por tu ruta y avanzá etapa por etapa.';document.querySelectorAll('.tonly').forEach(e=>e.hidden=true)}
+/* vistas */
+const views=['inicio','sobre-mi','proyecto','estudiantes'],tabs=$('tabs'),bur=$('burger');
+function show(){let v=location.hash.slice(1);if(!views.includes(v))v='inicio';
+ document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!=v);
+ tabs.querySelectorAll('a[data-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.v==v?'page':'false'));
+ tabs.classList.remove('open');bur.setAttribute('aria-expanded','false');scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+bur.addEventListener('click',()=>{const o=tabs.classList.toggle('open');bur.setAttribute('aria-expanded',o)});
 
-const used=new Set(A.flatMap(a=>a.st));
-$('stats').innerHTML=[[A.length,"actividades"],[used.size,"estructuras"],[R.length,R.length==1?"ruta":"rutas"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-$('stages').innerHTML=SG.map((g,i)=>`<div><b>${i+1}. ${g[1]}</b><p>${g[2]}</p></div>`).join('');
-
-$('rgrid').innerHTML=R.map(r=>`<article class="rcard"><small>Nivel ${r.lv} · ${r.s.length} actividades · ${r.s.reduce((t,i)=>t+byId[i].m,0)} min</small><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="steps">${r.s.map(()=>'<i></i>').join('')}</div><a class="btn" href="${rlink(r,NAME)}">Ver la ruta</a></article>`).join('')+`<div class="rsoon"><h3>Próximas rutas</h3><p>Cada nueva estructura se publica como ruta completa en cuatro etapas.</p></div>`;
-
-const opt=(el,first,arr)=>el.innerHTML=`<option value="">${first}</option>`+arr.map(x=>Array.isArray(x)?`<option value="${x[0]}">${x[1]}</option>`:`<option>${x}</option>`).join('');
-opt($('fs'),'Todas',SK);opt($('fe'),'Todas',ST);opt($('fl'),'Todos',LV);opt($('fc'),'Todos',CX);opt($('fg'),'Todas',SG);
-const order=Object.fromEntries(SG.map((g,i)=>[g[0],i]));
-function lib(){const q=$('fq').value.toLowerCase().trim(),s=$('fs').value,e=$('fe').value,l=$('fl').value,c=$('fc').value,g=$('fg').value;
- const L=A.filter(a=>(!s||a.sk.includes(s))&&(!e||a.st.includes(e))&&(!l||a.lv.includes(l))&&(!c||a.cx.includes(c))&&(!g||a.sg==g)&&(!q||(a.t+' '+a.g+' '+a.d+' '+a.ty).toLowerCase().includes(q))).sort((x,y)=>order[x.sg]-order[y.sg]);
+/* proyecto */
+const SN=Object.fromEntries(C.structures),GN=Object.fromEntries(C.stages.map(g=>[g[0],g[1]])),ord=Object.fromEntries(C.stages.map((g,i)=>[g[0],i])),byId=Object.fromEntries(C.activities.map(a=>[a.id,a]));
+const link=a=>a.u+'#'+a.h;
+$('stages').innerHTML=C.stages.map((g,i)=>`<div><b>${i+1}</b><h3>${g[1]}</h3><p>${g[2]}</p></div>`).join('');
+$('rgrid').innerHTML=C.routes.map(r=>`<article class="rcard"><small>Nivel ${r.lv} · ${r.s.length} actividades · ${r.s.reduce((t,i)=>t+byId[i].m,0)} min</small><h3>${esc(r.t)}</h3><p style="margin:0">${esc(r.d)}</p><div class="bars">${r.s.map(()=>'<i></i>').join('')}</div><ol class="rsteps">${r.s.map(i=>`<li>${esc(byId[i].t)} · ${GN[byId[i].sg]}</li>`).join('')}</ol></article>`).join('');
+const sub=document.querySelector('.subnav');
+function panel(p){sub.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==p));document.querySelectorAll('[data-panel]').forEach(d=>d.hidden=d.dataset.panel!=p)}
+sub.addEventListener('click',e=>{const b=e.target.closest('button');if(b)panel(b.dataset.p)});
+const opt=(el,f,arr)=>el.innerHTML=`<option value="">${f}</option>`+arr.map(x=>Array.isArray(x)?`<option value="${x[0]}">${x[1]}</option>`:`<option>${x}</option>`).join('');
+opt($('fs'),'Todas',C.skills);opt($('fe'),'Todas',C.structures);opt($('fl'),'Todos',C.levels);opt($('fg'),'Todas',C.stages);
+function lib(){const q=$('fq').value.toLowerCase().trim(),s=$('fs').value,e=$('fe').value,l=$('fl').value,g=$('fg').value;
+ const L=C.activities.filter(a=>(!s||a.sk.includes(s))&&(!e||a.st.includes(e))&&(!l||a.lv.includes(l))&&(!g||a.sg==g)&&(!q||(a.t+' '+a.g+' '+a.d+' '+a.ty).toLowerCase().includes(q))).sort((x,y)=>ord[x.sg]-ord[y.sg]);
  $('cnt').textContent=L.length+(L.length==1?' actividad':' actividades')+', ordenadas por etapa';
- $('agrid').innerHTML=L.length?L.map(a=>`<article class="act"><span class="stg">${order[a.sg]+1}. ${GN[a.sg]} · ${esc(a.ty)}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><div class="tags">${a.sk.map(x=>`<span>${x}</span>`).join('')}<span>${a.lv.join('–')}</span></div><div class="tags">${a.st.map(x=>`<span>${SN[x]}</span>`).join('')}</div><div class="foot"><span>${esc(a.g)} · ${a.m} min</span><a class="btn" href="${link(a,NAME)}">Abrir</a></div></article>`).join(''):`<div class="empty">Todavía no hay actividades con esa combinación. Es un buen candidato para el próximo material.</div>`}
+ $('agrid').innerHTML=L.length?L.map(a=>`<article class="act"><span class="tag">${ord[a.sg]+1}. ${GN[a.sg]} · ${esc(a.ty)}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><div class="chips">${a.sk.map(x=>`<span>${x}</span>`).join('')}<span>${a.lv.join('–')}</span></div><div class="foot"><span>${esc(a.g)} · ${a.m} min</span><a href="${link(a)}">Ver</a></div></article>`).join(''):`<div class="empty">Todavía no hay actividades con esa combinación.</div>`}
 $('ff').addEventListener('input',lib);$('ff').addEventListener('reset',()=>setTimeout(lib));lib();
-
-$('mtab').innerHTML=`<tr><th>Estructura</th>${SK.map(s=>`<th>${s}</th>`).join('')}</tr>`+ST.map(([k,n])=>`<tr><th>${n}</th>${SK.map(s=>{const c=A.filter(a=>a.st.includes(k)&&a.sk.includes(s)).length;return `<td><button type="button" class="${c?c>1?'c2':'c1':'c0'}" data-e="${k}" data-s="${s}" aria-label="${n}, ${s}: ${c}">${c||'–'}</button></td>`}).join('')}</tr>`).join('');
-$('mtab').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;$('ff').reset();$('fe').value=b.dataset.e;$('fs').value=b.dataset.s;lib();$('biblioteca').scrollIntoView()});
-
-const lg=$('lg');
-lg.innerHTML=`<optgroup label="Rutas">${R.map(r=>`<option value="r:${r.id}">Ruta · ${esc(r.t)}</option>`).join('')}</optgroup><optgroup label="Actividades sueltas">${A.map(a=>`<option value="a:${a.id}">${esc(a.t)} (${esc(a.g)})</option>`).join('')}</optgroup>`;
-$('lf').addEventListener('submit',e=>{e.preventDefault();const n=$('ln').value.replace(/[^\p{L} -]/gu,'').trim();const [k,id]=lg.value.split(':');
- const u=k=='r'?rlink(R.find(r=>r.id==id),n):link(byId[id],n);$('url').textContent=u;$('open').href=u;$('okmsg').textContent='';$('out').hidden=false});
-$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('url').textContent);$('okmsg').textContent='¡Copiado!'}catch(e){$('okmsg').textContent='Seleccioná el enlace y copialo manualmente.'}});
-
-function route(){const h=location.hash.slice(1),rv=$('routeView'),m=$('main');
- if(h.startsWith('ruta-')){const r=R.find(x=>'ruta-'+x.id==h);if(r){
-  rv.innerHTML=`<a class="back" href="#rutas">← Todas las rutas</a><h2>${NAME?esc(NAME)+', tu ruta: ':''}${esc(r.t)}</h2><p class="lead">${esc(r.d)} Seguí el orden: cada paso prepara el siguiente.</p><div class="rsteps">${r.s.map((id,i)=>{const a=byId[id];return `<div class="rstep"><span class="n">${i+1}</span><div><small>${GN[a.sg]} · ${a.m} min</small><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></div><a class="btn" href="${link(a,NAME)}">Empezar</a></div>`}).join('')}</div>`;
-  rv.hidden=false;m.hidden=true;scrollTo(0,0);return}}
- const wasHidden=m.hidden;rv.hidden=true;m.hidden=false;if(wasHidden&&h){const t=document.getElementById(h);if(t)t.scrollIntoView()}}
-addEventListener('hashchange',route);route();
+$('mtab').innerHTML=`<tr><th>Estructura</th>${C.skills.map(s=>`<th>${s}</th>`).join('')}</tr>`+C.structures.map(([k,n])=>`<tr><th>${n}</th>${C.skills.map(s=>{const c=C.activities.filter(a=>a.st.includes(k)&&a.sk.includes(s)).length;return `<td><button type="button" class="${c?c>1?'c2':'c1':'c0'}" data-e="${k}" data-s="${s}" aria-label="${n}, ${s}: ${c}">${c||'–'}</button></td>`}).join('')}</tr>`).join('');
+$('mtab').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;$('ff').reset();$('fe').value=b.dataset.e;$('fs').value=b.dataset.s;panel('biblioteca');lib()});
 }
 </script>
 </body>

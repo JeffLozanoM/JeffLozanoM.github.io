@@ -139,10 +139,12 @@ main{padding-block:22px 60px}
 .model.show{display:block}
 .note{font-size:14px;opacity:.8;margin-top:6px}
 .done{margin-top:30px;border-radius:16px;background:#1B6B7A;color:#F2F7F6;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dbtn{display:flex;flex-wrap:wrap;gap:8px}.done .wab{background:#8BC4B9;color:#0F4C5C;border-radius:12px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
 .done button{background:#F2F7F6;color:#0F4C5C;border:0;padding:8px 18px;font-weight:700}
 </style>
 <main class="wrap" id="stage"></main>
 
+<script src="../../assets/catalogo.js"></script>
 <script>
 {
 const T=[
@@ -209,7 +211,9 @@ let L=[
 
 const P=new URLSearchParams(location.search);
 const NAME=(P.get('alumno')||'').replace(/[^\p{L} -]/gu,'').trim().slice(0,30);
-if(NAME){document.getElementById('back').href='../../index.html?alumno='+encodeURIComponent(NAME)+'#rutas';document.getElementById('h1').textContent=NAME+"'s California trip";document.title=NAME+"'s California trip"}
+const FROM_E=P.get('desde')=='e';const BK=document.getElementById('back');
+if(FROM_E){BK.href='../../estudiantes/index.html#practica';BK.textContent='← My space'}else{BK.href='../../index.html#proyecto';BK.textContent='← Back to the site'}
+if(NAME){document.getElementById('h1').textContent=NAME+"'s California trip";document.title=NAME+"'s California trip"}
 L=JSON.parse(JSON.stringify(L).split('Claudia').join(NAME||'Sofia'));
 const NM={pres:"Simple present",past:"Simple past",pcont:"Present continuous",pperf:"Present perfect",will:"Will",going:"Going to",q:"Questions (?)"};
 const IRR="went|saw|bought|took|ate|had|was|were|did|made|got|came|drove|flew|slept|felt|met|left|spent|gave|told|said|found|wore|swam|forgot|lost|wrote|ran|sat|paid|brought|thought|knew|began|put|chose|woke|fell|sent|heard|kept|became";
@@ -248,13 +252,17 @@ function render(){const l=L[cur];let h=`<div class="lhead"><h2>${l.name}</h2><p>
  if(l.type=="order")h+=`<div class="cards">${l.items.map((it,i)=>{const w=shuffle(it[1].replace('?','').split(' ').map((x,i)=>i?x:x.toLowerCase()).concat(it[2]));return `<div class="card" data-i="${i}"><div class="ctx">${it[0]}</div><div class="ans tiles" aria-label="Your question"></div><div class="tiles bank">${w.map(x=>`<button class="tile">${x=="i"?"I":x}</button>`).join('')}</div><div class="act"><button class="btn ck">Check</button><button class="ghost rs">Reset</button></div><div class="fb"></div></div>`}).join('')}</div>`;
  if(l.type=="speak")h+=`<div class="cards">${l.items.map((it,i)=>`<div class="card" data-i="${i}" data-t="${it[2]}"><div class="ctx">Mission ${i+1} · ${it[0]}</div><p class="q">${it[1]}</p><div class="chips">${it[3].map(c=>`<span class="chip" data-c="${c}">${NM[c]}</span>`).join('')}</div><div class="act" style="align-items:center"><span class="timer">${fmt(it[2])}</span><button class="btn go">Start</button></div><textarea placeholder="Type what you said…"></textarea><div class="act"><button class="btn ck">Check my tenses</button><button class="ghost md">Show a model answer</button></div><div class="fb"></div><div class="model">${it[4]}</div></div>`).join('')}</div><p class="note">The tense checker looks for common patterns. It is a helper, not a teacher: your teacher will give you the real feedback.</p>`;
  const nx=cur<L.length-1?`<button id="nx">Next: ${L[cur+1].name} →</button>`:`<button id="nx">Back to Level 1</button>`;
- h+=`<div class="done"><span>When you finish, continue the trip.</span>${nx}</div>`;
+ const ok=Object.values(S[l.id]||{}).filter(Boolean).length,tot=count(l);
+ const waT=`Hola profe, soy ${NAME||'su estudiante'}. Terminé "${l.name}" (California trip): ${ok} de ${tot} correctas.`;
+ const waB=window.CAT?`<a class="wab" target="_blank" rel="noopener" href="https://wa.me/${window.CAT.whatsapp}?text=${encodeURIComponent(waT)}">Send my result to my teacher</a>`:'';
+ h+=`<div class="done"><span>${NAME?'Great work, '+NAME+'! ':''}When you finish, send your result and continue.</span><span class="dbtn">${waB}${nx}</span></div>`;
  st.innerHTML=h;bind(l)}
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,'0')}
 
 let timers=[];
 function bind(l){timers.forEach(clearInterval);timers=[];
  document.getElementById('nx').onclick=()=>go(cur<L.length-1?cur+1:0);
+ const wb=st.querySelector('.wab');if(wb)wb.addEventListener('click',()=>{const ok=Object.values(S[l.id]||{}).filter(Boolean).length;wb.href='https://wa.me/'+window.CAT.whatsapp+'?text='+encodeURIComponent(`Hola profe, soy ${NAME||'su estudiante'}. Terminé "${l.name}" (California trip): ${ok} de ${count(l)} correctas.`)});
  if(l.type=="mc")st.querySelectorAll('.card').forEach(c=>{const it=l.items[+c.dataset.i];c.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,ok=j==it[3];
   b.classList.add(ok?'ok':'no');const f=c.querySelector('.fb');f.className='fb show '+(ok?'good':'bad');f.textContent=(ok?'✓ Correct! ':'✗ Not this one. Try again. ')+(ok?it[4]:'');
   rec(l.id,c.dataset.i,ok);if(ok)c.querySelectorAll('.opt').forEach(x=>x.disabled=true);else b.disabled=true})});
