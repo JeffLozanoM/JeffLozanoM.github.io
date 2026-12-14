@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say it like a pro · Nicaragua edition</title>
+<meta name="claude:search" content="Juego de vocabulario estratégico en inglés con frases del habla nicaragüense por ciudad e industria: tabaco en Estelí, café en Jinotega y Matagalpa, turismo en Granada y San Juan del Sur, agroindustria en Chinandega, corporativo en Managua. Tres modos: elegir la versión profesional, armar la frase y decirla en voz alta con cronómetro y audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--pet:#0F4C5C;--teal:#1B6B7A;--sal:#8BC4B9;--nie:#F2F7F6;--piz:#2F3E46;--tin:#DCE8E6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nie);color:var(--piz);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--pet)}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.tag{font-size:12px;font-weight:700;letter-spacing:1.6px;color:var(--teal);text-transform:uppercase}
+button{font:inherit;cursor:pointer}
+.btn{font-weight:700;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--pet);color:var(--nie);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.s{background:var(--sal);color:var(--pet)}.btn.o{background:transparent;color:var(--pet);border:2px solid var(--teal)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sal);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pet);color:var(--nie)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-block:8px}
+.top a{color:var(--sal);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.top span{font-size:14px;font-weight:700}
+.hero{background:var(--pet);color:var(--nie);padding:26px 0 34px}
+.hero h1{color:var(--nie);font-size:clamp(38px,6vw,56px)}
+.hero h1 em{color:var(--sal)}
+.hero p{margin:10px 0 0;max-width:36em}
+.hero .tag{color:var(--sal)}
+</style>
+<div class="top"><div class="wrap"><a id="back" href="../../index.html#clases">← Volver al sitio</a><span id="hi"></span></div></div>
+<header class="hero"><div class="wrap">
+ <div class="tag">Vocabulario estratégico · Nicaragua edition</div>
+ <h1 style="margin-top:8px">Say it like a <em>pro</em></h1>
+ <p>Lo que decimos todos los días en Nicaragua, dicho como lo diría un profesional en inglés. Por ciudad y por industria.</p>
+</div></header>
+
+<style>
+main{padding:28px 0 60px}
+.panel{background:var(--tin);border-radius:22px;padding:clamp(18px,4vw,30px);display:flex;flex-direction:column;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:99px;border:2px solid var(--teal);background:var(--nie);color:var(--pet);font-weight:700;padding:0 16px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:var(--nie)}
+.lbl{font-weight:700;color:var(--pet);margin-bottom:-6px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.hud .bar{flex:1 1 200px;height:10px;border-radius:5px;background:var(--tin);overflow:hidden}.hud .bar i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.hud b{color:var(--pet)}
+.card{background:var(--nie);border:2px solid var(--tin);border-radius:22px;overflow:hidden}
+.card .head{background:var(--teal);color:var(--nie);padding:18px 22px}
+.card .head .tag{color:var(--sal)}
+.card .es{font-family:"DM Serif Display",serif;font-size:clamp(24px,4vw,32px);line-height:1.2;margin-top:6px}
+.card .body{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.mode{font-size:14px;font-weight:700;color:var(--teal)}
+.opt{text-align:left;min-height:52px;border-radius:14px;border:2px solid var(--sal);background:var(--nie);color:var(--piz);padding:10px 16px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--pet)}
+.opt.ok{background:var(--pet);border-color:var(--pet);color:var(--nie);font-weight:700}
+.opt.no{background:var(--piz);border-color:var(--piz);color:var(--nie);text-decoration:line-through}
+.fb{border-radius:14px;padding:14px 16px;background:var(--tin);display:flex;flex-direction:column;gap:8px}
+.fb .en{font-family:"DM Serif Display",serif;font-size:22px;color:var(--pet);line-height:1.25}
+.fb p{margin:0;font-size:15px}
+.voc{display:flex;flex-wrap:wrap;gap:6px}
+.voc span{background:var(--nie);border-radius:99px;padding:4px 12px;font-size:14px}
+.voc b{color:var(--pet)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.tile{min-height:44px;border-radius:10px;border:2px solid var(--sal);background:var(--nie);color:var(--pet);font-weight:700;padding:0 14px;font-size:16px}
+.ans{border:2px dashed var(--teal);border-radius:14px;padding:8px}
+.ans .tile{background:var(--pet);color:var(--nie);border-color:var(--pet)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-family:"DM Serif Display",serif;font-size:48px;color:var(--pet);line-height:1}
+.stars{font-size:28px;letter-spacing:4px;color:var(--teal)}
+.end{text-align:center;align-items:center}
+.end .big{font-family:"DM Serif Display",serif;font-size:64px;color:var(--pet);line-height:1}
+</style>
+<main class="wrap">
+ <section class="panel" id="setup">
+  <h2 style="font-size:30px">Elige tu partida</h2>
+  <div class="lbl">Ciudad</div><div class="chips" id="cities" role="group" aria-label="Ciudad"></div>
+  <div class="lbl">Modos</div><div class="chips" id="modes" role="group" aria-label="Modos"></div>
+  <p style="margin:0;font-size:15px" id="avail"></p>
+  <div><button class="btn" id="start">Empezar</button></div>
+ </section>
+ <section id="game" hidden>
+  <div class="hud"><b id="rnd"></b><div class="bar"><i id="prog"></i></div><span class="stars" id="sc" aria-label="Puntos"></span></div>
+  <div class="card"><div class="head"><div class="tag" id="where"></div><div class="tag" style="color:var(--nie);opacity:.85;margin-top:10px">Así lo decimos</div><div class="es" id="es"></div></div><div class="body" id="body"></div></div>
+ </section>
+ <section class="panel end" id="end" hidden></section>
+</main>
+
+<script>
+{
+/* c: ciudad, i: industria, es: como lo decimos, en: versión profesional, a: alternativas incorrectas, v: vocabulario, t: nota */
+const D=[
+["Estelí","Tabaco","Aquí es donde se añejan los puros.","This is where the cigars are aged.",["This is where the cigars get old.","Here is where the cigars are olded."],["aging room · cuarto de añejamiento","to age · añejar"]],
+["Estelí","Tabaco","La capa es la hoja que le da sabor y presentación al puro.","The wrapper leaf gives the cigar its flavor and appearance.",["The cover leaf puts the cigar its taste and its look.","The layer leaf gives to the cigar its flavor and image."],["wrapper · capa","binder · capote","filler · tripa"]],
+["Estelí","Tabaco","Cada puro se hace a mano, uno por uno.","Each cigar is hand-rolled, one at a time.",["Each cigar is made by hand, one for one.","Every cigar is rolled with hands, one by one."],["hand-rolled · torcido a mano","roller · torcedor"]],
+["Estelí","Tabaco","¡Chiva! No toquen las hojas, que se dañan.","Heads up! Please don't touch the leaves; they're delicate.",["Careful! Don't you touch the leaves, they damage.","Attention! No touching the leaves, they get hurted."],["heads up · ¡chiva!, ¡ojo!","delicate · delicado"],"“Heads up” avisa con cortesía; “Careful!” solo suena brusco."],
+["Estelí","Tabaco","Ese pedido sale en dos semanas, a más tardar.","That order will ship in two weeks at the latest.",["That order goes out in two weeks, at more late.","That order leaves in two weeks, the most late."],["at the latest · a más tardar","to ship · despachar"]],
+["Estelí","Tabaco","Pasen adelante, están en su casa.","Come on in and make yourselves at home.",["Pass forward, you are in your own house.","Go ahead inside, this is your own home."],["make yourselves at home · están en su casa"]],
+["Jinotega","Café","La cosecha viene floja este año por la roya.","This year's harvest is coming in weak because of coffee rust.",["The harvest comes lazy this year for the rust.","This year the harvest is loose because of the rust."],["coffee rust · roya","yield · rendimiento"]],
+["Jinotega","Café","Nuestro café es de altura y bajo sombra.","Our coffee is high-altitude and shade-grown.",["Our coffee is from height and under shadow.","Our coffee is tall-grown and under the shade."],["shade-grown · cultivado bajo sombra","high-altitude · de altura"]],
+["Jinotega","Café","El catador le dio 86 puntos: es café de especialidad.","The cupper scored it 86 points; it's specialty-grade coffee.",["The taster put it 86 points; it's a special coffee.","The cupper gave 86 points to it; it's coffee special."],["cupper · catador","cupping · catación","specialty grade · de especialidad"]],
+["Jinotega","Café","Ahorita le confirmo la disponibilidad.","I'll confirm availability for you shortly.",["Right now I confirm you the availability.","In a little I confirm you the disponibility."],["shortly · en un momento","availability · disponibilidad"],"En Nicaragua “ahorita” significa “en un rato”: en inglés, shortly o in a moment."],
+["Matagalpa","Exportación","El contenedor sale el jueves si aduana no pone peros.","The container ships Thursday, provided customs doesn't raise any issues.",["The container leaves Thursday if customs doesn't put buts.","The container goes Thursday if the customs don't object nothing."],["provided · siempre que","customs clearance · desaduanaje"]],
+["Matagalpa","Exportación","Ya le dimos seguimiento al pedido.","We've already followed up on the order.",["We already gave following to the order.","We have already given follow to the order."],["to follow up on · darle seguimiento a"]],
+["Matagalpa","Exportación","Necesitamos cerrar el precio antes de que suba la bolsa.","We need to lock in the price before the market goes up.",["We need to close the price before the bag goes up.","We must shut the price before the stock rises up."],["to lock in a price · fijar el precio","the market · la bolsa"]],
+["León","Servicios","Dale pues, te mando la cotización mañana temprano.","Sounds good, I'll send you the quote first thing tomorrow.",["Give it then, I send you the quotation early tomorrow.","Okay then, I'll send you the cotization tomorrow early."],["quote · cotización","first thing tomorrow · mañana a primera hora"]],
+["León","Servicios","Déjame consultarlo y te confirmo.","Let me check on that and get back to you.",["Let me consult it and I confirm you.","Let me ask it and then I confirm to you."],["to get back to someone · responderle a alguien"]],
+["León","Servicios","No hay clavo, lo resolvemos hoy mismo.","No problem, we'll sort it out today.",["There's no nail, we resolve it today same.","No worry, we will resolve it this same day."],["to sort out · resolver","no problem · no hay clavo"]],
+["León","Educación","Los estudiantes andan bien motivados.","The students are really motivated.",["The students walk very motivated.","The students go well motivated."],["really · bien, muy"],"“Andar” en este sentido no se traduce como walk: usa be."],
+["León","Turismo","En León hace un calor que no se aguanta.","The heat in León is unbearable.",["In León it makes a heat that doesn't hold.","In León is a heat that you can't support."],["unbearable · insoportable"]],
+["Chinandega","Agroindustria","Estamos claros en los volúmenes, pero el precio está pendiente.","We're aligned on volumes, but pricing is still pending.",["We are clear in the volumes, but the price is hanging.","We're clear with volumes, but the price is waiting."],["to be aligned on · estar de acuerdo en","pending · pendiente"],"“Estamos claros” en una negociación es “we're aligned” o “we're on the same page”."],
+["Chinandega","Agroindustria","La zafra arranca en noviembre.","The sugarcane harvest starts in November.",["The zafra starts up on November.","The sugar season pulls out in November."],["sugarcane harvest · zafra","mill · ingenio"]],
+["Chinandega","Agroindustria","Tenemos que cumplir con las normas de inocuidad.","We have to comply with food safety standards.",["We have to accomplish the innocuity norms.","We must fulfill with the food innocence rules."],["to comply with · cumplir con","food safety · inocuidad"]],
+["Chinandega","Agroindustria","El camarón de cultivo se exporta congelado.","Farmed shrimp is exported frozen.",["Cultivated shrimp is exported frozen up.","Crop shrimp is exported in frozen form."],["farmed shrimp · camarón de cultivo"]],
+["Chinandega","Agroindustria","Hay que ver qué tal sale la siembra con este invierno.","We'll see how the planting turns out this rainy season.",["We have to see how goes the sowing with this winter.","We must see what such the planting leaves this winter."],["rainy season · invierno","to turn out · resultar"],"En Nicaragua “invierno” es la temporada de lluvias: rainy season, no winter."],
+["Granada","Turismo","¡Chiva con el escalón!","Watch your step!",["Careful the step!","See your step!"],["watch your step · cuidado con el escalón"]],
+["Granada","Turismo","La catedral fue reconstruida después del incendio.","The cathedral was rebuilt after the fire.",["The cathedral was reconstructed after the burn.","The cathedral got rebuilded after the fire."],["to rebuild · reconstruir","heritage site · sitio patrimonial"]],
+["Granada","Turismo","El tour sale a las nueve en punto, no lleguen tarde.","The tour leaves at nine sharp, so please be on time.",["The tour goes out at nine in point, don't come late.","The tour leaves at nine o'clock point, don't arrive late."],["sharp · en punto","be on time · lleguen a tiempo"]],
+["Granada","Turismo","¿Les gustaría probar un vigorón?","Would you like to try a vigorón, a local dish?",["Do you like to prove a vigorón, a local dish?","Would you want to probe a vigorón, a local plate?"],["to try · probar","local dish · plato típico"]],
+["Granada","Turismo","Les recomiendo el paseo en lancha por las isletas.","I recommend the boat tour around the islets.",["I recommend you the walk in boat by the islets.","I recommend the ride on launch through the islets."],["boat tour · paseo en lancha","islets · isletas"]],
+["Masaya","Artesanía","Todo es hecho a mano por artesanos locales.","Everything is handcrafted by local artisans.",["Everything is done by hand for local artisans.","All is made with hands by the locals artisans."],["handcrafted · hecho a mano","artisan · artesano"]],
+["Masaya","Comercio","Le hago un descuentito si lleva dos.","I can give you a discount if you buy two.",["I make you a little discount if you carry two.","I do you a discount if you take with two."],["to give a discount · hacer un descuento"]],
+["Managua","Corporativo","Hay que ponerse las pilas con el cierre de mes.","We need to step up for the month-end close.",["We need to put the batteries for the month close.","We have to charge up for the closing of the month."],["to step up · ponerse las pilas","month-end close · cierre de mes"]],
+["Managua","Corporativo","Agendemos una reunión para darle seguimiento.","Let's schedule a follow-up meeting.",["Let's agenda a meeting to give it follow.","Let's program a meeting to give following."],["to schedule · agendar","follow-up · seguimiento"]],
+["Managua","Corporativo","Eso no está en el presupuesto.","That's not within the budget.",["That's not inside the presupuest.","That doesn't enter in the budget."],["within the budget · dentro del presupuesto"]],
+["Managua","Corporativo","Te paso el reporte a más tardar el viernes.","I'll send you the report by Friday at the latest.",["I pass you the report at more late on Friday.","I'll pass the report to you latest the Friday."],["by Friday · para el viernes","at the latest · a más tardar"]],
+["Managua","Corporativo","Fue un gusto, quedamos en contacto.","It was a pleasure; let's keep in touch.",["It was a taste, we stay in contact.","Was a pleasure, we remain in the contact."],["to keep in touch · mantenerse en contacto"]],
+["Managua","Ventas","Le soy sincero, ese precio no me da.","To be honest, that price doesn't work for us.",["I'm sincere, that price doesn't give me.","Being sincere, that price doesn't reach me."],["to be honest · para serle sincero","doesn't work for us · no nos funciona"]],
+["San Juan del Sur","Hotelería","Al suave, aquí no hay prisa.","Take it easy, there's no rush here.",["To the soft, here there is no hurry.","Go soft, here is no rush at all."],["take it easy · al suave","no rush · no hay prisa"]],
+["San Juan del Sur","Hotelería","El check-out es a mediodía, pero le guardamos las maletas.","Check-out is at noon, but we can hold your luggage.",["The check-out is at noon, but we save your baggages.","Check-out is at noon, but we can guard your luggages."],["to hold luggage · guardar maletas"],"Luggage no lleva plural: your luggage."],
+["San Juan del Sur","Turismo","Las olas están buenísimas para surfear hoy.","The waves are perfect for surfing today.",["The waves are goodest for surfing today.","The waves are very well for surfing today."],["perfect for · ideales para"]],
+["San Juan del Sur","Hotelería","Con gusto le reservamos el traslado al aeropuerto.","We'd be happy to book your airport transfer.",["With pleasure we reserve you the transfer to airport.","With taste we book you the airport translation."],["airport transfer · traslado al aeropuerto","to book · reservar"]]
+];
+const MODES=[["elegir","Elegir"],["armar","Armar"],["decir","Decir"]];
+const P=new URLSearchParams(location.search);
+const NAME=(P.get('alumno')||'').replace(/[^\p{L} -]/gu,'').trim().slice(0,30);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,;!?—]/g,'').replace(/\s+/g,' ').trim();
+if(P.get('desde')=='e'){$('back').href='../../estudiantes/index.html#practica';$('back').textContent='← Mi espacio'}
+$('hi').textContent=NAME?'Hello, '+NAME+'!':'Versión de muestra';
+let city='Todas',modes=new Set(['elegir','armar','decir']);
+const cities=['Todas',...new Set(D.map(d=>d[0]))];
+function drawSetup(){$('cities').innerHTML=cities.map(c=>`<button class="chip" aria-pressed="${c==city}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('modes').innerHTML=MODES.map(m=>`<button class="chip" aria-pressed="${modes.has(m[0])}" data-m="${m[0]}">${m[1]}</button>`).join('');
+ const n=pool().length;$('avail').textContent=`${n} frases disponibles · la partida tiene ${Math.min(8,n)} rondas.`;$('start').disabled=!modes.size}
+const pool=()=>D.filter(d=>city=='Todas'||d[0]==city);
+$('cities').addEventListener('click',e=>{const b=e.target.closest('button');if(b){city=b.dataset.c;drawSetup()}});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;if(modes.has(m)){if(modes.size>1)modes.delete(m)}else modes.add(m);drawSetup()});
+drawSetup();
+
+/* progreso compartido con el espacio de estudiantes */
+const KEY='nica-'+NAME;let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const rec=(i,v)=>{S.nica=S.nica||{};if(!(i in S.nica))S.nica[i]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let R=[],r=0,score=0,ml=[],iv=null;
+$('start').addEventListener('click',()=>{R=shuf(pool()).slice(0,8);ml=MODES.map(m=>m[0]).filter(m=>modes.has(m));r=0;score=0;S={};try{localStorage.removeItem(KEY)}catch(e){}
+ $('setup').hidden=true;$('end').hidden=true;$('game').hidden=false;round()});
+
+function fbHTML(d,ok){return `<div class="fb"><div class="tag">${ok===undefined?'Así lo dice un profesional':ok?'¡Exacto! Así lo dice un profesional':'Así lo dice un profesional'}</div><div class="en">${esc(d[3])}</div>${d[6]?`<p>${esc(d[6])}</p>`:''}<div class="voc">${d[5].map(v=>{const [a,b]=v.split(' · ');return `<span><b>${esc(a)}</b> · ${esc(b||'')}</span>`}).join('')}</div><div class="row"><button class="btn o" data-say>Escuchar</button><button class="btn" data-next>${r<R.length-1?'Siguiente':'Ver resultado'}</button></div></div>`}
+function bindFb(d){const b=$('body');b.querySelector('[data-say]').onclick=()=>say(d[3]);b.querySelector('[data-next]').onclick=()=>{r++;r<R.length?round():finish()}}
+function round(){clearInterval(iv);const d=R[r],m=ml[r%ml.length];
+ $('rnd').textContent=`Ronda ${r+1} de ${R.length}`;$('prog').style.width=(r/R.length*100)+'%';$('sc').textContent='★'.repeat(score);
+ $('where').textContent=d[0]+' · '+d[1];$('es').textContent='“'+d[2]+'”';const B=$('body');
+ if(m=='elegir'){const o=shuf([d[3],...d[4]]);
+  B.innerHTML=`<div class="mode">Elige la versión más profesional</div>${o.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}<div id="fbx"></div>`;
+  B.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent==d[3];B.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent==d[3])x.classList.add('ok')});if(!ok)b.classList.add('no');if(ok)score++;rec(r,ok);$('fbx').innerHTML=fbHTML(d,ok);bindFb(d)})}
+ if(m=='armar'){const w=d[3].split(' '),extra=d[4][0].split(' ').find(x=>!w.includes(x))||'the';
+  B.innerHTML=`<div class="mode">Arma la frase profesional (sobra una palabra)</div><div class="tiles ans" id="ans" aria-label="Tu frase"></div><div class="tiles" id="bank">${shuf([...w,extra]).map(x=>`<button class="tile">${esc(x)}</button>`).join('')}</div><div class="row"><button class="btn" id="chk">Revisar</button><button class="btn o" id="rst">Reiniciar</button></div><div id="fbx"></div>`;
+  const ans=$('ans'),bank=$('bank');bank.onclick=e=>{const t=e.target.closest('.tile');if(t)ans.appendChild(t)};ans.onclick=e=>{const t=e.target.closest('.tile');if(t)bank.appendChild(t)};
+  $('rst').onclick=()=>[...ans.children].forEach(t=>bank.appendChild(t));
+  $('chk').onclick=()=>{const ok=norm([...ans.children].map(t=>t.textContent).join(' '))==norm(d[3]);if(ok)score++;rec(r,ok);$('chk').disabled=true;$('rst').disabled=true;bank.querySelectorAll('.tile').forEach(t=>t.disabled=true);ans.querySelectorAll('.tile').forEach(t=>t.disabled=true);$('fbx').innerHTML=fbHTML(d,ok);bindFb(d)}}
+ if(m=='decir'){let left=20;
+  B.innerHTML=`<div class="mode">Dilo en voz alta en inglés antes de que termine el tiempo</div><div class="row"><span class="timer" id="tm">0:20</span><button class="btn" id="go">Empezar</button><button class="btn o" id="show">Ver el modelo</button></div><div id="fbx"></div>`;
+  $('go').onclick=()=>{$('go').disabled=true;iv=setInterval(()=>{left--;$('tm').textContent='0:'+String(left).padStart(2,'0');if(left<=0){clearInterval(iv);reveal()}},1000)};
+  const reveal=()=>{clearInterval(iv);$('go').disabled=true;$('show').disabled=true;$('fbx').innerHTML=fbHTML(d)+`<div class="row" style="margin-top:10px" id="self"><span style="font-weight:700">¿Lo dijiste así?</span><button class="btn s" data-y>Sí, casi igual</button><button class="btn o" data-n>Necesito practicar</button></div>`;bindFb(d);
+   const nx=$('body').querySelector('[data-next]');nx.disabled=true;
+   $('self').onclick=e=>{const y=e.target.closest('[data-y]'),n=e.target.closest('[data-n]');if(!y&&!n)return;if(y)score++;rec(r,!!y);$('self').querySelectorAll('button').forEach(b=>b.disabled=true);nx.disabled=false;$('sc').textContent='★'.repeat(score);say(d[3])}};
+  $('show').onclick=reveal}}
+
+function finish(){$('prog').style.width='100%';$('game').hidden=true;const E=$('end');E.hidden=false;
+ const msg=`Hola profe, soy ${NAME||'su estudiante'}. Terminé Say it like a pro (${city}): ${score} de ${R.length}.`;
+ E.innerHTML=`<div class="tag">Resultado${NAME?' · '+esc(NAME):''}</div><div class="big">${score}/${R.length}</div><div class="stars">${'★'.repeat(score)}</div><h2 style="font-size:30px">${score>=R.length-1?'¡Hablas como un pro!':score>=R.length/2?'¡Muy bien! Repite para dominarlas.':'Buen comienzo. Juega otra vez.'}</h2>
+ <div class="row" style="justify-content:center"><button class="btn" id="again">Jugar otra vez</button>${NAME?`<a class="btn s" target="_blank" rel="noopener" href="https://wa.me/50585881443?text=${encodeURIComponent(msg)}">Enviar mi resultado al profe</a>`:''}</div>`;
+ $('again').onclick=()=>{E.hidden=true;$('setup').hidden=false;drawSetup()}}
+}
+</script>
+</body>
+</html>
