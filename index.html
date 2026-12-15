@@ -77,12 +77,15 @@ html{scroll-padding-top:84px}
 .hero svg{width:100%;height:auto;display:block;max-height:64vh}
 @media(max-width:820px) and (orientation:portrait){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(orientation:landscape) and (max-height:560px){.hero .wrap{padding-block:22px}.hero h1{font-size:36px}.hero p{margin:10px 0 16px}}
+.svc{font-size:clamp(44px,7vw,80px);line-height:1;margin:10px 0 6px;color:var(--pet)}.svc em{font-style:italic;color:var(--oro)}
+.svc-sub{font-family:"DM Serif Display",serif;font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 14px;color:var(--pet);display:flex;align-items:center;gap:14px}.svc-sub::before{content:"";width:44px;height:4px;border-radius:4px;background:var(--oro);flex:none}.svc-sub em{color:var(--oro)}
+.lvl{margin-top:clamp(28px,5vw,48px);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--nie);border:1px solid var(--tin);border-radius:20px;padding:clamp(20px,3vw,30px)}.lvl>div{flex:1 1 420px;min-width:0}.lvl h3{font-size:clamp(24px,3vw,30px);margin:6px 0 8px}.lvl p{margin:0}
 .at{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
 .at p{margin:0 0 14px}
 .pain{background:var(--tin);border-radius:20px;padding:24px;font-size:17px}
 .trains{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .trains li{background:var(--pet);color:var(--nie);border-radius:14px;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:12px}
-.trains li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--oro);flex:none}
+.trains li::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--oro);flex:none}
 .motto{line-height:1.15;font-family:"DM Serif Display",serif;font-size:clamp(24px,3vw,32px);color:var(--teal);margin:22px 0}
 @media(max-width:820px){.at{grid-template-columns:minmax(0,1fr)}}
 .emp{background:var(--teal);color:var(--nie)}
@@ -124,7 +127,7 @@ html{scroll-padding-top:84px}
 .lf{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ldots{display:flex;gap:6px}
 .ldots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
-.ldots button i{display:block;width:26px;height:6px;border-radius:3px;background:var(--pet)}
+.ldots button i{display:block;width:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
 .ldots button[aria-current=true] i{background:#fff}
 .lpause{min-height:44px;border-radius:12px;border:2px solid var(--sal);background:transparent;color:var(--nie);font:700 14px "DM Sans",sans-serif;padding:0 14px;cursor:pointer}
 .reel{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -149,7 +152,7 @@ html{scroll-padding-top:84px}
   <div>
    <div class="tag">English Coach · Coaching 1:1 en línea · Empresas</div>
    <h1 style="margin-top:10px">Habla inglés con <em class="k">claridad</em> y seguridad</h1>
-   <p>Tu inglés ya te permite comunicarte. Ahora necesitas que te permita destacar. Entreno a profesionales y equipos para que su inglés esté a la altura de su experiencia.</p>
+   <p>Ya sabes inglés, pero en tu trabajo necesitas que te escuchen. Ayudo a profesionales a comunicarse estratégicamente en inglés con sus equipos y aliados, para influir en su entorno laboral, aportar valor y crecer profesionalmente.</p>
    <div class="cta"><a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero agendar mi diagnóstico gratis.">Agenda tu diagnóstico gratis</a><a class="btn o" href="#empresas" id="toEmp">Para empresas</a></div>
    <div class="how"><span><b>1</b>Diagnóstico</span><span><b>2</b>Plan a tu medida</span><span><b>3</b>Clases 1:1</span></div>
   </div>
@@ -161,19 +164,26 @@ html{scroll-padding-top:84px}
  </div></div>
 
  <div class="wrap sec">
-  <div class="tag">Articulation Training</div>
-  <h2 style="margin-top:8px">English for Professional Impact</h2>
-  <p class="lead">Para profesionales con nivel intermedio, experiencia y responsabilidades en su empresa.</p>
+  <div class="tag">Mi servicio principal</div>
+  <h2 class="svc">Articulation <em>Training</em></h2>
+  <p class="svc-sub">English for Professional <em>Impact</em></p>
+  <p class="lead">Para profesionales con nivel B1–B2 que ya saben inglés, pero que al hablar en su trabajo necesitan comunicarse con impacto, estrategia, persuasión y presencia.</p>
   <div class="at">
    <div>
     <div class="pain"><p>Cada vez que hablas con clientes o socios extranjeros, sientes ese nudo en el estómago. Sabes lo que quieres comunicar, pero no siempre encuentras cómo expresarlo en inglés.</p><p style="margin:0">Con English for Professional Impact desarrollas las habilidades lingüísticas y estratégicas para que tu inglés esté a la altura de tu experiencia.</p></div>
     <p class="motto">Entrenar para comunicar, no para memorizar.</p>
-    <a class="btn wa" href="#" data-msg="Hola profe Jeeffry, quiero mejorar mi comunicación en inglés. Me interesa English for Professional Impact.">Quiero mejorar mi comunicación</a>
+    <a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero mejorar mi comunicación en inglés. Me interesa Articulation Training (English for Professional Impact).">Quiero mejorar mi comunicación</a>
    </div>
    <div>
     <h3 style="font-size:26px;margin-bottom:14px">Lo que entrenamos</h3>
-    <ul class="trains"><li>Expresar ideas con claridad</li><li>Participar en reuniones</li><li>Explicar y justificar decisiones</li><li>Responder con espontaneidad</li><li>Comunicarte con seguridad</li></ul>
+    <ul class="trains"><li>Expresar ideas con claridad y estrategia</li><li>Participar e influir en reuniones</li><li>Explicar, justificar y persuadir</li><li>Responder con espontaneidad</li><li>Proyectar presencia y seguridad</li></ul>
    </div>
+  </div>
+  <div class="lvl">
+   <div><div class="tag">¿Quieres subir tu nivel primero?</div>
+   <h3>Inglés para mejorar tu nivel</h3>
+   <p>Si ya tienes una base y quieres avanzar en gramática, vocabulario, comprensión y fluidez, diseñamos un plan a tu medida para llevarte al siguiente nivel, siempre con situaciones reales.</p></div>
+   <a class="btn s wa" href="#" data-msg="Hola profe Jeeffry, quiero mejorar mi nivel de inglés.">Quiero subir mi nivel</a>
   </div>
  </div>
 
@@ -239,11 +249,12 @@ html{scroll-padding-top:84px}
   <div>
    <div class="tag">Sobre mí</div>
    <h2 style="margin:8px 0 14px">Desarrollo competencias comunicativas en inglés para profesionales y organizaciones</h2>
+   <p class="lead"><b>Ayudo a profesionales a comunicarse estratégicamente en inglés con sus equipos y aliados, para influir en su entorno laboral, aportar valor y crecer profesionalmente.</b></p>
    <p class="lead" style="margin-bottom:0">Más de 13 años en enseñanza del inglés, educación superior, formación profesional y capacitación empresarial en Nicaragua. Soy socio y director académico de CECEI, en Estelí.</p>
    <div class="focus">
     <h3>Mi enfoque: casos reales, análisis profundo</h3>
-    <p>Mi trabajo no es solo gramática. Trabajo con casos de tu realidad profesional: una reunión con un cliente, la presentación de resultados, una negociación o un tour para visitantes.</p>
-    <p style="margin:0">Analizamos cada caso a fondo: qué necesitas lograr, qué dices, cómo lo dices y cómo te percibe tu interlocutor. Y entrenamos hasta que te comunicas con claridad, espontaneidad y seguridad.</p>
+    <p>Trabajamos con situaciones reales de tu trabajo: una reunión con un cliente, la presentación de resultados, una negociación o un tour para visitantes.</p>
+    <p style="margin:0">Analizamos cada caso a fondo: qué quieres lograr, cómo lo dices y cómo influye en quien te escucha. Así tu inglés se vuelve estratégico, no solo correcto: con impacto, persuasión y presencia.</p>
    </div>
    <h3 style="font-size:28px">Experiencia docente</h3>
    <ul class="cred">
