@@ -29,18 +29,18 @@ html{scroll-padding-top:84px}
 <body>
 
 <style>
-.top{background:#FFFFFF;color:var(--pet);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--tin)}
+.top{background:var(--pet);color:#fff;position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--pet)}
-.av{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--oro)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.av{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
 .mono{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--oro);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:18px}
 .brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;display:block;line-height:1.1}
-.brand small{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--oro)}
+.brand small{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--sal)}
 .tabs{display:flex;align-items:stretch;gap:2px;align-self:stretch}
-.tabs a{display:flex;align-items:center;padding:0 16px;color:var(--pet);text-decoration:none;font-weight:500;font-size:15px;border-bottom:4px solid transparent;padding-top:4px}
-.tabs a[aria-current=page]{font-weight:700;border-bottom-color:var(--oro)}
-.tabs a.go{margin:14px 0 14px 10px;padding:0 18px;border-radius:12px;background:var(--oro);color:#fff;font-weight:700;border:0}
-.burger{display:none;width:46px;height:46px;border-radius:12px;border:0;background:var(--pet);color:var(--nie);cursor:pointer;place-items:center}
+.tabs a{display:flex;align-items:center;padding:0 16px;color:#fff;text-decoration:none;font-weight:500;font-size:15px;border-bottom:4px solid transparent;padding-top:4px}
+.tabs a[aria-current=page]{font-weight:700;border-bottom-color:#fff}
+.tabs a.go{margin:14px 0 14px 10px;padding:0 18px;border-radius:12px;background:var(--oro);color:#fff;font-weight:700;border:0;box-shadow:0 0 0 2px #fff}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;place-items:center}
 @media(max-width:900px){
  .burger{display:grid}
  .tabs{display:none;position:absolute;left:0;right:0;top:72px;background:var(--pet);flex-direction:column;padding:12px 18px 20px;gap:8px;border-top:1px solid rgba(255,255,255,.15)}
