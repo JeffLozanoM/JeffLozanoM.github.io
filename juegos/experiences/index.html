@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My experiences, my decisions: games</title>
+<meta name="claude:search" content="Five interactive English games for a lesson on the Present Perfect, the Past Simple, professional experience vocabulary and giving opinions. Players choose verb forms, match English expressions to Spanish, put story sentences in order, spin a wheel of opinion statements with a timer, and rank job factors. Large text, petroleum blue and purple, for online classes and self-study.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--pet:#003851;--mor:#8222A5;--w:#FFFFFF;--perla:#F3F5F7;--niebla:#E3E7EB;--claro:#D5DBE0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--pet);font:22px/1.45 'DM Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px}
+button:focus-visible{outline:4px solid var(--mor);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.back{color:var(--claro);font-weight:700;text-decoration:none;display:inline-block;min-height:44px;line-height:44px;font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pet);color:var(--w);padding:32px 0 0}
+header h1{font-size:clamp(36px,5vw,56px);line-height:1.05}
+header h1 i{color:var(--claro)}
+header p{margin:8px 0 24px;color:var(--claro);font-size:22px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;background:transparent;color:var(--claro);padding:14px 22px;border-radius:14px 14px 0 0;font-weight:700;font-size:20px}
+nav button[aria-selected=true]{background:var(--w);color:var(--pet)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="back" id="back" href="../../index.html#proyecto">← Back to the site</a>
+    <h1 id="h1">My Experiences, My <i>Decisions</i></h1>
+    <p id="sub">Five games: Present Perfect or Past Simple, professional vocabulary, stories and opinions.</p>
+    <nav role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<style>
+main.wrap{padding:40px 24px 64px}
+.game{display:none}.game.on{display:block}
+.intro{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.intro h2{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.intro h2 i{color:var(--mor)}
+.how{background:var(--perla);border-left:8px solid var(--mor);border-radius:14px;padding:16px 22px;margin:0 0 24px;font-size:22px}
+.score{font-weight:700;background:var(--pet);color:var(--w);border-radius:999px;padding:8px 22px;font-size:22px}
+.btn{background:var(--mor);color:var(--w);border-radius:999px;padding:10px 28px;font-weight:700;font-size:22px}
+.btn.ghost{background:var(--niebla);color:var(--pet)}
+.card{background:var(--perla);border-radius:14px;padding:28px}
+.big{font-size:clamp(26px,3.2vw,36px);line-height:1.3}
+.fb{min-height:64px;margin-top:20px;font-size:22px}
+.fb b{color:var(--mor)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ok{background:var(--pet)!important;color:var(--w)!important}
+.no{background:var(--w)!important;color:var(--pet)!important;outline:3px dashed var(--mor)}
+</style>
+<main class="wrap">
+
+<!-- 1 Tense detective -->
+<section class="game" id="g-tense">
+  <div class="intro"><h2>Tense <i>Detective</i></h2><span class="score" id="t-score">0 / 0</span></div>
+  <p class="how">Choose the correct form. Then say the full sentence aloud. Ask yourself: do we know <b>when</b>?</p>
+  <div class="card">
+    <p class="big" id="t-q" style="margin:0 0 22px"></p>
+    <div class="row" id="t-opts"></div>
+    <div class="fb" id="t-fb"></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span id="t-n"></span><button class="btn" id="t-next">Next sentence</button></div>
+  </div>
+</section>
+
+<!-- 2 Match up -->
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cols button{width:100%;text-align:left;background:var(--perla);border-radius:14px;padding:14px 20px;font-size:22px;margin-bottom:12px;border:3px solid transparent}
+.cols button.sel{border-color:var(--mor)}
+.cols button.done{background:var(--pet);color:var(--w);cursor:default}
+.cols .en{font-weight:700}
+.cols .es{font-style:italic}
+@media(max-width:600px){.cols button{font-size:18px;padding:12px}}
+</style>
+<section class="game" id="g-match">
+  <div class="intro"><h2>Match <i>Up</i></h2><span class="score" id="m-score"></span></div>
+  <p class="how">Tap an English expression, then its Spanish meaning. When a pair turns blue, make a true sentence about you with it.</p>
+  <div class="cols"><div id="m-en"></div><div id="m-es"></div></div>
+  <div class="fb" id="m-fb"></div>
+  <div class="row"><button class="btn" id="m-next">Next set</button></div>
+</section>
+
+<!-- 3 Story order -->
+<style>
+.pool button,.built p{display:block;width:100%;text-align:left;border-radius:14px;padding:14px 20px;font-size:22px;margin:0 0 10px}
+.pool button{background:var(--perla)}
+.built p{background:var(--pet);color:var(--w)}
+.built p span{color:var(--claro);font-weight:700;margin-right:10px}
+.built p.bad{background:var(--w);color:var(--pet);outline:3px dashed var(--mor)}
+.lab{font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--mor);margin:0 0 10px}
+</style>
+<section class="game" id="g-story">
+  <div class="intro"><h2>Story <i>Builder</i></h2><span class="score" id="s-score"></span></div>
+  <p class="how">Tap the sentences in the right order: open with the Present Perfect, give details in the Past Simple, close with today.</p>
+  <div class="cols">
+    <div><p class="lab">Sentences</p><div class="pool" id="s-pool"></div></div>
+    <div><p class="lab">Your story</p><div class="built" id="s-built"></div></div>
+  </div>
+  <div class="fb" id="s-fb"></div>
+  <div class="row"><button class="btn" id="s-check">Check my story</button><button class="btn ghost" id="s-undo">Undo</button><button class="btn ghost" id="s-next">Next story</button></div>
+</section>
+
+<!-- 4 Opinion wheel -->
+<style>
+.wheelbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.wheel{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto}
+.wheel svg{width:100%;height:100%;transition:transform 3.6s cubic-bezier(.17,.67,.2,1)}
+.pin{position:absolute;top:-2px;z-index:1;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:36px solid var(--mor)}
+.timer{font-family:'DM Serif Display',Georgia,serif;font-size:72px;line-height:1}
+.phrase{display:inline-block;background:var(--mor);color:var(--w);border-radius:999px;padding:8px 22px;font-weight:700;margin:14px 0}
+@media(max-width:760px){.wheelbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="game" id="g-wheel">
+  <div class="intro"><h2>Opinion <i>Wheel</i></h2></div>
+  <p class="how">Spin the wheel. Answer for 30 seconds, starting with the purple phrase. Give a reason and an example.</p>
+  <div class="wheelbox">
+    <div class="wheel"><div class="pin"></div><svg id="w-svg" viewBox="-100 -100 200 200" aria-label="Spinning wheel with eight numbered sections"></svg></div>
+    <div class="card">
+      <p class="lab">Your statement</p>
+      <p class="big serif" id="w-st">Press Spin to start.</p>
+      <span class="phrase" id="w-ph" hidden></span>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><span class="timer" id="w-t">30</span><div class="row"><button class="btn" id="w-spin">Spin</button><button class="btn ghost" id="w-go">Start timer</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Ranking board -->
+<style>
+.rank li{display:flex;align-items:center;gap:16px;background:var(--perla);border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:24px}
+.rank li .n{flex:none;width:52px;height:52px;border-radius:999px;background:var(--pet);color:var(--w);font-weight:700;display:grid;place-items:center}
+.rank li:nth-child(-n+3) .n{background:var(--mor)}
+.rank li .f{flex:1}
+.rank li button{background:var(--w);border-radius:10px;width:52px;font-size:24px;font-weight:700}
+.qs p{background:var(--pet);color:var(--w);border-radius:14px;padding:14px 20px;margin:0 0 12px}
+</style>
+<section class="game" id="g-rank">
+  <div class="intro"><h2>Ranking <i>Board</i></h2></div>
+  <p class="how">You are choosing a new job. Move the factors up or down. Your top three turn purple — then defend them with the questions.</p>
+  <div class="cols">
+    <ol class="rank" id="r-list" style="list-style:none;margin:0;padding:0"></ol>
+    <div class="qs">
+      <p class="lab">Defend your top three</p>
+      <p>Why is this factor important?</p>
+      <p>How does it affect someone’s professional life?</p>
+      <p>What happens if you ignore it?</p>
+      <p>Would your priorities have been different five years ago?</p>
+      <p class="lab" style="margin-top:18px">Start with</p>
+      <p style="background:var(--perla);color:var(--pet)">“I’m leaning toward… because…” · “What matters most is…”</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* student name, back link and progress (same keys as the student space) */
+const P=new URLSearchParams(location.search);
+const NAME=(P.get("alumno")||"").replace(/[^\p{L} -]/gu,"").trim().slice(0,30);
+if(P.get("desde")=="e"){$("back").href="../../estudiantes/index.html#practica";$("back").textContent="← My space"}
+if(NAME){$("h1").textContent=NAME+"’s experiences & ";const it=document.createElement("i");it.textContent="decisions";$("h1").append(it);document.title=NAME+"’s experience games"}
+let PR={};try{PR=JSON.parse(localStorage.getItem("exp-"+NAME)||"{}")}catch(e){}
+const rec=(h,i,v)=>{PR[h]=PR[h]||{};if(!(i in PR[h]))PR[h][i]=v;try{localStorage.setItem("exp-"+NAME,JSON.stringify(PR))}catch(e){}};
+
+/* tabs, with #tense #match #story #wheel #rank */
+const games=[["tense","1 · Tense Detective"],["match","2 · Match Up"],["story","3 · Story Builder"],["wheel","4 · Opinion Wheel"],["rank","5 · Ranking Board"]];
+const tabs=$("tabs");
+tabs.innerHTML=games.map(([id,l])=>`<button role="tab" data-g="${id}" aria-selected="false">${l}</button>`).join("");
+function show(id){if(!games.some(g=>g[0]===id))id="tense";for(const [g] of games)$("g-"+g).classList.toggle("on",g===id);for(const b of tabs.children)b.setAttribute("aria-selected",b.dataset.g===id)}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.g);history.replaceState(null,"","#"+b.dataset.g)}});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* 1 tense detective */
+const T=[
+["I ___ with international clients many times.","have worked","worked","No time is given, and it’s an experience → Present Perfect."],
+["I ___ a leadership workshop last October.","attended","have attended","“Last October” is a finished time → Past Simple."],
+["___ you ever ___ a team?","Have … led","Did … lead","“Ever” + life experience → Present Perfect."],
+["She hasn’t ___ the report yet.","finished","finish","“Yet” goes with the Present Perfect: has/hasn’t + past participle."],
+["When ___ you ___ your current job?","did … start","have … started","“When” asks for a specific time → Past Simple."],
+["I ___ my English a lot this year.","have improved","improved","“This year” isn’t finished → Present Perfect."],
+["In 2024, I ___ in charge of a small team.","was","have been","“In 2024” is a finished time → Past Simple."],
+["I ___ never ___ out of my comfort zone like that before.","have … stepped","did … step","“Never… before”, about your life up to now → Present Perfect."],
+["What ___ when the system crashed?","happened","has happened","A specific past moment (“when the system crashed”) → Past Simple."],
+["So far, I ___ some useful negotiation skills.","have picked up","picked up","“So far” = up to now → Present Perfect."],
+["Yesterday I ___ to deal with an unexpected problem.","had","have had","“Yesterday” → Past Simple."],
+["I ___ my way up in the company since 2020.","have worked","worked","“Since 2020” connects past to now → Present Perfect."]
+];
+let tOrder=shuffle(T),ti=0,tRight=0,tDone=0,tAnswered=false;
+function tRender(){
+  const [q,ok,bad]=tOrder[ti];tAnswered=false;
+  $("t-q").textContent=q;$("t-fb").textContent="";$("t-n").textContent=`Sentence ${ti+1} of ${tOrder.length}`;
+  $("t-opts").innerHTML=shuffle([ok,bad]).map(o=>`<button class="btn ghost" style="min-width:240px">${o}</button>`).join("");
+}
+$("t-opts").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||tAnswered)return;tAnswered=true;
+  const [,ok,,why]=tOrder[ti];tDone++;
+  for(const x of $("t-opts").children){if(x.textContent===ok)x.classList.add("ok");else if(x===b)x.classList.add("no")}
+  const right=b.textContent===ok;if(right)tRight++;
+  rec("tense",T.indexOf(tOrder[ti]),right);
+  $("t-fb").innerHTML=(right?"<b>Correct!</b> ":"<b>Not quite.</b> ")+why;
+  $("t-score").textContent=`${tRight} / ${tDone}`;
+});
+$("t-next").addEventListener("click",()=>{ti++;if(ti>=tOrder.length){tOrder=shuffle(T);ti=0;$("t-fb").textContent="New round!";}tRender()});
+tRender();
+
+/* 2 match up */
+const M=[["gain experience","adquirir experiencia"],["take on responsibilities","asumir responsabilidades"],["develop a skill","desarrollar una habilidad"],["make progress","avanzar / progresar"],["get hands-on experience","adquirir experiencia práctica"],["deal with a challenge","afrontar un desafío"],["be in charge of","estar a cargo de"],["learn the hard way","aprender por las malas"],["brush up on","repasar algo que ya sabes"],["step out of my comfort zone","salir de mi zona de confort"],["pick up a skill","adquirir una habilidad"],["work my way up","ascender progresivamente"],["I’m leaning toward…","Me inclino por…"],["That being said,…","Dicho eso,…"],["I’d rather…","Preferiría…"],["It depends on…","Depende de…"],["That’s a fair point.","Es un argumento válido."],["What matters most is…","Lo que más importa es…"]];
+let mSets=[],ms=0,mSel=null,mLeft=0,mMiss=0,mPairMiss=false;
+function mNew(){const s=shuffle(M);mSets=[s.slice(0,6),s.slice(6,12),s.slice(12,18)];ms=0}
+function mRender(){
+  const set=mSets[ms];mSel=null;mLeft=set.length;mMiss=0;
+  const L=shuffle(set);
+  const near=(R,d)=>R.some((p,i)=>[i-d,i,i+d].some(j=>L[j]&&L[j][0]===p[0]));
+  let Rt=shuffle(set),tries=0;
+  while(near(Rt,1)&&tries++<5000)Rt=shuffle(set);
+  while(near(Rt,0))Rt=shuffle(set);
+  $("m-en").innerHTML=L.map(([en])=>`<button class="en" data-k="${en}">${en}</button>`).join("");
+  $("m-es").innerHTML=Rt.map(([en,es])=>`<button class="es" data-k="${en}">${es}</button>`).join("");
+  $("m-fb").textContent="";$("m-score").textContent=`Set ${ms+1} of 3`;
+}
+$("m-en").parentElement.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.classList.contains("done"))return;
+  const side=b.classList.contains("en")?"en":"es";
+  if(!mSel||mSel.side===side){if(mSel)mSel.b.classList.remove("sel");mSel={b,side};b.classList.add("sel");return}
+  if(mSel.b.dataset.k===b.dataset.k){rec("match",M.findIndex(p=>p[0]===b.dataset.k),!mPairMiss);mPairMiss=false;for(const x of [mSel.b,b]){x.classList.remove("sel");x.classList.add("done")}mLeft--;
+    $("m-fb").innerHTML=mLeft?`<b>Match!</b> Now say a sentence with “${b.dataset.k}”.`:`<b>Set complete</b> with ${mMiss} mistake${mMiss===1?"":"s"}. Press Next set.`}
+  else{mMiss++;mPairMiss=true;mSel.b.classList.remove("sel");$("m-fb").innerHTML="<b>Try again.</b> Read both aloud and think about the meaning."}
+  mSel=null;
+});
+$("m-next").addEventListener("click",()=>{ms++;if(ms>=mSets.length)mNew();mRender()});
+mNew();mRender();
+
+/* 3 story builder */
+const S=[
+["I’ve dealt with difficult customers many times.","The worst one was at my first job, in 2022.","A client was angry because his order arrived late.","I listened carefully and offered him a discount.","I learned that staying calm solves most problems.","Since then, I’ve felt much more confident with customers."],
+["I’ve had to step out of my comfort zone at work.","Last year, my boss asked me to give a presentation in English.","I was very nervous because I had never presented before.","So I practiced every night for two weeks.","I learned that preparation is the key to confidence.","Since then, I’ve given three more presentations."],
+["I’ve learned something valuable from a mistake.","In 2023, I sent an important email to the wrong client.","The problem was that it had private information.","I called them immediately and apologized.","I learned the hard way to check everything twice.","Now I’ve made it a habit to review every email."]
+];
+let si=0,sBuilt=[],sPool=[];
+function sRender(){
+  $("s-pool").innerHTML=sPool.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("");
+  $("s-built").innerHTML=sBuilt.map((t,i)=>`<p><span>${i+1}</span>${t}</p>`).join("");
+  $("s-score").textContent=`Story ${si+1} of ${S.length}`;
+}
+function sStart(){sBuilt=[];sPool=shuffle(S[si]);$("s-fb").textContent="";sRender()}
+$("s-pool").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sBuilt.push(sPool.splice(+b.dataset.i,1)[0]);$("s-fb").textContent="";sRender()});
+$("s-undo").addEventListener("click",()=>{if(sBuilt.length){sPool.push(sBuilt.pop());sRender()}});
+$("s-check").addEventListener("click",()=>{
+  if(sPool.length){$("s-fb").innerHTML="<b>Keep going.</b> Use all six sentences first.";return}
+  let ok=0;[...$("s-built").children].forEach((p,i)=>{const r=sBuilt[i]===S[si][i];if(r)ok++;else p.classList.add("bad")});
+  rec("story",si,ok===6);
+  $("s-fb").innerHTML=ok===6?"<b>Perfect story!</b> Now tell it aloud without looking — then tell a true one of your own.":`<b>${ok} of 6 in place.</b> The dashed sentences are in the wrong position. Undo and try again.`;
+});
+$("s-next").addEventListener("click",()=>{si=(si+1)%S.length;sStart()});
+sStart();
+
+/* 4 opinion wheel */
+const W=[["Working from home is better than working in an office.","The way I see it,…"],["English is easier to learn as a child.","I wouldn’t necessarily say that…"],["Music helps people concentrate at work.","If you ask me,…"],["History is useful for every professional.","From my perspective,…"],["Professional experience is more valuable than a degree.","What matters most is…"],["A high salary is more important than job satisfaction.","I see your point, but…"],["People should change jobs every few years.","It depends on…"],["Making mistakes is necessary for professional growth.","I’m leaning toward…"]];
+const svg=$("w-svg"),N=W.length,seg=360/N;
+let parts="";
+for(let i=0;i<N;i++){
+  const a0=(i*seg-90)*Math.PI/180,a1=((i+1)*seg-90)*Math.PI/180;
+  const x0=95*Math.cos(a0),y0=95*Math.sin(a0),x1=95*Math.cos(a1),y1=95*Math.sin(a1);
+  const am=((i+.5)*seg-90)*Math.PI/180;
+  const fill=i%2?"#003851":"#8222A5";
+  parts+=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A95 95 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${fill}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+  parts+=`<text x="${(64*Math.cos(am)).toFixed(2)}" y="${(64*Math.sin(am)).toFixed(2)}" fill="#FFFFFF" font-family="DM Serif Display, Georgia, serif" font-size="22" text-anchor="middle" dominant-baseline="central">${i+1}</text>`;
+}
+parts+=`<circle r="14" fill="#FFFFFF"/><circle r="6" fill="#003851"/>`;
+svg.innerHTML=parts;
+let rot=0,spinning=false,timer=null,left=30,wPick=-1;
+$("w-spin").addEventListener("click",()=>{
+  if(spinning)return;spinning=true;clearInterval(timer);left=30;$("w-t").textContent=30;
+  const pick=Math.floor(Math.random()*N);
+  const target=360-(pick+.5)*seg;
+  rot+=360*5+((target-rot%360)+360)%360;
+  svg.style.transform=`rotate(${rot}deg)`;
+  $("w-st").textContent="Spinning…";$("w-ph").hidden=true;
+  setTimeout(()=>{spinning=false;wPick=pick;$("w-st").textContent=`${pick+1}. “${W[pick][0]}”`;$("w-ph").textContent=W[pick][1];$("w-ph").hidden=false},3700);
+});
+$("w-go").addEventListener("click",()=>{
+  clearInterval(timer);left=30;$("w-t").textContent=left;
+  timer=setInterval(()=>{left--;$("w-t").textContent=left;if(left<=0){clearInterval(timer);$("w-t").textContent="Time!";if(wPick>=0)rec("wheel",wPick,true)}},1000);
+});
+
+/* 5 ranking board */
+let R=["Salary","Professional growth","Job security","Work-life balance","Positive work environment","Opportunities to develop new skills"];
+function rRender(){$("r-list").innerHTML=R.map((f,i)=>`<li><span class="n">${i+1}</span><span class="f">${f}</span><button data-i="${i}" data-d="-1" aria-label="Move ${f} up">↑</button><button data-i="${i}" data-d="1" aria-label="Move ${f} down">↓</button></li>`).join("")}
+$("r-list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=R.length)return;[R[i],R[j]]=[R[j],R[i]];rRender();$("r-list").querySelector(`button[data-i="${j}"][data-d="${b.dataset.d}"]`)?.focus()});
+rRender();
+}
+</script>
+</body>
+</html>

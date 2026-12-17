@@ -436,7 +436,8 @@ const G=[
  ['Think Like a Facilitator','Empresas · Facilitación','Una lección guiada para estructurar respuestas como un facilitador.','juegos/demo/facilitator/index.html','users'],
  ['Feedback That Helps','Empresas · Retroalimentación','Da y pide retroalimentación clara y útil en inglés.','juegos/demo/feedback/index.html','chat'],
  ['Say it like a pro','Vocabulario estratégico · Nicaragua','Lo que decimos en Estelí, Jinotega o Granada, dicho como un profesional en inglés.','juegos/nicaragua/index.html','pin'],
- ['California trip','Práctica personalizada','Seis tiempos verbales en una historia de viaje, con misiones de speaking.','juegos/verb-tenses/index.html','map']];
+ ['California trip','Práctica personalizada','Seis tiempos verbales en una historia de viaje, con misiones de speaking.','juegos/verb-tenses/index.html','map'],
+ ['My experiences, my decisions','Experiencias · Opiniones','Cinco juegos: presente perfecto o pasado, vocabulario profesional, historias y una ruleta de opiniones.','juegos/experiences/index.html','talk']];
 const card=(g,dup)=>`<a class="gcard${dup?' dup':''}" href="${g[3]}"${dup?' aria-hidden="true" tabindex="-1"':''}><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[g[4]]}"/></svg></span><span class="tag">${g[1]}</span><h3>${g[0]}</h3><p>${g[2]}</p><span class="go">Pruébalo →</span></a>`;
 $('track').innerHTML=G.map(g=>card(g)).join('')+G.map(g=>card(g,1)).join('');
 const reel=$('reel'),rp=$('reelPause');
