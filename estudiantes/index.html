@@ -157,6 +157,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 
 <script src="../assets/catalogo.js"></script>
+<script src="../assets/unidades.js"></script>
 <script>
 {
 const C=window.CAT,$=id=>document.getElementById(id);
@@ -179,7 +180,7 @@ async function open(code){
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(code)),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(f.s),iterations:f.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(f.i)},key,b64(f.d));
- return {id,data:JSON.parse(new TextDecoder().decode(pt))};
+ return {id,code:norm(code),data:JSON.parse(new TextDecoder().decode(pt))};
 }
 
 /* ---------- acceso ---------- */
@@ -208,6 +209,7 @@ function phrase(){const L=(D.phrases&&D.phrases.length)?D.phrases:PH;const n=Mat
 function myActs(){const ids=[];(D.practice.routes||[]).forEach(r=>{const R=C.routes.find(x=>x.id==r);if(R)R.s.forEach(i=>ids.includes(i)||ids.push(i))});(D.practice.acts||[]).forEach(i=>ids.includes(i)||ids.push(i));return ids.filter(i=>byId[i]).map(i=>byId[i])}
 
 function start(o){D=o.data;FID=o.id;
+ if(D.units&&D.units.length&&window.startUnits){$('login').hidden=true;window.startUnits(o,C);return}
  $('login').hidden=true;$('app').hidden=false;
  $('bname').textContent=D.name;$('blevel').textContent=D.level?'Nivel '+D.level:'';$('bav').textContent=D.name[0];
  document.title='Mi espacio · '+first();
