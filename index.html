@@ -320,6 +320,17 @@ html{scroll-padding-top:84px}
 .c0{background:transparent!important;color:var(--teal)!important;border:1.5px dashed var(--teal)!important;font-weight:400!important}
 .c1{background:var(--teal);color:var(--nie)}.c2{background:var(--pet);color:var(--nie)}
 .scroll{overflow-x:auto}
+.avance{margin:32px 0;padding:clamp(18px,3vw,32px);background:#F3F5F7;border-radius:24px}
+.avance figcaption{color:#003851;margin-bottom:18px}.avance figcaption b{display:block;font:400 28px "DM Serif Display",serif}
+.avance ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.avance li{position:relative;background:#fff;border:2px solid #E3E7EB;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;color:#003851}
+.avance li:not(:last-child)::after{content:"→";position:absolute;right:-23px;top:50%;translate:0 -50%;color:#8222A5;font-weight:700}
+.avance li:last-child{border-color:#8222A5}
+.avance small{font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8222A5}
+.avance strong{font:400 22px "DM Serif Display",serif}
+.cajas{display:flex;gap:6px}.cajas i{width:28px;height:28px;border-radius:8px;background:#D5DBE0}
+.avance li:nth-child(1) i:nth-child(1),.avance li:nth-child(2) i:nth-child(-n+2){background:#003851}.avance li:nth-child(3) i{background:#8222A5}
+@media(max-width:640px){.avance ol{grid-template-columns:minmax(0,1fr)}.avance li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-25px;translate:-50% 0}}
 .method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .method div{background:var(--pet);color:var(--nie);border-radius:20px;padding:22px}
 .method div.d{background:var(--teal)}
@@ -330,7 +341,17 @@ html{scroll-padding-top:84px}
 <section data-view="proyecto" class="wrap sec" hidden>
  <div class="tag">Mi proyecto</div>
  <h2 style="margin-top:8px">Entrenar para comunicar, no para memorizar</h2>
- <p class="lead">Un sistema completo: parto de un diagnóstico, diseño un plan para cada persona y entreno con casos reales en clases 1:1. Entre clase y clase, cada estudiante practica en su espacio privado.</p>
+ <p class="lead">English for Professional Impact es mi programa para profesionales: parto de un diagnóstico gratis, diseño un plan para cada persona y entreno con casos reales en clases 1:1. Entre clase y clase, cada estudiante practica en su espacio privado.</p>
+ <p class="lead"><em>Articulation Training</em> es el método: tus ideas, claras y bien dichas en inglés. Puedes elegir Focus, de 48 horas de clase, o Pathway, de 84 horas.</p>
+ <p class="lead">Tu progreso se mide y se comprueba: evaluación al inicio, a la mitad y al final sobre las habilidades que elegimos juntos, y un informe final que muestra de dónde partiste y adónde llegaste.</p>
+ <figure class="avance">
+  <figcaption><b>Antes y después</b> Ejemplo ilustrativo: intervenir en una reunión</figcaption>
+  <ol>
+   <li><small>Inicio</small><span class="cajas" aria-hidden="true"><i></i><i></i><i></i></span><strong>Con ayuda</strong></li>
+   <li><small>Mitad</small><span class="cajas" aria-hidden="true"><i></i><i></i><i></i></span><strong>Por tu cuenta</strong></li>
+   <li><small>Final</small><span class="cajas" aria-hidden="true"><i></i><i></i><i></i></span><strong>En situaciones nuevas</strong></li>
+  </ol>
+ </figure>
  <div class="method">
   <div><b>1</b><h3>Diagnóstico</h3><p>Evaluación comunicativa: cómo te expresas hoy y qué necesitas lograr en tu trabajo.</p></div>
   <div><b>2</b><h3>Plan a tu medida</h3><p>Objetivos, situaciones y contenidos diseñados para tu cargo y tu industria.</p></div>
